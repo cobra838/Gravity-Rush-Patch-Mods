@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Rush · Границы Хексевилля</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172e37;--sky:#18756d;--ice:#daeee8;--rust:#be4d2e;--muted:#52666b;--line:#d6dfdb}
+body{margin:0;background:#f3f5f1;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{width:min(1210px,97%);margin:0 auto;padding:24px 12px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,39px);line-height:1.15;letter-spacing:-.03em}
+h2{font-size:19px;line-height:1.25}
+kbd,code,output,.number{font-family:Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+code{font-size:.92em;overflow-wrap:anywhere}
+small,.hint,footer{font-size:14px;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.brand{font-weight:750;color:var(--sky);font-size:12px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px}
+.tabs,.legend,.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs{margin:20px 0 12px}
+button,input{font:inherit;accent-color:var(--sky)}
+button{cursor:pointer;border:1px solid #becdc7;border-radius:8px;padding:7px 12px;background:white;color:var(--ink);font-size:14px;font-weight:600}
+button:hover:enabled{border-color:var(--sky);background:#e2f2ed}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+button:disabled,input:disabled{opacity:.52;cursor:default}
+button:focus-visible,svg:focus-visible,input:focus-visible{outline:3px solid #df933e;outline-offset:3px}
+#presets button{border-radius:20px;padding:6px 11px}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;gap:15px;align-items:stretch}
+.panel{padding:18px 20px;background:white;border-radius:14px;border:1px solid var(--line);min-width:0}
+.panel .hint{margin-top:5px}
+.bar{justify-content:space-between}
+#plan,#profile{display:block;width:100%;height:auto;color:var(--ink)}
+#plan{cursor:crosshair;max-height:545px;touch-action:manipulation}
+#profile{max-height:273px}
+.legend{gap:16px;font-size:13px;font-weight:500;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:13px;height:13px;background:var(--ice);border:1.4px solid var(--sky);border-radius:3px}
+.legend .ext:before{background:#ffdfac;border-color:#bf6e14}
+.legend .next:before{background:#fafbf9;border:1px dashed #7e8d8a}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.val{font:600 clamp(17px,2.1vw,25px)/1.28 Consolas,monospace;letter-spacing:-.05em}
+.details small{display:block;font-size:13px}
+#spot{color:var(--rust)}
+#readout{min-height:44px}
+.group{padding:13px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+input[type=range]{width:100%;margin:12px 0 6px}
+#delta{font-weight:750;color:var(--rust)}
+#depth{padding:8px 0 4px;line-height:1.35}
+#desc{background:#edf5f2;padding:11px 13px;border-left:3px solid var(--sky);font-size:14px;min-height:64px;margin-top:14px}
+#focus{margin-top:9px}
+svg text{font:15px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+svg .tag{font-weight:700;font-size:17px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+svg .axis{font-size:14px;fill:var(--muted);font-family:Consolas,monospace}
+svg .muted{fill:#667d7b}
+svg .picked{fill:var(--rust)}
+footer{margin-top:14px;padding:0 2px 6px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}main{padding:16px 6px}.panel{padding:15px}.tabs{gap:6px}button{padding:7px 10px}}
+@media (max-width:520px){#plan{max-height:none}.details{gap:4px}.panel{padding:12px}svg .tag{font-size:20px}svg .axis{font-size:16px}}
+[hidden]{display:none!important}
+#extra{display:block;width:100%;height:850px;border:0}
+#side{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+#side .bar{margin-bottom:6px}
+#side output{font-size:15px}
+#level{margin:6px 0}
+#sets button{padding:7px 10px}
+#shaft{margin:0 0 10px}
+</style>
+<main>
+<header class="top">
+<div>
+<div class="brand">Gravity Rush &nbsp; / &nbsp; PS Vita</div>
+<h1>Границы Хексевилля</h1>
+</div>
+<p class="hint" id="source">Геометрия из <code>city_outrange.evb</code> · без запуска игры</p>
+</header>
+<nav class="tabs" id="sets" aria-label="Набор ограничений"></nav>
+<button id="shaft" hidden>Показать отключённые границы спуска из EVB</button>
+<iframe id="extra" title="Сюжетный спуск и разломы" hidden></iframe>
+<div class="grid" id="city">
+<section class="panel">
+<div class="bar"><h2>Вид сверху</h2><code id="group"></code></div>
+<p class="hint">Выбери точку на плане или район под ним. Стрелки сдвигают курсор.</p>
+<svg id="plan" tabindex="0" role="img" aria-label="План объёмов контроля. Ось X направлена вправо, Z вниз." viewBox="0 0 568 574"></svg>
+<div class="bar" id="presets"></div>
+<p id="focus" class="hint"></p>
+<div id="side">
+<div class="bar"><h2>Боковые границы</h2><output id="yval"></output></div>
+<div class="bar"><label><input id="slice" type="checkbox"> Показать только срез по Y</label><button id="pointY">Высота точки</button></div>
+<input type="range" id="level" step="0.001" aria-label="Высота для расчёта боковых границ">
+<div class="bar"><output id="spanX"></output><output id="spanZ"></output></div>
+<p class="hint" id="sidehelp"></p>
+</div>
+</section>
+<section class="panel">
+<div class="bar"><h2 id="spot"></h2><output id="coords"></output></div>
+<div class="details">
+<div><small>Низ в оригинале</small><p class="val" id="old"></p></div>
+<div><small>Низ в модели</small><p class="val" id="low"></p></div>
+<div><small>Верх</small><p class="val" id="high"></p></div>
+</div>
+<p id="readout" class="hint" aria-live="polite"></p>
+<div class="group"><div class="bar"><h2>Вертикальный разрез</h2><small id="plane"></small></div>
+<svg id="profile" role="img" aria-label="Сечение по X и высоте Y для выбранной координаты Z" viewBox="0 0 568 248"></svg>
+<div class="legend"><span>Оригинал</span><span class="ext">Добавленная глубина</span><span class="next">Все районы на плане</span></div>
+</div>
+<div class="group">
+<div class="bar"><label for="slider"><b>Опустить нижние грани</b></label><output id="delta" for="slider"></output></div>
+<input type="range" min="0" max="1000" step="10" value="0" id="slider">
+<div class="bar"><button id="reset">Исходная глубина</button><button id="example">Опустить на 500</button></div>
+<p class="hint" id="depth"></p>
+</div>
+<p id="desc"></p>
+</section>
+</div>
+<footer id="foot">Зелёным показаны границы из файла игры. Внутренние линии отмечают их пересечения. Серый пунктир на плане показывает границы четырёх районов для сравнения. Бури, видимость объектов, коллизии и отдельные правила заданий в расчёт не входят. Масштаб Y меняется по набору. Страница работает локально и ничего в игре не меняет.</footer>
+</main>
+<script>
+"use strict"
+const data={"boxes":{"until_ep08":[[352.623077,-52.243309,-12.602535,174.709747,156.074585,128.612122,0.1094037151,496],[353.736511,-40.561565,-153.612061,148.293335,124.968628,92.323975,0.3807011746,544],[411.751556,0.323671,18.451658,88.279175,77.98008,108.460442,0.7055004375,592],[208.384705,-34.265907,-13.340432,102.517548,101.422997,87.899887,0.1094037151,640],[386.12735,0.443018,-201.522247,93.697784,84.168053,68.957695,-0.6356936036,688]],"until_ep10":[[411.751557,0.323671,18.451661,88.279175,77.98008,108.460442,0.7055004375,1008],[208.384706,-34.265909,-13.340434,102.517548,101.422997,87.899887,0.1094036772,1056],[386.127345,0.443018,-201.522246,93.697784,84.168053,68.957695,-0.6356935875,1104],[198.96988,40.691605,-226.209064,163.9646,144.346176,75.780777,0.7956258284,1152],[136.936325,27.040634,-353.767116,124.045631,150.358093,134.663467,1.0903368363,1200],[-55.020749,79.895611,-318.762921,211.891953,150.358093,127.581009,-1.1927252054,1248],[27.196016,53.628742,-444.95453,94.483185,150.358093,49.465851,1.3267992541,1296],[353.736507,-40.561565,-153.612065,148.293335,124.968628,92.323975,0.3807011393,1344],[352.623087,-52.243309,-12.602534,174.709747,156.074585,128.612122,0.1094036772,1392]],"until_ep12":[[411.751557,0.323671,18.451661,88.279175,77.98008,108.460442,0.7055004375,1712],[208.384706,-34.265909,-13.340434,102.517548,101.422997,87.899887,0.1094036772,1760],[386.127345,0.443018,-201.522246,93.697784,84.168053,68.957695,-0.6356935875,1808],[198.96988,40.691605,-226.209064,163.9646,144.346176,75.780777,0.7956258284,1856],[136.936325,27.040634,-353.767116,124.045631,150.358093,134.663467,1.0903368363,1904],[-55.020749,79.895611,-318.762921,211.891953,150.358093,127.581009,-1.1927252054,1952],[27.196016,53.628742,-444.95453,94.483185,150.358093,49.465851,1.3267992541,2000],[-202.371558,110.41116,-232.163059,177.473633,185.017349,116.781738,-0.8300150403,2048],[-294.483012,102.885578,-115.091921,181.218704,232.052536,139.717804,-1.5662926493,2096],[353.736507,-40.561565,-153.612065,148.293335,124.968628,92.323975,0.3807011393,2144],[352.623087,-52.243309,-12.602534,174.709747,156.074585,128.612122,0.1094036772,2192],[-147.698936,102.885578,-38.658361,97.152496,232.052536,46.559162,1.0332387779,2240]],"until_ep13":[[411.751557,0.323671,18.451661,88.279175,77.98008,108.460442,0.7055004375,2560],[208.384706,-34.265909,-13.340434,102.517548,101.422997,87.899887,0.1094036772,2608],[386.127345,0.443018,-201.522246,93.697784,84.168053,68.957695,-0.6356935875,2656],[198.96988,40.691605,-226.209064,163.9646,144.346176,75.780777,0.7956258284,2704],[136.936325,27.040634,-353.767116,124.045631,150.358093,134.663467,1.0903368363,2752],[-55.020749,79.895611,-318.762921,211.891953,150.358093,127.581009,-1.1927252054,2800],[27.196016,53.628742,-444.95453,94.483185,150.358093,49.465851,1.3267992541,2848],[-202.371558,110.41116,-232.163059,177.473633,185.017349,116.781738,-0.8300150403,2896],[-294.528426,102.885578,-125.177687,169.893494,232.052536,139.717804,-1.5662926493,2944],[10.416844,195.470043,264.43545,163.064728,253.670624,199.242844,-1.3724482269,2992],[1.725216,190.289715,441.941588,211.671432,253.670624,289.779907,-1.4183975042,3040],[-225.682031,177.930248,123.145419,154.541092,213.415115,169.403778,-1.2415129726,3088],[241.414313,66.182476,199.975298,208.337448,234.910263,206.057892,1.0199287365,3136],[353.736507,-40.561565,-153.612065,148.293335,124.968628,92.323975,0.3807011393,3184],[352.623087,-52.243309,-12.602534,174.709747,156.074585,128.612122,0.1094036772,3232],[-83.412161,177.930248,123.405871,154.541092,213.415115,52.303871,-0.4413066173,3280]],"until_epUG":[[-0.080361,-7347.797916,-2.098307,335.244537,297.929138,333.599701,1.5678536751,3600]],"to_underground":[[270.025656,86.316357,215.934486,208.337448,234.910263,174.285141,1.1059895671,3920],[-225.682031,177.930248,123.145419,154.541092,213.415115,169.403778,-1.2415129726,3968],[1.725216,190.289715,441.941588,211.671432,253.670624,289.779907,-1.4183975042,4016],[10.416844,195.470043,264.43545,163.064728,253.670624,199.242844,-1.3724482269,4064],[-294.528426,102.885578,-125.177687,169.893494,232.052536,139.717804,-1.5662926493,4112],[-202.371558,110.41116,-232.163059,177.473633,185.017349,116.781738,-0.8300150403,4160],[27.196016,53.628742,-444.95453,94.483185,150.358093,49.465851,1.3267992541,4208],[-51.256965,79.895611,-309.286602,198.032181,150.358093,127.581009,-1.1927252054,4256],[136.936325,27.040634,-353.767116,124.045631,150.358093,134.663467,1.0903368363,4304],[198.96988,40.691605,-226.209064,163.9646,144.346176,75.780777,0.7956258284,4352],[386.127345,0.443018,-201.522246,93.697784,84.168053,68.957695,-0.6356935875,4400],[208.384706,-34.265909,-13.340434,102.517548,101.422997,87.899887,0.1094036772,4448],[411.751557,0.323671,18.451661,88.279175,77.98008,108.460442,0.7055004375,4496],[341.512966,-72.610172,-148.719891,131.309723,91.944748,92.323975,0.3807011393,4544],[352.623087,-52.243309,-12.602534,160.587982,156.074585,128.612122,0.1094036772,4592],[0.000014,-2653.730534,-0.000012,300,2900,300,0,4640],[-83.412161,177.930248,123.405871,154.541092,213.415115,52.303871,-0.4413066173,4688]]},"points":{"cc":[351.72,-8.248,-35.73],"ed":[53.07,54.95,-192.8],"id":[-219.27,60.96,-84.07],"dt":[26.39,198.6,451.843],"ug":[66.69,-7198.64,101.16]}}
+
+const $=id=>document.getElementById(id)
+const NS='http://www.w3.org/2000/svg'
+const names={cc:'Ретромрак',ed:'Утеха',id:'Эндестрия',dt:'Торгоцентр',ug:'Донье',axis:'Ось башни'}
+const modes={
+  until_ep08:['Ретромрак','cc','В начале открыт один район. Пример — free_ep07. Включено пять объёмов.'],
+  until_ep10:['+ Утеха','ed','Утеха уже входит в границы. Пример — free_ep08. Выбрана другая версия городской карты.'],
+  until_ep12:['+ Эндестрия','id','Эндестрия входит в границы. Пример — free_ep10. Отдельная буря может вернуть Кэт независимо от этих объёмов.'],
+  until_ep13:['+ Торгоцентр','dt','Открыты Ретромрак, Утеха, Эндестрия и Торгоцентр. Примеры — free_ep13 и free_ep20.'],
+  to_underground:['Спуск из Торгоцентра','axis','Справочная геометрия из city_outrange.evb. Во время спуска эпизод отключает эту проверку. Для просмотра действующих сюжетных датчиков вернись к профилю спуска.'],
+  until_epUG:['Донье','ug','У города Донье собственный объём и контрольная точка. Примеры — free_ep15 и free_kaso. Наличие границ не означает загрузку города над ними.']
+}
+const g=data.boxes
+const cp={...data.points,axis:[0,0,0]}
+const points=['cc','ed','id','dt']
+const ink='#18756d', rust='#be4d2e', gray='#a5b4b1'
+const fmt=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).replace('-','−')
+const pct=0.365
+const X=x=>284+pct*x, Z=z=>263+pct*z
+const crossX=x=>63+(x+620)*0.397
+let mode='until_ep13',tag='dt',x=cp.dt[0],z=cp.dt[2],height=cp.dt[1]
+const districts=['until_ep08','until_ep10','until_ep12','until_ep13']
+const stages={to_underground:2,ruins:3,inferno:4,mirage:5}
+function el(parent,kind,attrs={},text){
+  const node=document.createElementNS(NS,kind)
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v)
+  if(text!==undefined)node.textContent=text
+  parent.append(node)
+  return node
+}
+function line(p,x1,y1,x2,y2,stroke=gray,w=1,dash=''){
+  el(p,'line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash})
+}
+function label(p,x,y,text,cls='axis',anchor='middle'){
+  el(p,'text',{x,y,class:cls,'text-anchor':anchor},text)
+}
+function btn(p,t,cb){
+  const b=document.createElement('button')
+  b.textContent=t
+  b.onclick=cb
+  p.append(b)
+  return b
+}
+function merged(ranges) {
+  const out=[]
+  for(const [lo,hi] of ranges.sort((a,b)=>a[0]-b[0])){
+    const last=out.at(-1)
+    if(last && lo<=last[1])last[1]=Math.max(hi,last[1])
+    else out.push([lo,hi])
+  }
+  return out
+}
+function vertical(a,b,boxes,depth=0){
+  const result=[]
+  for(const [cx,cy,cz,w,h,d,r] of boxes){
+    const c=Math.cos(r),s=Math.sin(r)
+    if(Math.abs((a-cx)*c-(b-cz)*s)<=w && Math.abs((a-cx)*s+(b-cz)*c)<=d)
+      result.push([cy-h-depth,cy+h])
+  }
+  return merged(result)
+}
+function corners([cx,cy,cz,w,h,d,r]){
+  const c=Math.cos(r),s=Math.sin(r)
+  return [[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[cx+u*c+v*s,cz-u*s+v*c])
+}
+function cut(box,at){
+  const list=corners(box)
+  const xs=[]
+  for(let i=0;i<4;i++){
+    const [x0,z0]=list[i],[x1,z1]=list[(i+1)%4]
+    if(Math.abs(z0-at)<1e-8)xs.push(x0)
+    if((at-z0)*(at-z1)<0)xs.push(x0+(x1-x0)*(at-z0)/(z1-z0))
+  }
+  if(xs.length<2)return null
+  return [Math.min(...xs),Math.max(...xs)]
+}
+function marker(p,xx,yy,chosen){
+  el(p,'circle',{cx:xx,cy:yy,r:chosen?6:4,fill:chosen?rust:'#fff',stroke:chosen?'white':ink,'stroke-width':2})
+}
+function crossSection(boxes,depth){
+  const active=boxes.filter(b=>height>=b[1]-b[4]-depth && height<=b[1]+b[4])
+  const ranges=(alongX)=>{
+    const list=active.map(b=>{
+      if(alongX)return cut(b,z)
+      const [cx,cy,cz,w,h,d,r]=b
+      return cut([cz,cy,cx,d,h,w,-r],x)
+    }).filter(Boolean)
+    const at=alongX?x:z
+    return merged(list).find(([lo,hi])=>lo<=at&&at<=hi)
+  }
+  const sx=ranges(true),sz=ranges(false)
+  const limits=s=>s?fmt(s[0])+' … '+fmt(s[1]):'—'
+  $('spanX').textContent='X  '+limits(sx)
+  $('spanZ').textContent='Z  '+limits(sz)
+  $('pointY').disabled=!tag
+  $('yval').textContent='Y = '+fmt(height)
+  $('level').value=height
+  $('sidehelp').textContent=(!sx?'На этой высоте точка вне границ. ':'Красные отрезки показывают границы на выбранной высоте. ')+
+    ($('slice').checked?'На плане виден только срез.':'На плане видны все высоты.')+(depth?' Учтена добавленная глубина.':'')
+  return {active,sx,sz}
+}
+function drawMap(boxes,available,depth){
+  const view=$('plan')
+  view.replaceChildren()
+  const {active,sx,sz}=crossSection(boxes,depth)
+  for(let v=-600;v<=600;v+=200){
+    line(view,X(v),Z(-620),X(v),Z(760),v?'#e4ece8':'#adbcb6')
+    line(view,X(-630),Z(v),X(635),Z(v),v?'#e4ece8':'#adbcb6')
+    label(view,X(v),Z(760)+19,v)
+    label(view,X(-630)-6,Z(v)+4,v,'axis','end')
+  }
+  label(view,548,Z(0)+5,'X')
+  label(view,X(0)+18,531,'Z')
+  function poly(p,b,ref){
+    const points=corners(b).map(([a,h])=>[X(a),Z(h)].join(',')).join(' ')
+    const node=el(p,'polygon',{points,fill:ref?'none':'#d6f1e8',stroke:ref?gray:ink,'stroke-dasharray':ref?'4 5':'none','stroke-width':ref?1:1.6,'fill-opacity':.53})
+    el(node,'title',{},'EVB 0x'+b[7].toString(16).toUpperCase()+' · Y от '+fmt(b[1]-b[4])+' до '+fmt(b[1]+b[4]))
+  }
+  if(mode!=='until_ep13' && mode!=='until_epUG')for(const box of g.until_ep13)poly(view,box,true)
+  for(const box of ($('slice').checked?active:boxes))poly(view,box,false)
+  line(view,X(-630),Z(z),X(635),Z(z),rust,1.4,'6 4')
+  line(view,X(x),Z(-620),X(x),Z(760),rust,1,'4 6')
+  if(sx)line(view,X(sx[0]),Z(z),X(sx[1]),Z(z),rust,2.4)
+  if(sz)line(view,X(x),Z(sz[0]),X(x),Z(sz[1]),rust,2.4)
+  for(const id of available){
+    const [a,y,b]=cp[id]
+    const open=vertical(a,b,boxes).some(([lo,hi])=>lo<=y&&y<=hi)
+    const active=tag===id
+    const px=X(a), py=Z(b)
+    if(open)marker(view,px,py,active)
+    else el(view,'circle',{cx:px,cy:py,r:4,fill:'white',stroke:gray,'stroke-width':2})
+    const dx=id==='id'?-10:11
+    label(view,px+dx,py+(id==='axis'?24:-9),names[id],'tag '+(active?'picked':open?'':'muted'),dx<0?'end':'start')
+  }
+  marker(view,X(x),Z(z),true)
+}
+
+function drawProfile(boxes, depth){
+  const view=$('profile')
+  view.replaceChildren()
+  const shaft=mode==='to_underground', ug=mode==='until_epUG'
+  const min=shaft?-5800:ug?-7750:-300-depth, max=shaft?600:ug?-6900:510
+  const Y=y=>15+198*(max-y)/(max-min)
+  const step=shaft?1000:depth>680?400:depth>220?250:200
+  for(let y=Math.ceil(min/step)*step;y<=max;y+=step){
+    line(view,63,Y(y),556,Y(y),y===0?'#99b2aa':'#dce6e2')
+    label(view,54,Y(y)+4,y,'axis','end')
+  }
+  for(let a=-600;a<=600;a+=200){
+    line(view,crossX(a),14,crossX(a),213,a?'#e4ece8':'#adbcb6')
+    label(view,crossX(a),232,a)
+  }
+  label(view,11,16,'Y')
+  label(view,552,211,'X')
+  const rects=[]
+  for(const box of boxes){
+    const range=cut(box,z)
+    if(!range)continue
+    const [left,right]=range
+    const y0=Y(box[1]+box[4]),y1=Y(box[1]-box[4]),y2=Y(box[1]-box[4]-depth)
+    const span={x:crossX(left),width:crossX(right)-crossX(left)}
+    if(depth)el(view,'rect',{...span,y:y1,height:y2-y1,fill:'#ffdfac',stroke:'#c68332','stroke-width':1})
+    rects.push({...span,y:y0,height:y1-y0})
+  }
+  for(const rect of rects)el(view,'rect',{...rect,fill:'#daeee8'})
+  for(const rect of rects)el(view,'rect',{...rect,fill:'none',stroke:ink,'stroke-width':1.3})
+  line(view,crossX(x),12,crossX(x),216,rust,1.5,'5 4')
+  if(height>=min && height<=max)line(view,63,Y(height),556,Y(height),rust,1,'4 5')
+  if(tag && tag!=='axis' && vertical(x,z,boxes).some(([a,b])=>a<=cp[tag][1]&&cp[tag][1]<=b))
+    marker(view,crossX(x),Y(cp[tag][1]),true)
+  if(!rects.length)label(view,307,115,'Здесь нет объёмов для выбранного этапа','tag')
+}
+const sets={},presets={}
+function selectable(){
+  if(mode==='until_epUG')return ['ug']
+  if(mode==='to_underground')return [...points,'axis']
+  return points
+}
+function pick(id,keepHeight=false){
+  const ix=points.indexOf(id)
+  if(districts.includes(mode)&&ix>districts.indexOf(mode)){
+    choose(districts[ix])
+    return
+  }
+  tag=id
+  x=cp[id][0]
+  z=cp[id][2]
+  if(!keepHeight)height=cp[id][1]
+  render()
+}
+function choose(next,reference=false){
+  const extra=Object.hasOwn(stages,next)&&!reference
+  const previous=mode
+  mode=next
+  for(const k in sets)sets[k].setAttribute('aria-pressed',k===mode)
+  $('city').hidden=$('foot').hidden=extra
+  $('extra').hidden=!extra
+  $('shaft').hidden=next!=='to_underground'
+  $('shaft').textContent=extra?'Показать отключённые границы спуска из EVB':'Вернуться к профилю спуска'
+  $('source').textContent=extra?'Сюжетные датчики · PS Vita':'Геометрия из city_outrange.evb · без запуска игры'
+  if(extra){
+    $('extra').title=sets[next].textContent
+    $('extra').src='side_limits.html?section='+stages[next]
+    return
+  }
+  const on=districts.includes(mode)
+  const keepY=on&&districts.includes(previous)&&$('slice').checked
+  if(!keepY)$('slice').checked=false
+  for(const id of ['slider','reset','example'])$(id).disabled=!on
+  for(const k in presets)presets[k].hidden=!selectable().includes(k)
+  $('desc').textContent=modes[mode][2]
+  $('group').textContent=mode+' · '+g[mode].length
+  pick(modes[mode][1],keepY)
+}
+function render(){
+  const boxes=g[mode],available=selectable()
+  const enabled=!$('slider').disabled
+  const depth=enabled?Number($('slider').value):0
+  $('level').min=mode==='until_epUG'?-7750:mode==='to_underground'?-5800:-300-depth
+  $('level').max=mode==='until_epUG'?-6900:mode==='to_underground'?600:510
+  height=Math.max(+$('level').min,Math.min(+$('level').max,height))
+  for(const id in presets)presets[id].setAttribute('aria-pressed',id===tag)
+  const a=vertical(x,z,boxes),b=vertical(x,z,boxes,depth)
+  $('spot').textContent=tag?names[tag]:'Выбранная точка'
+  $('coords').textContent='X '+fmt(x)+'  ·  Z '+fmt(z)
+  $('plane').textContent='При Z = '+fmt(z)
+  $('old').textContent=a.length?fmt(a[0][0]):'—'
+  $('low').textContent=b.length?fmt(b[0][0]):'—'
+  $('high').textContent=a.length?fmt(a.at(-1)[1]):'—'
+  $('delta').textContent=enabled?depth+' ед.':'Выкл.'
+  $('depth').textContent=enabled?
+    'Модель опускает низ каждого объёма. Верх и контур на плане остаются на месте.':
+    'Для сюжетного спуска и города Донье показаны только исходные границы.'
+  $('focus').textContent=mode==='until_epUG'?'Отмечена точка возврата в Донье.':
+    'Кружки отмечают точки возврата. Серые точки вне выбранных границ.'
+  const pieces=rs=>rs.map(([lo,hi])=>fmt(lo)+' … '+fmt(hi)).join(' и ')
+  let msg='По этим X и Z нет объёма. Увеличение глубины здесь ничего не меняет.'
+  if(a.length>1)msg='Раздельные интервалы Y в оригинале — '+pieces(a)+'.'+(depth?' В модели — '+pieces(b)+'.':'')
+  else if(a.length)msg=(tag&&tag!=='axis'?'Высота точки возврата Y = '+fmt(cp[tag][1])+'. ':'')+
+    (depth?'Новая граница ниже на '+depth+' ед.':'Границы рассчитаны по выбранным X и Z в игровых единицах.')
+  $('readout').textContent=msg
+  drawMap(boxes,available,depth)
+  drawProfile(boxes,depth)
+}
+function move(a,b){
+  tag=null
+  x=Math.max(-620,Math.min(620,a))
+  z=Math.max(-620,Math.min(750,b))
+  render()
+}
+$('plan').onclick=e=>{
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plan').getScreenCTM().inverse())
+  const id=selectable().find(k=>Math.hypot(X(cp[k][0])-pt.x,Z(cp[k][2])-pt.y)<10)
+  if(id)pick(id)
+  else move((pt.x-284)/pct,(pt.y-263)/pct)
+}
+$('plan').onkeydown=e=>{
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+  if(!delta)return
+  e.preventDefault()
+  const step=e.shiftKey?50:10
+  move(x+step*delta[0],z+step*delta[1])
+}
+$('slider').oninput=render
+$('level').oninput=e=>{
+  height=Number(e.target.value)
+  render()
+}
+$('slice').onchange=render
+$('pointY').onclick=()=>{if(tag)pick(tag)}
+$('shaft').onclick=()=>choose('to_underground',!$('extra').hidden)
+window.addEventListener('message',e=>{
+  if(e.source!==$('extra').contentWindow||e.data?.type!=='gravity-map-size')return
+  const h=e.data.height
+  if(Number.isFinite(h)&&h>0&&h<6000)$('extra').style.height=Math.ceil(h+3)+'px'
+})
+$('reset').onclick=()=>{$('slider').value=0
+  render()
+}
+$('example').onclick=()=>{$('slider').value=500
+  render()
+}
+for(const [id,m] of Object.entries(modes))sets[id]=btn($('sets'),m[0],()=>choose(id))
+for(const [id,title] of Object.entries({ruins:'Руины',inferno:'Инферно',mirage:'Мираж'}))sets[id]=btn($('sets'),title,()=>choose(id))
+for(const id in cp)presets[id]=btn($('presets'),names[id],()=>pick(id))
+choose('until_ep13')
+</script>
+</html>
