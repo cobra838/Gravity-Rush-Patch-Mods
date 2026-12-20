@@ -1,0 +1,32 @@
+{
+  "name": "Remove regional language restrictions",
+  "description": "Remove regional language restrictions",
+  "version": "1.0",
+  "note": "Selects the system language. Additional language resources must be provided separately.",
+  "patches": {
+    "0x25A64516": [
+      {
+        "_comment": "USA 1.00 (PCSA00011) and Europe 1.00 (PCSF00024)",
+        "offset": "0x17BA",
+        "original": "BB F1 00 0F 0C D1 0C 99 46 F2 D0 40 01 91 C8 F2 52 10 0F 21 01 60 43 F6 30 19 C8 F2 4B 19 7E E0 BB F1 01 0F 26 D1 01 98 03 28 04 DC 01 28 14 DD 02 28 03 DD 07 E0 11 28",
+        "replacement": "01 98 12 28 01 D9 01 20 01 90 47 F2 84 42 C8 F2 52 12 52 F8 20 90 58 46 03 28 0B D8 0F 21 00 28 03 D0 0D 21 01 28 00 D0 0C 21 46 F2 D0 42 C8 F2 52 12 11 60 00 F0 73 B8"
+      }
+    ],
+    "0xA8DD1E84": [
+      {
+        "_comment": "Japan 1.02 (PCSC00002)",
+        "offset": "0x17A6",
+        "original": "BB F1 00 0F 0C D1 0C 99 46 F2 D0 40 01 91 C8 F2 52 10 0F 21 01 60 43 F6 AC 09 C8 F2 4B 19 69 E0 BB F1 01 0F 26 D1 01 98 03 28 04 DC 01 28 14 DD 02 28 03 DD 07 E0 11 28 0A D0 0E E0",
+        "replacement": "01 98 12 28 01 D9 01 20 01 90 47 F2 84 42 C8 F2 52 12 52 F8 20 90 58 46 03 28 0D D8 0F 21 00 28 05 D0 03 28 03 D0 0D 21 01 28 00 D0 0C 21 46 F2 D0 42 C8 F2 52 12 11 60 00 F0 5C B8"
+      }
+    ],
+    "0xF712654C": [
+      {
+        "_comment": "Japan 1.00 (PCSC00002)",
+        "offset": "0x1506",
+        "original": "BA F1 00 0F 0C D1 0B 99 45 F2 D0 40 01 91 C8 F2 51 10 0F 21 01 60 44 F6 8C 29 C8 F2 4A 19 3A E0 BA F1 01 0F 0C D1 45 F2 D0 40 CD F8 04 80 C8 F2 51 10 0D 21 01 60 44 F6 90 29 C8 F2",
+        "replacement": "01 98 12 28 01 D9 01 20 01 90 46 F2 84 42 C8 F2 51 12 52 F8 20 90 50 46 03 28 0D D8 0F 21 00 28 05 D0 03 28 03 D0 0D 21 01 28 00 D0 0C 21 45 F2 D0 42 C8 F2 51 12 11 60 00 F0 2D B8"
+      }
+    ]
+  }
+}
