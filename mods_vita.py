@@ -458,8 +458,8 @@ def menu(mods, args):
 
 
 def show_mods(mods):
-    for number, (key, mod) in enumerate(mods.items(), 1):
-        print(f"{number}  {mod['description']}  [{key}]")
+    for number, mod in enumerate(mods.values(), 1):
+        print(f"{number}  {mod['name']}")
 
 
 def save(path, payload, source):
