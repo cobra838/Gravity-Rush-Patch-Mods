@@ -1,8 +1,10 @@
 {
   "name": "Remove regional language restrictions",
-  "description": "Remove regional language restrictions",
+  "description": "Gravity Rush now follows the PS Vita or Vita3K system language in every region. Change the system language and restart the game to switch translations.\nTo add a translation without replacing the originals, put txb/*_XX.txb, txb/FontTable_XX.bin and any missing fonts in a separate .psarc archive. Replace XX with the game's language code, e.g. RU for Russian.\nUS and EU releases also need gcd/sce_XX.gxt for the SCE splash screen. If missing, copy gcd/sce_EN.gxt (US) or gcd/sce_GB.gxt (EU) to that path, e.g. gcd/sce_RU.gxt. Japan needs no extra splash texture. Episode titles can keep their original textures.\nSystem IDs 0–18 are supported. ID 19 means Turkish on Vita and Latin American Spanish (LA) in the game. The mod uses English (EN) for ID 19 and unknown IDs. Spanish always selects ES.",
+  "description_ru": "Во всех регионах Gravity Rush использует системный язык PS Vita или Vita3K. Чтобы сменить перевод, выберите язык в настройках системы и перезапустите игру.\nЧтобы добавить перевод и сохранить оригиналы, поместите в отдельный архив .psarc файлы txb/*_XX.txb, таблицу txb/FontTable_XX.bin и недостающие шрифты. Вместо XX подставьте код языка в игре, например RU для русского.\nВ версиях США и Европы для заставки SCE также нужен файл gcd/sce_XX.gxt. Если его нет, скопируйте gcd/sce_EN.gxt (США) или gcd/sce_GB.gxt (Европа) под нужным именем, например gcd/sce_RU.gxt. Для японской версии дополнительная текстура заставки не нужна. Текстуры названий эпизодов можно оставить без изменений.\nПоддерживаются системные ID от 0 до 18. ID 19 на Vita означает турецкий, а в игре — латиноамериканский испанский (LA). Для ID 19 и неизвестных ID мод выбирает английский (EN). Для испанского во всех регионах используется ES.",
   "version": "1.0",
-  "note": "Selects the system language. Additional language resources must be provided separately.",
+  "note": "Uses the system language (IDs 0–18, Russian is 8). Turkish and unknown IDs fall back to EN. Spanish uses ES. LA cannot be selected separately. Supply missing TXB files, fonts and the US/EU splash texture (gcd/sce_XX.gxt) separately.",
+  "note_ru": "Игра использует системный язык (ID 0–18, русский — 8). Для турецкого и неизвестных ID включается EN. Испанскому соответствует ES. Выбрать LA отдельно нельзя. Недостающие TXB, шрифты и текстуру заставки для США и Европы (gcd/sce_XX.gxt) нужно добавить самостоятельно.",
   "patches": {
     "0x25A64516": [
       {
