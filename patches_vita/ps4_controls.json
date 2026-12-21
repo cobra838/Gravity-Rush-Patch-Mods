@@ -1,10 +1,10 @@
 {
   "name": "PS4 Controls",
-  "description": "Adds PS4-style controls alongside the original touch gestures. L1 and R1 keep the Vita shoulder actions. Press R2 while moving the left stick, or hold R2 and tilt the stick, to dodge on the ground or in the air. Press Square after dodging to counterattack.\nHold L2 + R2 to slide, steer with the left stick and release one trigger to drift. Cross jumps during a slide. In the mission list, L2 scrolls up and R2 scrolls down. The left stick selects the left, middle (neutral) or right column.\nRequires separately mapped triggers. When using Free Camera, press L1 + R1 + D-pad Down to toggle it.",
-  "description_ru": "Добавляет управление в стиле PS4 и сохраняет сенсорные жесты. L1 и R1 выполняют прежние действия L и R. Для уворота на земле или в воздухе нажмите R2 при отклонённом левом стике или удерживайте R2 и отклоните стик. Нажмите □ после уворота для контратаки.\nДля скольжения удерживайте L2 + R2. Поворачивайте левым стиком. В повороте отпустите один курок для дрифта. Нажмите × для прыжка. В списке заданий L2 прокручивает вверх, R2 — вниз. Левый стик выбирает столбец. В нейтральном положении выбран средний.\nНужны отдельно назначенные L2 и R2. Если установлен мод Free Camera, используйте L1 + R1 + ↓ для переключения камеры.",
+  "description": "Adds PS4-style controls alongside the original touch gestures. L1 and R1 keep the Vita shoulder actions. Press R2 while moving the left stick, or hold R2 and tilt the stick, to dodge on the ground or in the air. Press Square after dodging to counterattack.\nHold L2 + R2 to slide, steer with the left stick and release one trigger to drift. Cross jumps during a slide.\nRequires separately mapped triggers. When using Free Camera, press L1 + R1 + D-pad Down to toggle it.",
+  "description_ru": "Добавляет управление в стиле PS4 и сохраняет сенсорные жесты. L1 и R1 выполняют прежние действия L и R. Для уворота на земле или в воздухе нажмите R2 при отклонённом левом стике или удерживайте R2 и отклоните стик. Нажмите □ после уворота для контратаки.\nДля скольжения удерживайте L2 + R2. Поворачивайте левым стиком. В повороте отпустите один курок для дрифта. Нажмите × для прыжка.\nНужны отдельно назначенные L2 и R2. Если установлен мод Free Camera, используйте L1 + R1 + ↓ для переключения камеры.",
   "version": "0.1",
-  "note": "Experimental. R2 + left stick dodges. L2 + R2 slides. Release one trigger to drift. Cross jumps. In the mission list, choose a column with the left stick and scroll with L2/R2. Requires separate triggers.",
-  "note_ru": "Экспериментальная версия. R2 + левый стик — уворот, L2 + R2 — скольжение. Отпустите один курок для дрифта. × — прыжок. В списке заданий выберите столбец левым стиком и прокручивайте его с помощью L2/R2. Нужны отдельные курки.",
+  "note": "Experimental. R2 + left stick dodges. L2 + R2 slides. Release one trigger to drift. Cross jumps. Requires separate triggers.",
+  "note_ru": "Экспериментальная версия. R2 + левый стик — уворот, L2 + R2 — скольжение. Отпустите один курок для дрифта. × — прыжок. Нужны отдельные курки.",
   "patches": {
     "0x25A64516": [
       {
@@ -90,18 +90,6 @@
         "offset": "0x1A9E46",
         "original": "D9 F8 04 40",
         "replacement": "74 F2 0F FB"
-      },
-      {
-        "_comment": "Scroll the mission list column selected by the left stick, yielding to touch",
-        "offset": "0x41E53C",
-        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF 13 71 E0 FF 96 64 62 EF 12 51 31 FF 90 51 42 FF D6 2D F2 EF 03 44 22 EF 12 11 F8 EF E6 88 E0 FF 92 75 B0 EF C2 2C F7 EF 06 A4 44 FF 56 CD E4 FF 67 21 F6 EF 07 B4 61 EF B1 01 71 FF 90 51",
-        "replacement": "D7 F8 E0 02 03 28 31 DB 4C F2 08 30 C8 F2 68 10 D0 F8 A0 11 D0 F8 B0 21 00 29 04 D0 00 2A 25 D1 4F F0 3E 43 03 E0 00 2A 20 D0 4F F0 78 53 90 ED 04 0A F6 EE 00 0A 02 22 B4 EE 60 0A F1 EE 10 FA 08 DC 00 22 F1 EE 60 0A B4 EE 60 0A F1 EE 10 FA 00 DB 01 22 94 42 09 D1 07 EB 02 10 D0 F8 14 11 D0 F8 18 21 91 42 01 D0 C5 F8 4C 31 95 ED 53 0A 70 47"
-      },
-      {
-        "_comment": "Apply L2/R2 before native scroll inertia and limits",
-        "offset": "0x13C9D8",
-        "original": "95 ED 53 0A",
-        "replacement": "E1 F2 B0 FD"
       }
     ],
     "0xF712654C": [
@@ -188,18 +176,6 @@
         "offset": "0x1A336E",
         "original": "D9 F8 04 40",
         "replacement": "6D F2 41 F8"
-      },
-      {
-        "_comment": "Scroll the mission list column selected by the left stick, yielding to touch",
-        "offset": "0x4104C8",
-        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF 13 71 E0 FF 96 64 62 EF 12 51 31 FF 90 51 42 FF D6 2D F2 EF 03 44 22 EF 12 11 F8 EF E6 88 E0 FF 92 75 B0 EF C2 2C F7 EF 06 A4 44 FF 56 CD E4 FF 67 21 F6 EF 07 B4 61 EF B1 01 71 FF 90 51",
-        "replacement": "D7 F8 E0 02 03 28 31 DB 4B F2 20 20 C8 F2 67 10 D0 F8 A0 11 D0 F8 B0 21 00 29 04 D0 00 2A 25 D1 4F F0 3E 43 03 E0 00 2A 20 D0 4F F0 78 53 90 ED 04 0A F6 EE 00 0A 02 22 B4 EE 60 0A F1 EE 10 FA 08 DC 00 22 F1 EE 60 0A B4 EE 60 0A F1 EE 10 FA 00 DB 01 22 94 42 09 D1 07 EB 02 10 D0 F8 14 11 D0 F8 18 21 91 42 01 D0 C5 F8 4C 31 95 ED 53 0A 70 47"
-      },
-      {
-        "_comment": "Apply L2/R2 before native scroll inertia and limits",
-        "offset": "0x1369E0",
-        "original": "95 ED 53 0A",
-        "replacement": "D9 F2 72 FD"
       }
     ],
     "0xA8DD1E84": [
@@ -286,18 +262,6 @@
         "offset": "0x1A9E06",
         "original": "D9 F8 04 40",
         "replacement": "74 F2 EF FA"
-      },
-      {
-        "_comment": "Scroll the mission list column selected by the left stick, yielding to touch",
-        "offset": "0x41E4BC",
-        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF 13 71 E0 FF 96 64 62 EF 12 51 31 FF 90 51 42 FF D6 2D F2 EF 03 44 22 EF 12 11 F8 EF E6 88 E0 FF 92 75 B0 EF C2 2C F7 EF 06 A4 44 FF 56 CD E4 FF 67 21 F6 EF 07 B4 61 EF B1 01 71 FF 90 51",
-        "replacement": "D7 F8 E0 02 03 28 31 DB 4C F2 08 30 C8 F2 68 10 D0 F8 A0 11 D0 F8 B0 21 00 29 04 D0 00 2A 25 D1 4F F0 3E 43 03 E0 00 2A 20 D0 4F F0 78 53 90 ED 04 0A F6 EE 00 0A 02 22 B4 EE 60 0A F1 EE 10 FA 08 DC 00 22 F1 EE 60 0A B4 EE 60 0A F1 EE 10 FA 00 DB 01 22 94 42 09 D1 07 EB 02 10 D0 F8 14 11 D0 F8 18 21 91 42 01 D0 C5 F8 4C 31 95 ED 53 0A 70 47"
-      },
-      {
-        "_comment": "Apply L2/R2 before native scroll inertia and limits",
-        "offset": "0x13C998",
-        "original": "95 ED 53 0A",
-        "replacement": "E1 F2 90 FD"
       }
     ]
   }
