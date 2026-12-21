@@ -49,6 +49,21 @@ def catalog():
                     raise ValueError(f"Пустое поле {field}")
             if not isinstance(data["patches"], dict) or not data["patches"]:
                 raise ValueError("Нет правок")
+            options = data.get("options", {})
+            data["settings"] = {}
+            for key, option in options.items():
+                choices = option["choices"]
+                if not re.fullmatch(r"[a-z0-9_-]+", key) or option["default"] not in choices:
+                    raise ValueError(f"Проверьте опцию {key} и ее значение по умолчанию")
+                for value in choices:
+                    if not re.fullmatch(r"[a-z0-9_-]+", value):
+                        raise ValueError(f"Недопустимое значение {key}={value}")
+                data["settings"][key] = option["default"]
+            for entries in data["patches"].values():
+                for item in entries:
+                    for key, value in item.get("when", {}).items():
+                        if key not in options or value not in options[key]["choices"]:
+                            raise ValueError(f"Неизвестное условие {key}={value}")
             mods[path.stem] = data
         except (ValueError, KeyError, TypeError) as exc:
             raise ValueError(f"{path.name} — {exc}") from exc
@@ -74,6 +89,37 @@ def select_mods(mods, choices):
     return selected
 
 
+def configure(mods, selected, overrides, interactive=False):
+    supplied = {}
+    for arg in overrides:
+        name, sep, value = arg.partition("=")
+        mod, _, key = name.partition(".")
+        if not sep or mod not in selected or key not in mods[mod]["settings"]:
+            raise ValueError(f"Нет опции «{name}» у выбранных модов")
+        if name in supplied:
+            raise ValueError(f"Опция {name} указана дважды")
+        supplied[name] = value
+    for mod in selected:
+        data = mods[mod]
+        for key, option in data.get("options", {}).items():
+            name = f"{mod}.{key}"
+            choices = option["choices"]
+            value = supplied.get(name, option["default"])
+            if interactive and name not in supplied:
+                print(f"\n{data['name']} — {option['label']}")
+                for i, choice in enumerate(choices.values(), 1):
+                    print(f"{i}  {choice['label']}")
+                default = list(choices).index(value) + 1
+                answer = input(f"Вариант [{default}] > ").strip()
+                if answer:
+                    if not answer.isdecimal() or not 1 <= int(answer) <= len(choices):
+                        raise ValueError(f"Выберите вариант от 1 до {len(choices)}")
+                    value = list(choices)[int(answer) - 1]
+            if value not in choices:
+                raise ValueError(f"Для {name} доступны {', '.join(choices)}")
+            data["settings"][key] = value
+
+
 def changes_for(game, mods, selected, mode="eboot"):
     result = []
     for mod in selected:
@@ -82,6 +128,8 @@ def changes_for(game, mods, selected, mode="eboot"):
             raise ValueError(f"{mod} не поддерживает {game.title} {game.version}")
         for item in entries:
             if "formats" in item and mode not in item["formats"]:
+                continue
+            if any(mods[mod]["settings"][k] != v for k, v in item.get("when", {}).items()):
                 continue
             offset = int(item["offset"], 0)
             old = bytes.fromhex(item["original"])
@@ -110,7 +158,10 @@ def make_xml(plan, mods, selected):
             data = mods[mod]
             meta = ET.SubElement(root, "Metadata", Title="Gravity Rush", Name=data["name"])
             meta.set("Author", data.get("author", ""))
-            meta.set("Note", data.get("note", ""))
+            notes = [data.get("note", "")]
+            for key, value in data["settings"].items():
+                notes.append(data["options"][key]["choices"][value].get("note", ""))
+            meta.set("Note", " ".join(filter(None, notes)))
             meta.set("PatchVer", data["version"])
             meta.set("AppVer", game.version)
             meta.set("AppElf", "eboot.bin")
@@ -469,6 +520,8 @@ def menu(mods, args):
     default = " [1]" if len(mods) == 1 else ""
     choice = input("Номера модов через запятую" + default + " > ").strip()
     args.mod = [choice] if choice else None
+    selected = select_mods(mods, args.mod)
+    configure(mods, selected, args.option, interactive=True)
     print("\n1  Vita3K — patchlist.xml\n2  PS Vita — GravityRushMods.suprx\n3  Копия eboot.bin")
     args.mode = {"1": "xml", "2": "suprx", "3": "eboot"}.get(input("Формат > ").strip())
     if not args.mode:
@@ -481,6 +534,7 @@ def menu(mods, args):
         if index not in ("1", "2", "3", "4", "5"):
             raise ValueError("Выбери издание от 1 до 5")
         args.game = ("all", *GAMES)[int(index) - 1]
+    return selected
 
 
 def show_mods(mods):
@@ -507,17 +561,27 @@ def main():
     cli.add_argument("input", type=Path, nargs="?", help="Оригинальный eboot.bin для режима eboot (поддерживает только расшифрованные SELF)")
     cli.add_argument("--list", action="store_true", help="Список модов")
     cli.add_argument("-m", "--mod", action="append", help="Имя или номер мода, можно указать несколько через запятую")
+    cli.add_argument("--option", action="append", default=[], metavar="MOD.KEY=VALUE", help="Опция мода, например ps4_controls.steering=hybrid. Можно указать несколько раз")
     cli.add_argument("-g", "--game", choices=["all", *GAMES], default="all", help="Регион игры для Vita3K XML")
     cli.add_argument("-o", "--output", type=Path, help="Папка результата")
     args = cli.parse_args()
     mods = catalog()
     if args.list:
         show_mods(mods)
+        for mod, data in mods.items():
+            for key, option in data.get("options", {}).items():
+                print(f"--option {mod}.{key}={option['default']}  ({', '.join(option['choices'])})")
         return
-    if not args.mode:
-        menu(mods, args)
-    selected = select_mods(mods, args.mod)
+    if args.mode:
+        selected = select_mods(mods, args.mod)
+        configure(mods, selected, args.option)
+    else:
+        selected = menu(mods, args)
     dest = args.output or ROOT / "output" / "+".join(selected)
+    if not args.output:
+        for mod in selected:
+            for key, value in mods[mod]["settings"].items():
+                dest /= f"{key}-{value}"
     if args.mode != "xml" and args.game != "all":
         cli.error("--game используется только для XML. В других режимах версия определяется автоматически")
     if args.mode == "eboot":
