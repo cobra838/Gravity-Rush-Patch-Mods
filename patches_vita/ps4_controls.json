@@ -1,10 +1,33 @@
 {
   "name": "PS4 Controls",
-  "description": "Adds PS4-style controls alongside the original touch gestures. L1 and R1 keep the Vita shoulder actions. Press R2 while moving the left stick, or hold R2 and tilt the stick, to dodge on the ground or in the air. Press Square after dodging to counterattack.\nHold L2 + R2 to slide, steer with the left stick and release one trigger to drift. Cross jumps during a slide.\nRequires separately mapped triggers. When using Free Camera, press L1 + R1 + D-pad Down to toggle it.",
-  "description_ru": "Добавляет управление в стиле PS4 и сохраняет сенсорные жесты. L1 и R1 выполняют прежние действия L и R. Для уворота на земле или в воздухе нажмите R2 при отклонённом левом стике или удерживайте R2 и отклоните стик. Нажмите □ после уворота для контратаки.\nДля скольжения удерживайте L2 + R2. Поворачивайте левым стиком. В повороте отпустите один курок для дрифта. Нажмите × для прыжка.\nНужны отдельно назначенные L2 и R2. Если установлен мод Free Camera, используйте L1 + R1 + ↓ для переключения камеры.",
-  "version": "0.1",
-  "note": "Experimental. R2 + left stick dodges. L2 + R2 slides. Release one trigger to drift. Cross jumps. Requires separate triggers.",
-  "note_ru": "Экспериментальная версия. R2 + левый стик — уворот, L2 + R2 — скольжение. Отпустите один курок для дрифта. × — прыжок. Нужны отдельные курки.",
+  "description": "Adds PS4-style controls alongside the original touch gestures. L1 and R1 keep the Vita shoulder actions. Press R2 while moving the left stick, or hold R2 and tilt the stick, to dodge on the ground or in the air. Press Square after dodging to counterattack.\nHold L2 + R2 to slide. Choose hybrid, stick or native tilt steering when building the mod. In hybrid mode, steer by tilting the device or move the left stick sideways to override tilt. Release one trigger to drift. Cross jumps during a slide.\nRequires separately mapped triggers. When using Free Camera, press L1 + R1 + D-pad Down to toggle it.",
+  "description_ru": "Добавляет управление в стиле PS4 и сохраняет сенсорные жесты. L1 и R1 выполняют прежние действия L и R. Для уворота на земле или в воздухе нажмите R2 при отклонённом левом стике или удерживайте R2 и отклоните стик. Нажмите □ после уворота для контратаки.\nДля скольжения удерживайте L2 + R2. При сборке выберите гибридное управление, левый стик или штатное управление наклоном. В гибридном режиме поворачивайте наклоном устройства или отклоните левый стик в сторону, чтобы взять управление на себя. В повороте отпустите один курок для дрифта. Нажмите × для прыжка.\nНужны отдельно назначенные L2 и R2. Если установлен мод Free Camera, используйте L1 + R1 + ↓ для переключения камеры.",
+  "version": "0.2",
+  "note": "R2 + left stick dodges. L2 + R2 slides. Release one trigger to drift. Cross jumps. Requires separate triggers.",
+  "note_ru": "R2 + левый стик — уворот, L2 + R2 — скольжение. Отпустите один курок для дрифта. × — прыжок. Нужны отдельные курки.",
+  "options": {
+    "steering": {
+      "label": "Поворот при скольжении на L2 + R2",
+      "default": "hybrid",
+      "choices": {
+        "hybrid": {
+          "label": "Гибридный — наклон и левый стик с приоритетом стика",
+          "note": "Steer by tilting the device. Move the left stick sideways to override tilt.",
+          "note_ru": "Поворачивайте наклоном устройства. При отклонении влево или вправо приоритет получает левый стик."
+        },
+        "stick": {
+          "label": "Только левый стик, как на PS4",
+          "note": "Steer with the left stick during trigger slides.",
+          "note_ru": "При скольжении на курках L2 и R2 поворачивайте левым стиком."
+        },
+        "gyro": {
+          "label": "Наклон, как на Vita — без датчика доступен стик",
+          "note": "Use native Vita tilt steering with stick fallback when motion is unavailable.",
+          "note_ru": "Штатное управление наклоном Vita. Если датчик недоступен, игра использует стик."
+        }
+      }
+    }
+  },
   "patches": {
     "0x25A64516": [
       {
@@ -71,13 +94,19 @@
         "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
         "offset": "0x41E44C",
         "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
-        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47"
+        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
+        "when": {
+          "steering": "stick"
+        }
       },
       {
         "_comment": "Keep tilt steering for touch-only slides",
         "offset": "0x4352B4",
         "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 CA F8 00 BF"
+        "replacement": "E9 F7 CA F8 00 BF",
+        "when": {
+          "steering": "stick"
+        }
       },
       {
         "_comment": "Request a native dodge on R2 press or a fresh stick tilt, respecting action locks",
@@ -90,6 +119,24 @@
         "offset": "0x1A9E46",
         "original": "D9 F8 04 40",
         "replacement": "74 F2 0F FB"
+      },
+      {
+        "_comment": "Use native tilt inside the horizontal stick dead zone, including one-trigger drift",
+        "offset": "0x41E53C",
+        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF",
+        "replacement": "00 28 14 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
+        "when": {
+          "steering": "hybrid"
+        }
+      },
+      {
+        "_comment": "Select hybrid steering for trigger slides and preserve touch steering",
+        "offset": "0x4352B4",
+        "original": "00 28 98 F8 07 01",
+        "replacement": "E9 F7 42 F9 00 BF",
+        "when": {
+          "steering": "hybrid"
+        }
       }
     ],
     "0xF712654C": [
@@ -157,13 +204,19 @@
         "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
         "offset": "0x4103D8",
         "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
-        "replacement": "00 28 08 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47"
+        "replacement": "00 28 08 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
+        "when": {
+          "steering": "stick"
+        }
       },
       {
         "_comment": "Keep tilt steering for touch-only slides",
         "offset": "0x427234",
         "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 D0 F8 00 BF"
+        "replacement": "E9 F7 D0 F8 00 BF",
+        "when": {
+          "steering": "stick"
+        }
       },
       {
         "_comment": "Request a native dodge on R2 press or a fresh stick tilt, respecting action locks",
@@ -176,6 +229,24 @@
         "offset": "0x1A336E",
         "original": "D9 F8 04 40",
         "replacement": "6D F2 41 F8"
+      },
+      {
+        "_comment": "Use native tilt inside the horizontal stick dead zone, including one-trigger drift",
+        "offset": "0x4104C8",
+        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF",
+        "replacement": "00 28 14 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
+        "when": {
+          "steering": "hybrid"
+        }
+      },
+      {
+        "_comment": "Select hybrid steering for trigger slides and preserve touch steering",
+        "offset": "0x427234",
+        "original": "00 28 98 F8 07 01",
+        "replacement": "E9 F7 48 F9 00 BF",
+        "when": {
+          "steering": "hybrid"
+        }
       }
     ],
     "0xA8DD1E84": [
@@ -243,13 +314,19 @@
         "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
         "offset": "0x41E3CC",
         "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
-        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47"
+        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
+        "when": {
+          "steering": "stick"
+        }
       },
       {
         "_comment": "Keep tilt steering for touch-only slides",
         "offset": "0x435234",
         "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 CA F8 00 BF"
+        "replacement": "E9 F7 CA F8 00 BF",
+        "when": {
+          "steering": "stick"
+        }
       },
       {
         "_comment": "Request a native dodge on R2 press or a fresh stick tilt, respecting action locks",
@@ -262,6 +339,24 @@
         "offset": "0x1A9E06",
         "original": "D9 F8 04 40",
         "replacement": "74 F2 EF FA"
+      },
+      {
+        "_comment": "Use native tilt inside the horizontal stick dead zone, including one-trigger drift",
+        "offset": "0x41E4BC",
+        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF",
+        "replacement": "00 28 14 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
+        "when": {
+          "steering": "hybrid"
+        }
+      },
+      {
+        "_comment": "Select hybrid steering for trigger slides and preserve touch steering",
+        "offset": "0x435234",
+        "original": "00 28 98 F8 07 01",
+        "replacement": "E9 F7 42 F9 00 BF",
+        "when": {
+          "steering": "hybrid"
+        }
       }
     ]
   }
