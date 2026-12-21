@@ -1,0 +1,304 @@
+{
+  "name": "PS4 Controls",
+  "description": "Adds PS4-style controls alongside the original touch gestures. L1 and R1 keep the Vita shoulder actions. Press R2 while moving the left stick, or hold R2 and tilt the stick, to dodge on the ground or in the air. Press Square after dodging to counterattack.\nHold L2 + R2 to slide, steer with the left stick and release one trigger to drift. Cross jumps during a slide. In the mission list, L2 scrolls up and R2 scrolls down. The left stick selects the left, middle (neutral) or right column.\nRequires separately mapped triggers. When using Free Camera, press L1 + R1 + D-pad Down to toggle it.",
+  "description_ru": "Добавляет управление в стиле PS4 и сохраняет сенсорные жесты. L1 и R1 выполняют прежние действия L и R. Для уворота на земле или в воздухе нажмите R2 при отклонённом левом стике или удерживайте R2 и отклоните стик. Нажмите □ после уворота для контратаки.\nДля скольжения удерживайте L2 + R2. Поворачивайте левым стиком. В повороте отпустите один курок для дрифта. Нажмите × для прыжка. В списке заданий L2 прокручивает вверх, R2 — вниз. Левый стик выбирает столбец. В нейтральном положении выбран средний.\nНужны отдельно назначенные L2 и R2. Если установлен мод Free Camera, используйте L1 + R1 + ↓ для переключения камеры.",
+  "version": "0.1",
+  "note": "Experimental. R2 + left stick dodges. L2 + R2 slides. Release one trigger to drift. Cross jumps. In the mission list, choose a column with the left stick and scroll with L2/R2. Requires separate triggers.",
+  "note_ru": "Экспериментальная версия. R2 + левый стик — уворот, L2 + R2 — скольжение. Отпустите один курок для дрифта. × — прыжок. В списке заданий выберите столбец левым стиком и прокручивайте его с помощью L2/R2. Нужны отдельные курки.",
+  "patches": {
+    "0x25A64516": [
+      {
+        "_comment": "USA 1.00 (PCSA00011) and Europe 1.00 (PCSF00024) — Import sceCtrlReadBufferPositive2 at SELF load time",
+        "offset": "0x481178",
+        "original": "83 AB E7 67",
+        "replacement": "3E 6A 22 C4",
+        "formats": [
+          "eboot"
+        ]
+      },
+      {
+        "_comment": "Vita3K HLE entry or relocated SceCtrl import on Vita",
+        "offset": "0x41E400",
+        "original": "B4 FF 00 3C 02 FF 52 0D 20 EF 10 21",
+        "replacement": "00 00 00 EF 0E F0 A0 E1 3E 6A 22 C4",
+        "formats": [
+          "xml",
+          "suprx"
+        ],
+        "plugin_import": "sceCtrlReadBufferPositive2"
+      },
+      {
+        "_comment": "Read separate L1/R1 and L2/R2 controls",
+        "offset": "0x3DF58C",
+        "original": "9F F0 78 E9",
+        "replacement": "3E F0 38 EF",
+        "formats": [
+          "xml",
+          "suprx"
+        ]
+      },
+      {
+        "_comment": "Skip the unused stock debug movement body reserved for the input code",
+        "offset": "0x41DDA6",
+        "original": "D9 B0 40 F6",
+        "replacement": "00 F0 9E BE"
+      },
+      {
+        "_comment": "Keep Vita shoulder actions on L1/R1 and use pad slots 10/11 for L2/R2",
+        "offset": "0x41E40C",
+        "original": "B4 FF 01 0C 02 FF 02 1D 01 EF 00 0D B4 FF 40 0C BB FF C0 25 42 FF 52 0D 60 EF",
+        "replacement": "40 99 01 F4 40 72 01 F4 40 63 21 F4 70 61 41 EA 82 01 41 EA 93 01 C2 01 70 47"
+      },
+      {
+        "_comment": "Remap before held, pressed and released masks are calculated",
+        "offset": "0x3DF594",
+        "original": "40 99 C2 01",
+        "replacement": "3E F0 3A FF"
+      },
+      {
+        "_comment": "Combine trigger holds with the native left and right edge touches",
+        "offset": "0x41E428",
+        "original": "02 FF 70 2D 42 FF 52 0D 20 EF D0 0F 02 FF 50 0D 46 FF D0 6D 40 F6 DB 71 C4 F2 49 01 00 EE 10 1A 00 21 C4 F2",
+        "replacement": "4C F2 08 30 C8 F2 68 10 D0 F8 A0 11 00 29 00 D0 01 27 D0 F8 B0 11 00 29 01 D0 4F F0 01 08 A4 68 00 2F 70 47"
+      },
+      {
+        "_comment": "Feed both inputs into the original slide and drift state machine",
+        "offset": "0x1A99C4",
+        "original": "A4 68 00 2F",
+        "replacement": "74 F2 30 FD"
+      },
+      {
+        "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
+        "offset": "0x41E44C",
+        "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
+        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47"
+      },
+      {
+        "_comment": "Keep tilt steering for touch-only slides",
+        "offset": "0x4352B4",
+        "original": "00 28 98 F8 07 01",
+        "replacement": "E9 F7 CA F8 00 BF"
+      },
+      {
+        "_comment": "Request a native dodge on R2 press or a fresh stick tilt, respecting action locks",
+        "offset": "0x41E468",
+        "original": "52 5B 20 EE 28 0A DD ED 4C 0B DD ED 4E 1B DD ED 44 2B DD ED 46 3B DD ED 40 4B DD ED 42 5B B4 FF 00 0C B4 FF 40 0C 00 FF 52 0D 00 FF 54 4D 54 FF 52 01 04 EF 60 2D DD ED 48 0B DD ED 4A 1B BB FF 42 27 BB FF 42 46 02 EF 70 21 24 EF 72 0D 24 EF 74 0D 9D ED 30 4B 9D ED 32 5B DD ED 38 0B DD ED 3A 1B DD ED 3C 2B DD ED 3E 3B DD ED 34 8B DD ED 36 9B 40 FF 50 4D 42 EF F4 0D DD ED 2C 2B 08 EF F4 4D DD ED 2E 3B DD ED 28 8B DD ED 2A 9B DD ED 24 AB DD ED 26 BB 44 EF 74 8D 04 FF D0 4D 40 EF F4 2D 6E EF 42 08 08 EF D4 0D 02 EF 5E 41 42 EF F4 AD 40 EF DE 21 02 EF 5A 21 24 FF 5C 48 62 FF DC 28 22 FF 5C 28 40 EF DA 01 10 FF 7A 41 50 FF 7A 21 60 FF",
+        "replacement": "20 B5 25 46 D9 F8 04 40 D5 F8 B0 01 00 28 60 D0 D5 F8 A0 01 00 28 5C D1 D9 F8 08 00 C0 6D 00 28 57 D1 47 F2 18 50 C8 F2 52 10 00 68 00 28 50 D0 D0 F8 50 01 04 28 4C D1 D4 F8 08 03 49 F2 7C 21 88 42 46 D3 58 46 36 F4 32 FC D4 F8 0C 13 08 43 D4 F8 10 13 08 43 10 F0 11 0F 3A D1 FA F4 0C FC 00 28 36 D1 4D F2 0A 70 C3 F6 23 30 02 EE 10 0A 95 F8 AC 21 00 2A 0C D1 95 ED 08 0A 95 ED 0A 1A 60 EE 00 1A 41 EE 01 1A F4 EE 42 1A F1 EE 10 FA 1F DC 95 ED 04 0A 95 ED 06 1A 60 EE 00 1A 41 EE 01 1A F4 EE 42 1A F1 EE 10 FA 12 DD F1 EE E1 1A 80 EE 21 0A 81 EE 21 1A 00 20 00 EE 90 0A 01 EE 90 0A 04 F5 10 60 80 EC 04 0A 43 F6 98 20 C4 F8 E4 08 20 BD"
+      },
+      {
+        "_comment": "Keep the original grounded and airborne dodge and attack transitions",
+        "offset": "0x1A9E46",
+        "original": "D9 F8 04 40",
+        "replacement": "74 F2 0F FB"
+      },
+      {
+        "_comment": "Scroll the mission list column selected by the left stick, yielding to touch",
+        "offset": "0x41E53C",
+        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF 13 71 E0 FF 96 64 62 EF 12 51 31 FF 90 51 42 FF D6 2D F2 EF 03 44 22 EF 12 11 F8 EF E6 88 E0 FF 92 75 B0 EF C2 2C F7 EF 06 A4 44 FF 56 CD E4 FF 67 21 F6 EF 07 B4 61 EF B1 01 71 FF 90 51",
+        "replacement": "D7 F8 E0 02 03 28 31 DB 4C F2 08 30 C8 F2 68 10 D0 F8 A0 11 D0 F8 B0 21 00 29 04 D0 00 2A 25 D1 4F F0 3E 43 03 E0 00 2A 20 D0 4F F0 78 53 90 ED 04 0A F6 EE 00 0A 02 22 B4 EE 60 0A F1 EE 10 FA 08 DC 00 22 F1 EE 60 0A B4 EE 60 0A F1 EE 10 FA 00 DB 01 22 94 42 09 D1 07 EB 02 10 D0 F8 14 11 D0 F8 18 21 91 42 01 D0 C5 F8 4C 31 95 ED 53 0A 70 47"
+      },
+      {
+        "_comment": "Apply L2/R2 before native scroll inertia and limits",
+        "offset": "0x13C9D8",
+        "original": "95 ED 53 0A",
+        "replacement": "E1 F2 B0 FD"
+      }
+    ],
+    "0xF712654C": [
+      {
+        "_comment": "Japan 1.00 (PCSC00002) — Import sceCtrlReadBufferPositive2 at SELF load time",
+        "offset": "0x472C10",
+        "original": "83 AB E7 67",
+        "replacement": "3E 6A 22 C4",
+        "formats": [
+          "eboot"
+        ]
+      },
+      {
+        "_comment": "Vita3K HLE entry or relocated SceCtrl import on Vita",
+        "offset": "0x41038C",
+        "original": "B4 FF 00 3C 02 FF 52 0D 20 EF 10 21",
+        "replacement": "00 00 00 EF 0E F0 A0 E1 3E 6A 22 C4",
+        "formats": [
+          "xml",
+          "suprx"
+        ],
+        "plugin_import": "sceCtrlReadBufferPositive2"
+      },
+      {
+        "_comment": "Read separate L1/R1 and L2/R2 controls",
+        "offset": "0x3D1FC4",
+        "original": "9E F0 EA E9",
+        "replacement": "3E F0 E2 E9",
+        "formats": [
+          "xml",
+          "suprx"
+        ]
+      },
+      {
+        "_comment": "Skip the unused stock debug movement body reserved for the input code",
+        "offset": "0x40FD32",
+        "original": "D9 B0 40 F6",
+        "replacement": "00 F0 9E BE"
+      },
+      {
+        "_comment": "Keep Vita shoulder actions on L1/R1 and use pad slots 10/11 for L2/R2",
+        "offset": "0x410398",
+        "original": "B4 FF 01 0C 02 FF 02 1D 01 EF 00 0D B4 FF 40 0C BB FF C0 25 42 FF 52 0D 60 EF",
+        "replacement": "40 99 01 F4 40 72 01 F4 40 63 21 F4 70 61 41 EA 82 01 41 EA 93 01 C2 01 70 47"
+      },
+      {
+        "_comment": "Remap before held, pressed and released masks are calculated",
+        "offset": "0x3D1FCC",
+        "original": "40 99 C2 01",
+        "replacement": "3E F0 E4 F9"
+      },
+      {
+        "_comment": "Combine trigger holds with the native left and right edge touches",
+        "offset": "0x4103B4",
+        "original": "02 FF 70 2D 42 FF 52 0D 20 EF D0 0F 02 FF 50 0D 46 FF D0 6D 40 F6 DB 71 C4 F2 49 01 00 EE 10 1A 00 21 C4 F2",
+        "replacement": "4B F2 20 20 C8 F2 67 10 D0 F8 A0 11 00 29 00 D0 01 27 D0 F8 B0 11 00 29 01 D0 4F F0 01 08 A4 68 00 2F 70 47"
+      },
+      {
+        "_comment": "Feed both inputs into the original slide and drift state machine",
+        "offset": "0x1A2EEC",
+        "original": "A4 68 00 2F",
+        "replacement": "6D F2 62 FA"
+      },
+      {
+        "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
+        "offset": "0x4103D8",
+        "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
+        "replacement": "00 28 08 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47"
+      },
+      {
+        "_comment": "Keep tilt steering for touch-only slides",
+        "offset": "0x427234",
+        "original": "00 28 98 F8 07 01",
+        "replacement": "E9 F7 D0 F8 00 BF"
+      },
+      {
+        "_comment": "Request a native dodge on R2 press or a fresh stick tilt, respecting action locks",
+        "offset": "0x4103F4",
+        "original": "52 5B 20 EE 28 0A DD ED 4C 0B DD ED 4E 1B DD ED 44 2B DD ED 46 3B DD ED 40 4B DD ED 42 5B B4 FF 00 0C B4 FF 40 0C 00 FF 52 0D 00 FF 54 4D 54 FF 52 01 04 EF 60 2D DD ED 48 0B DD ED 4A 1B BB FF 42 27 BB FF 42 46 02 EF 70 21 24 EF 72 0D 24 EF 74 0D 9D ED 30 4B 9D ED 32 5B DD ED 38 0B DD ED 3A 1B DD ED 3C 2B DD ED 3E 3B DD ED 34 8B DD ED 36 9B 40 FF 50 4D 42 EF F4 0D DD ED 2C 2B 08 EF F4 4D DD ED 2E 3B DD ED 28 8B DD ED 2A 9B DD ED 24 AB DD ED 26 BB 44 EF 74 8D 04 FF D0 4D 40 EF F4 2D 6E EF 42 08 08 EF D4 0D 02 EF 5E 41 42 EF F4 AD 40 EF DE 21 02 EF 5A 21 24 FF 5C 48 62 FF DC 28 22 FF 5C 28 40 EF DA 01 10 FF 7A 41 50 FF 7A 21 60 FF",
+        "replacement": "20 B5 25 46 D9 F8 04 40 D5 F8 B0 01 00 28 60 D0 D5 F8 A0 01 00 28 5C D1 D9 F8 08 00 C0 6D 00 28 57 D1 46 F2 14 50 C8 F2 51 10 00 68 00 28 50 D0 D0 F8 50 01 04 28 4C D1 D4 F8 08 03 49 F2 7C 21 88 42 46 D3 58 46 43 F4 BC F8 D4 F8 0C 13 08 43 D4 F8 10 13 08 43 10 F0 11 0F 3A D1 02 F5 46 FD 00 28 36 D1 4D F2 0A 70 C3 F6 23 30 02 EE 10 0A 95 F8 AC 21 00 2A 0C D1 95 ED 08 0A 95 ED 0A 1A 60 EE 00 1A 41 EE 01 1A F4 EE 42 1A F1 EE 10 FA 1F DC 95 ED 04 0A 95 ED 06 1A 60 EE 00 1A 41 EE 01 1A F4 EE 42 1A F1 EE 10 FA 12 DD F1 EE E1 1A 80 EE 21 0A 81 EE 21 1A 00 20 00 EE 90 0A 01 EE 90 0A 04 F5 10 60 80 EC 04 0A 43 F6 98 20 C4 F8 E4 08 20 BD"
+      },
+      {
+        "_comment": "Keep the original grounded and airborne dodge and attack transitions",
+        "offset": "0x1A336E",
+        "original": "D9 F8 04 40",
+        "replacement": "6D F2 41 F8"
+      },
+      {
+        "_comment": "Scroll the mission list column selected by the left stick, yielding to touch",
+        "offset": "0x4104C8",
+        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF 13 71 E0 FF 96 64 62 EF 12 51 31 FF 90 51 42 FF D6 2D F2 EF 03 44 22 EF 12 11 F8 EF E6 88 E0 FF 92 75 B0 EF C2 2C F7 EF 06 A4 44 FF 56 CD E4 FF 67 21 F6 EF 07 B4 61 EF B1 01 71 FF 90 51",
+        "replacement": "D7 F8 E0 02 03 28 31 DB 4B F2 20 20 C8 F2 67 10 D0 F8 A0 11 D0 F8 B0 21 00 29 04 D0 00 2A 25 D1 4F F0 3E 43 03 E0 00 2A 20 D0 4F F0 78 53 90 ED 04 0A F6 EE 00 0A 02 22 B4 EE 60 0A F1 EE 10 FA 08 DC 00 22 F1 EE 60 0A B4 EE 60 0A F1 EE 10 FA 00 DB 01 22 94 42 09 D1 07 EB 02 10 D0 F8 14 11 D0 F8 18 21 91 42 01 D0 C5 F8 4C 31 95 ED 53 0A 70 47"
+      },
+      {
+        "_comment": "Apply L2/R2 before native scroll inertia and limits",
+        "offset": "0x1369E0",
+        "original": "95 ED 53 0A",
+        "replacement": "D9 F2 72 FD"
+      }
+    ],
+    "0xA8DD1E84": [
+      {
+        "_comment": "Japan 1.02 (PCSC00002) — Import sceCtrlReadBufferPositive2 at SELF load time",
+        "offset": "0x4810F8",
+        "original": "83 AB E7 67",
+        "replacement": "3E 6A 22 C4",
+        "formats": [
+          "eboot"
+        ]
+      },
+      {
+        "_comment": "Vita3K HLE entry or relocated SceCtrl import on Vita",
+        "offset": "0x41E380",
+        "original": "B4 FF 00 3C 02 FF 52 0D 20 EF 10 21",
+        "replacement": "00 00 00 EF 0E F0 A0 E1 3E 6A 22 C4",
+        "formats": [
+          "xml",
+          "suprx"
+        ],
+        "plugin_import": "sceCtrlReadBufferPositive2"
+      },
+      {
+        "_comment": "Read separate L1/R1 and L2/R2 controls",
+        "offset": "0x3DF50C",
+        "original": "9F F0 78 E9",
+        "replacement": "3E F0 38 EF",
+        "formats": [
+          "xml",
+          "suprx"
+        ]
+      },
+      {
+        "_comment": "Skip the unused stock debug movement body reserved for the input code",
+        "offset": "0x41DD26",
+        "original": "D9 B0 40 F6",
+        "replacement": "00 F0 9E BE"
+      },
+      {
+        "_comment": "Keep Vita shoulder actions on L1/R1 and use pad slots 10/11 for L2/R2",
+        "offset": "0x41E38C",
+        "original": "B4 FF 01 0C 02 FF 02 1D 01 EF 00 0D B4 FF 40 0C BB FF C0 25 42 FF 52 0D 60 EF",
+        "replacement": "40 99 01 F4 40 72 01 F4 40 63 21 F4 70 61 41 EA 82 01 41 EA 93 01 C2 01 70 47"
+      },
+      {
+        "_comment": "Remap before held, pressed and released masks are calculated",
+        "offset": "0x3DF514",
+        "original": "40 99 C2 01",
+        "replacement": "3E F0 3A FF"
+      },
+      {
+        "_comment": "Combine trigger holds with the native left and right edge touches",
+        "offset": "0x41E3A8",
+        "original": "02 FF 70 2D 42 FF 52 0D 20 EF D0 0F 02 FF 50 0D 46 FF D0 6D 40 F6 DB 71 C4 F2 49 01 00 EE 10 1A 00 21 C4 F2",
+        "replacement": "4C F2 08 30 C8 F2 68 10 D0 F8 A0 11 00 29 00 D0 01 27 D0 F8 B0 11 00 29 01 D0 4F F0 01 08 A4 68 00 2F 70 47"
+      },
+      {
+        "_comment": "Feed both inputs into the original slide and drift state machine",
+        "offset": "0x1A9984",
+        "original": "A4 68 00 2F",
+        "replacement": "74 F2 10 FD"
+      },
+      {
+        "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
+        "offset": "0x41E3CC",
+        "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
+        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47"
+      },
+      {
+        "_comment": "Keep tilt steering for touch-only slides",
+        "offset": "0x435234",
+        "original": "00 28 98 F8 07 01",
+        "replacement": "E9 F7 CA F8 00 BF"
+      },
+      {
+        "_comment": "Request a native dodge on R2 press or a fresh stick tilt, respecting action locks",
+        "offset": "0x41E3E8",
+        "original": "52 5B 20 EE 28 0A DD ED 4C 0B DD ED 4E 1B DD ED 44 2B DD ED 46 3B DD ED 40 4B DD ED 42 5B B4 FF 00 0C B4 FF 40 0C 00 FF 52 0D 00 FF 54 4D 54 FF 52 01 04 EF 60 2D DD ED 48 0B DD ED 4A 1B BB FF 42 27 BB FF 42 46 02 EF 70 21 24 EF 72 0D 24 EF 74 0D 9D ED 30 4B 9D ED 32 5B DD ED 38 0B DD ED 3A 1B DD ED 3C 2B DD ED 3E 3B DD ED 34 8B DD ED 36 9B 40 FF 50 4D 42 EF F4 0D DD ED 2C 2B 08 EF F4 4D DD ED 2E 3B DD ED 28 8B DD ED 2A 9B DD ED 24 AB DD ED 26 BB 44 EF 74 8D 04 FF D0 4D 40 EF F4 2D 6E EF 42 08 08 EF D4 0D 02 EF 5E 41 42 EF F4 AD 40 EF DE 21 02 EF 5A 21 24 FF 5C 48 62 FF DC 28 22 FF 5C 28 40 EF DA 01 10 FF 7A 41 50 FF 7A 21 60 FF",
+        "replacement": "20 B5 25 46 D9 F8 04 40 D5 F8 B0 01 00 28 60 D0 D5 F8 A0 01 00 28 5C D1 D9 F8 08 00 C0 6D 00 28 57 D1 47 F2 18 50 C8 F2 52 10 00 68 00 28 50 D0 D0 F8 50 01 04 28 4C D1 D4 F8 08 03 49 F2 7C 21 88 42 46 D3 58 46 36 F4 52 FC D4 F8 0C 13 08 43 D4 F8 10 13 08 43 10 F0 11 0F 3A D1 FA F4 2C FC 00 28 36 D1 4D F2 0A 70 C3 F6 23 30 02 EE 10 0A 95 F8 AC 21 00 2A 0C D1 95 ED 08 0A 95 ED 0A 1A 60 EE 00 1A 41 EE 01 1A F4 EE 42 1A F1 EE 10 FA 1F DC 95 ED 04 0A 95 ED 06 1A 60 EE 00 1A 41 EE 01 1A F4 EE 42 1A F1 EE 10 FA 12 DD F1 EE E1 1A 80 EE 21 0A 81 EE 21 1A 00 20 00 EE 90 0A 01 EE 90 0A 04 F5 10 60 80 EC 04 0A 43 F6 98 20 C4 F8 E4 08 20 BD"
+      },
+      {
+        "_comment": "Keep the original grounded and airborne dodge and attack transitions",
+        "offset": "0x1A9E06",
+        "original": "D9 F8 04 40",
+        "replacement": "74 F2 EF FA"
+      },
+      {
+        "_comment": "Scroll the mission list column selected by the left stick, yielding to touch",
+        "offset": "0x41E4BC",
+        "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF 13 71 E0 FF 96 64 62 EF 12 51 31 FF 90 51 42 FF D6 2D F2 EF 03 44 22 EF 12 11 F8 EF E6 88 E0 FF 92 75 B0 EF C2 2C F7 EF 06 A4 44 FF 56 CD E4 FF 67 21 F6 EF 07 B4 61 EF B1 01 71 FF 90 51",
+        "replacement": "D7 F8 E0 02 03 28 31 DB 4C F2 08 30 C8 F2 68 10 D0 F8 A0 11 D0 F8 B0 21 00 29 04 D0 00 2A 25 D1 4F F0 3E 43 03 E0 00 2A 20 D0 4F F0 78 53 90 ED 04 0A F6 EE 00 0A 02 22 B4 EE 60 0A F1 EE 10 FA 08 DC 00 22 F1 EE 60 0A B4 EE 60 0A F1 EE 10 FA 00 DB 01 22 94 42 09 D1 07 EB 02 10 D0 F8 14 11 D0 F8 18 21 91 42 01 D0 C5 F8 4C 31 95 ED 53 0A 70 47"
+      },
+      {
+        "_comment": "Apply L2/R2 before native scroll inertia and limits",
+        "offset": "0x13C998",
+        "original": "95 ED 53 0A",
+        "replacement": "E1 F2 90 FD"
+      }
+    ]
+  }
+}

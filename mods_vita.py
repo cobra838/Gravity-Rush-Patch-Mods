@@ -34,6 +34,7 @@ class Change(NamedTuple):
     offset: int
     old: bytes
     new: bytes
+    plugin_import: str = ""
 
 
 def catalog():
@@ -73,13 +74,15 @@ def select_mods(mods, choices):
     return selected
 
 
-def changes_for(game, mods, selected):
+def changes_for(game, mods, selected, mode="eboot"):
     result = []
     for mod in selected:
         entries = mods[mod]["patches"].get(f"0x{game.nid:08X}")
         if not entries:
             raise ValueError(f"{mod} не поддерживает {game.title} {game.version}")
         for item in entries:
+            if "formats" in item and mode not in item["formats"]:
+                continue
             offset = int(item["offset"], 0)
             old = bytes.fromhex(item["original"])
             new = bytes.fromhex(item["replacement"])
@@ -87,7 +90,10 @@ def changes_for(game, mods, selected):
                 raise ValueError(f"Проверьте размер и содержимое правки {mod} по адресу {offset:#x}")
             if offset < 0 or offset + len(old) > 0xFFFFFFFF:
                 raise ValueError(f"Ошибка смещения в {mod}")
-            result.append(Change(mod, offset, old, new))
+            symbol = item.get("plugin_import", "") if mode == "suprx" else ""
+            if symbol and (symbol not in CTRL_FUNCTIONS or offset % 4 or len(new) != 12):
+                raise ValueError(f"{mod} — неверный переход к {symbol}")
+            result.append(Change(mod, offset, old, new, symbol))
     result.sort(key=lambda c: c.offset)
     for first, second in zip(result, result[1:]):
         if first.offset + len(first.old) > second.offset:
@@ -188,9 +194,12 @@ IMPORTS = {
 }
 
 
-def emit_plugin_code(arm, groups):
+CTRL_FUNCTIONS = {"sceCtrlReadBufferPositive2": 0xC4226A3E}
+
+
+def emit_plugin_code(arm, groups, imports):
     emit, jump, mov = arm.words, arm.branch, arm.constant
-    for _, functions in IMPORTS.values():
+    for _, functions in imports.values():
         for name in functions:
             # Import slots resolved by the module loader.
             arm.mark(name)
@@ -294,10 +303,18 @@ def emit_plugin_code(arm, groups):
     for game, changes in groups.items():
         for c in changes:
             arm.block(("old", game.nid, c.offset), c.old)
-            arm.block(("new", game.nid, c.offset), c.new)
+            label = ("new", game.nid, c.offset)
+            if c.plugin_import:
+                # The loader relocates this pointer to the plugin's own ARM import.
+                arm.mark(label)
+                arm.words(0xE51FF004)  # ldr pc, [pc, #-4]
+                arm.pointer(c.plugin_import)
+                arm.words(0xE1A00000)
+            else:
+                arm.block(label, c.new)
 
 
-def emit_module_info(arm):
+def emit_module_info(arm, imports):
     # SceModuleInfo, module entry points and the mandatory module-info export.
     arm.mark("module")
     arm.words(0x01000000)
@@ -315,7 +332,7 @@ def emit_module_info(arm):
         arm.pointer(name)
 
     arm.mark("imports")
-    for lib, (nid, functions) in IMPORTS.items():
+    for lib, (nid, functions) in imports.items():
         arm.words(0x10034, len(functions) << 16, 0, 0, nid)
         arm.pointer(lib)
         arm.words(0)
@@ -325,12 +342,12 @@ def emit_module_info(arm):
     start = arm.symbols["exports"]
     bounds = (start, start + 32, arm.symbols["imports"], len(arm.text))
     struct.pack_into("<4I", arm.text, arm.symbols["module"] + 36, *bounds)
-    for lib in IMPORTS:
+    for lib in imports:
         arm.block(lib, lib.encode("ascii") + b"\0")
-    for lib, (_, functions) in IMPORTS.items():
+    for lib, (_, functions) in imports.items():
         arm.mark(("ids", lib))
         arm.words(*functions.values())
-    for lib, (_, functions) in IMPORTS.items():
+    for lib, (_, functions) in imports.items():
         arm.mark(("addresses", lib))
         for name in functions:
             arm.pointer(name)
@@ -394,10 +411,19 @@ def make_plugin(plan):
                 raise ValueError(f"Разные правки для NID 0x{game.nid:08X}")
             continue
         seen[game.nid] = changes
-        groups[game] = changes
+        # Install the controller import and handlers before their call sites.
+        # On unload taiHEN releases these changes in reverse order.
+        first_import = next((c.offset for c in changes if c.plugin_import), None)
+        if first_import is None:
+            groups[game] = changes
+        else:
+            groups[game] = sorted(changes, key=lambda c: c.offset < first_import)
+    imports = IMPORTS.copy()
+    if any(c.plugin_import for changes in groups.values() for c in changes):
+        imports["SceCtrl"] = (0xD197E3C7, CTRL_FUNCTIONS)
     arm = VitaModule()
-    emit_plugin_code(arm, groups)
-    emit_module_info(arm)
+    emit_plugin_code(arm, groups, imports)
+    emit_module_info(arm, imports)
     return pack_suprx(arm, max(map(len, groups.values())))
 
 
@@ -501,7 +527,7 @@ def main():
         key, base, size = parse_self(data)
         game = GAMES[key]
         print(game.title, game.version)
-        payload = make_eboot(data, base, size, changes_for(game, mods, selected))
+        payload = make_eboot(data, base, size, changes_for(game, mods, selected, args.mode))
         if not args.output:
             dest /= f"{game.title}_{game.version}"
         save(dest / "eboot.bin", payload, args.input)
@@ -509,7 +535,7 @@ def main():
     if args.input:
         cli.error("Путь к eboot.bin нужен только в режиме eboot")
     games = GAMES.values() if args.game == "all" else [GAMES[args.game]]
-    plan = {game: changes_for(game, mods, selected) for game in games}
+    plan = {game: changes_for(game, mods, selected, args.mode) for game in games}
     if args.mode == "xml":
         if args.game != "all" and not args.output:
             dest /= args.game
