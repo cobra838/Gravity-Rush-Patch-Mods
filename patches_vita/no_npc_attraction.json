@@ -1,0 +1,52 @@
+{
+  "name": "No Pedestrian Attraction",
+  "description": "Stops Kat's gravity field from lifting pedestrians as she flies past. Applies to the ambient crowd, including during missions. Dogs, objects and manual stasis keep their original behavior.",
+  "description_ru": "Кэт больше не подхватывает прохожих при полёте. Мод действует на фоновую толпу, в том числе во время заданий. Поведение собак, предметов и ручной захват стазисом остаются прежними.",
+  "version": "0.1",
+  "note": "Prevents automatic lift for pedestrians in the ambient crowd. Does not change manual stasis, objects or dogs.",
+  "note_ru": "Отключает автоматический подхват прохожих из фоновой толпы. Не меняет ручной стазис, предметы и собак.",
+  "patches": {
+    "0x25A64516": [
+      {
+        "_comment": "USA and Europe 1.00 (PCSA00011, PCSF00024) — route crowd gravity responses 4 and 5 to case 0 in the first human update",
+        "offset": "0x1E4DEC",
+        "original": "59 01 59 01",
+        "replacement": "06 00 06 00"
+      },
+      {
+        "_comment": "Route responses 4 and 5 to case 0 in the second human update",
+        "offset": "0x23D1D4",
+        "original": "59 01 59 01",
+        "replacement": "06 00 06 00"
+      }
+    ],
+    "0xF712654C": [
+      {
+        "_comment": "Japan 1.00 (PCSC00002) — route crowd gravity responses 4 and 5 to case 0 in the first human update",
+        "offset": "0x1DD8D8",
+        "original": "59 01 59 01",
+        "replacement": "06 00 06 00"
+      },
+      {
+        "_comment": "Route responses 4 and 5 to case 0 in the second human update",
+        "offset": "0x2314FC",
+        "original": "59 01 59 01",
+        "replacement": "06 00 06 00"
+      }
+    ],
+    "0xA8DD1E84": [
+      {
+        "_comment": "Japan 1.02 (PCSC00002) — route crowd gravity responses 4 and 5 to case 0 in the first human update",
+        "offset": "0x1E4DAC",
+        "original": "59 01 59 01",
+        "replacement": "06 00 06 00"
+      },
+      {
+        "_comment": "Route responses 4 and 5 to case 0 in the second human update",
+        "offset": "0x23D154",
+        "original": "59 01 59 01",
+        "replacement": "06 00 06 00"
+      }
+    ]
+  }
+}
