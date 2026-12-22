@@ -64,6 +64,11 @@ def catalog():
                     for key, value in item.get("when", {}).items():
                         if key not in options or value not in options[key]["choices"]:
                             raise ValueError(f"Неизвестное условие {key}={value}")
+                    if "option" in item:
+                        key = item["option"]
+                        variants = item["replacement"]
+                        if key not in options or not isinstance(variants, dict) or variants.keys() != options[key]["choices"].keys():
+                            raise ValueError(f"Проверьте варианты правки {item['offset']} для опции {key}")
             mods[path.stem] = data
         except (ValueError, KeyError, TypeError) as exc:
             raise ValueError(f"{path.name} — {exc}") from exc
@@ -120,6 +125,16 @@ def configure(mods, selected, overrides, interactive=False):
             data["settings"][key] = value
 
 
+def supported_games(mods, selected):
+    games = {}
+    for key, game in GAMES.items():
+        if all(f"0x{game.nid:08X}" in mods[mod]["patches"] for mod in selected):
+            games[key] = game
+    if not games:
+        raise ValueError("У выбранных модов нет общего издания игры")
+    return games
+
+
 def changes_for(game, mods, selected, mode="eboot"):
     result = []
     for mod in selected:
@@ -133,7 +148,13 @@ def changes_for(game, mods, selected, mode="eboot"):
                 continue
             offset = int(item["offset"], 0)
             old = bytes.fromhex(item["original"])
-            new = bytes.fromhex(item["replacement"])
+            replacement = item["replacement"]
+            if "option" in item:
+                choice = mods[mod]["settings"][item["option"]]
+                replacement = replacement[choice]
+                if replacement is None:
+                    continue
+            new = bytes.fromhex(replacement)
             if not old or len(old) != len(new) or old == new:
                 raise ValueError(f"Проверьте размер и содержимое правки {mod} по адресу {offset:#x}")
             if offset < 0 or offset + len(old) > 0xFFFFFFFF:
@@ -156,11 +177,16 @@ def make_xml(plan, mods, selected):
         ET.SubElement(group, "ID").text = game.title
         for mod in selected:
             data = mods[mod]
-            meta = ET.SubElement(root, "Metadata", Title="Gravity Rush", Name=data["name"])
-            meta.set("Author", data.get("author", ""))
+            name = data["name"]
             notes = [data.get("note", "")]
             for key, value in data["settings"].items():
-                notes.append(data["options"][key]["choices"][value].get("note", ""))
+                option = data["options"][key]
+                choice = option["choices"][value]
+                if option.get("include_in_xml_name"):
+                    name += " — " + choice["label"]
+                notes.append(choice.get("note", ""))
+            meta = ET.SubElement(root, "Metadata", Title="Gravity Rush", Name=name)
+            meta.set("Author", data.get("author", ""))
             meta.set("Note", " ".join(filter(None, notes)))
             meta.set("PatchVer", data["version"])
             meta.set("AppVer", game.version)
@@ -529,11 +555,15 @@ def menu(mods, args):
     if args.mode == "eboot":
         args.input = Path(input("Путь к исходному eboot.bin > ").strip().strip('"'))
     elif args.mode == "xml":
-        print("\n1  Все издания\n2  США 1.00\n3  Европа 1.00\n4  Япония 1.00\n5  Япония 1.02")
+        games = supported_games(mods, selected)
+        regions = {"us": "США", "eu": "Европа", "jp100": "Япония", "jp102": "Япония"}
+        print("\n1  Все поддерживаемые издания")
+        for i, (key, game) in enumerate(games.items(), 2):
+            print(f"{i}  {regions[key]} {game.version}")
         index = input("Издание [1] > ").strip() or "1"
-        if index not in ("1", "2", "3", "4", "5"):
-            raise ValueError("Выбери издание от 1 до 5")
-        args.game = ("all", *GAMES)[int(index) - 1]
+        if not index.isdecimal() or not 1 <= int(index) <= len(games) + 1:
+            raise ValueError(f"Выберите издание от 1 до {len(games) + 1}")
+        args.game = ("all", *games)[int(index) - 1]
     return selected
 
 
@@ -598,7 +628,9 @@ def main():
         return
     if args.input:
         cli.error("Путь к eboot.bin нужен только в режиме eboot")
-    games = GAMES.values() if args.game == "all" else [GAMES[args.game]]
+    games = supported_games(mods, selected).values() if args.game == "all" else [GAMES[args.game]]
+    if args.game == "all" and len(games) < len(GAMES):
+        print("Поддерживаемые издания", ", ".join(f"{g.title} {g.version}" for g in games))
     plan = {game: changes_for(game, mods, selected, args.mode) for game in games}
     if args.mode == "xml":
         if args.game != "all" and not args.output:
