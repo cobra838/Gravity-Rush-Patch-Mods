@@ -2,7 +2,7 @@
   "name": "Frame Rate Unlock",
   "description": "Experimental frame timing for US, EU and JP 1.02. Fixed assumes the selected refresh rate. Dynamic adjusts gameplay timing to measured frame duration. 120 FPS requires an emulator that supplies 120 Hz display timing. This mod does not change the display refresh rate.",
   "description_ru": "Экспериментальные режимы для US, EU и JP 1.02. Fixed задаёт постоянный шаг. Dynamic учитывает время последних 32 кадров. Для 120 FPS нужен эмулятор с частотой обновления виртуального дисплея 120 Гц. Мод сам эту частоту не меняет.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "note": "Experimental. Disable earlier frame rate patches. Select one frame rate patch only.",
   "note_ru": "Экспериментальная версия. Включайте только один режим частоты кадров.",
   "options": {
@@ -1862,6 +1862,234 @@
         }
       },
       {
+        "_comment": "Motion relative to the pose anchors, PS4 0x2D3EBC",
+        "offset": "0x199AFE",
+        "original": "20 EF 46 6D",
+        "replacement": "D0 F2 53 B8"
+      },
+      {
+        "_comment": "First angular impulse in 30 Hz units, PS4 0x2D4168 through 0x2D42E3",
+        "offset": "0x199D22",
+        "original": "D4 ED 01 1A",
+        "replacement": "CF F2 5D BF"
+      },
+      {
+        "_comment": "First restoring term, PS4 0x2D437E",
+        "offset": "0x199D9E",
+        "original": "73 EE 61 0A",
+        "replacement": "CF F2 35 BF"
+      },
+      {
+        "_comment": "First joint retention, PS4 0x2D438E",
+        "offset": "0x199DA6",
+        "original": "20 EE 80 0A",
+        "replacement": "CF F2 41 BF"
+      },
+      {
+        "_comment": "Second angular impulse at joint zero, PS4 0x2D4404",
+        "offset": "0x199DE6",
+        "original": "30 EE A1 0A",
+        "replacement": "CF F2 31 BF"
+      },
+      {
+        "_comment": "Time the second impulse at joint four, PS4 0x2D4446",
+        "offset": "0x199E12",
+        "original": "30 EE 80 0A",
+        "replacement": "CF F2 2B BF"
+      },
+      {
+        "_comment": "Time the second impulse at joints five and six, PS4 0x2D4446",
+        "offset": "0x199E28",
+        "original": "40 EE 29 0A",
+        "replacement": "CF F2 30 BF"
+      },
+      {
+        "_comment": "Time the second impulse at joints five and six, PS4 0x2D4446",
+        "offset": "0x199E3E",
+        "original": "40 EE 29 0A",
+        "replacement": "CF F2 35 BF"
+      },
+      {
+        "_comment": "Second axis limit response, PS4 0x2D4477 and 0x2D449C",
+        "offset": "0x199E66",
+        "original": "40 EE 0B 1A",
+        "replacement": "CF F2 31 BF"
+      },
+      {
+        "_comment": "Second axis limit response, PS4 0x2D4477 and 0x2D449C",
+        "offset": "0x199E7E",
+        "original": "40 EE 0B 1A",
+        "replacement": "CF F2 35 BF"
+      },
+      {
+        "_comment": "Second restoring term, PS4 0x2D44D0",
+        "offset": "0x199EC6",
+        "original": "33 EE 61 0A",
+        "replacement": "CF F2 21 BF"
+      },
+      {
+        "_comment": "Second joint retention, PS4 0x2D3CC4",
+        "offset": "0x199ED6",
+        "original": "20 EE 20 0A",
+        "replacement": "CF F2 29 BF"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A24C",
+        "original": "EF F1 E4 FC",
+        "replacement": "CF F2 70 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A27C",
+        "original": "EF F1 CC FC",
+        "replacement": "CF F2 58 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A2C2",
+        "original": "EF F1 A9 FC",
+        "replacement": "CF F2 35 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A2EA",
+        "original": "EF F1 95 FC",
+        "replacement": "CF F2 21 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A312",
+        "original": "EF F1 81 FC",
+        "replacement": "CF F2 0D FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A346",
+        "original": "EF F1 67 FC",
+        "replacement": "CF F2 F3 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A376",
+        "original": "EF F1 4F FC",
+        "replacement": "CF F2 DB FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A3A2",
+        "original": "EF F1 39 FC",
+        "replacement": "CF F2 C5 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A45C",
+        "original": "EF F1 DC FB",
+        "replacement": "CF F2 68 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A480",
+        "original": "EF F1 CA FB",
+        "replacement": "CF F2 56 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A4A0",
+        "original": "EF F1 BA FB",
+        "replacement": "CF F2 46 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A4CC",
+        "original": "EF F1 A4 FB",
+        "replacement": "CF F2 30 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A4F0",
+        "original": "EF F1 92 FB",
+        "replacement": "CF F2 1E FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A51C",
+        "original": "EF F1 7C FB",
+        "replacement": "CF F2 08 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A540",
+        "original": "EF F1 6A FB",
+        "replacement": "CF F2 F6 FA"
+      },
+      {
+        "_comment": "Angular damping on both axes = 0.94 ^ (30 dt), PS4 0x2D6963",
+        "offset": "0x19A68C",
+        "original": "03 EE 10 1A",
+        "replacement": "CF F2 22 BA"
+      },
+      {
+        "_comment": "Time the angular input on both axes before clamping, PS4 0x2D6999 and 0x2D69C5",
+        "offset": "0x19A690",
+        "original": "29 EE 01 1A",
+        "replacement": "CF F2 2E BA"
+      },
+      {
+        "_comment": "Use the same damping on the second axis",
+        "offset": "0x19A6D4",
+        "original": "02 EE 10 1A",
+        "replacement": "B0 EE 43 2A"
+      },
+      {
+        "_comment": "Scale the three local turn angles, including the 1.0 and 0.6 branches, PS4 0x2D69F8",
+        "offset": "0x19A732",
+        "original": "20 EE 49 0A",
+        "replacement": "CF F2 ED B9"
+      },
+      {
+        "_comment": "Apply the incremental body rotation in 30 Hz units before creating the quaternion, PS4 0x2D6C74",
+        "offset": "0x19A7CC",
+        "original": "90 ED 00 0A",
+        "replacement": "CF F2 72 B9"
+      },
+      {
+        "_comment": "Gravity transition orientation blend, PS4 0x2D7217 and 0x2D734A",
+        "offset": "0x19A910",
+        "original": "EF F1 82 F9",
+        "replacement": "CF F2 0E F9"
+      },
+      {
+        "_comment": "Gravity transition orientation blend, PS4 0x2D7217 and 0x2D734A",
+        "offset": "0x19A974",
+        "original": "EF F1 50 F9",
+        "replacement": "CF F2 DC F8"
+      },
+      {
+        "_comment": "Body lean response, PS4 0x2D7A9C",
+        "offset": "0x19ABA4",
+        "original": "00 EE 81 0A",
+        "replacement": "CE F2 D0 BF"
+      },
+      {
+        "_comment": "Time both pose targets while preserving the original 0.3 gain, PS4 0x2D7ADA",
+        "offset": "0x19ABE6",
+        "original": "00 EE 8B 0A",
+        "replacement": "CE F2 BF BF"
+      },
+      {
+        "_comment": "Apply the second pose response",
+        "offset": "0x19ABF6",
+        "original": "41 EE 8B 0A",
+        "replacement": "41 EE 82 0A"
+      },
+      {
+        "_comment": "Pose weight response, PS4 0x2D7BB8",
+        "offset": "0x19AC52",
+        "original": "01 EE 20 0A",
+        "replacement": "CE F2 99 BF"
+      },
+      {
         "_comment": "Movement vector damping, PS4 0x2E54A7",
         "offset": "0x1A3CC2",
         "original": "BC FF 01 0C",
@@ -3147,6 +3375,36 @@
           "60_dynamic": "EA F7 72 B9",
           "120_fixed": "EA F7 92 B8",
           "120_dynamic": "EA F7 72 B9"
+        }
+      },
+      {
+        "_comment": "Share identical structure copy instructions to make room for the pose timing helpers",
+        "offset": "0x4691AE",
+        "original": "92 ED 1C 0A D2 ED 1D 0A",
+        "replacement": "00 F0 77 FC 00 F0 7C B9"
+      },
+      {
+        "_comment": "Return to each copy routine after the shared fields",
+        "offset": "0x4694AA",
+        "original": "CC ED 7B 1A",
+        "replacement": "00 F0 FF BA"
+      },
+      {
+        "_comment": "Share identical structure copy instructions to make room for the pose timing helpers",
+        "offset": "0x469A96",
+        "original": "92 ED 1C 0A D2 ED 1D 0A",
+        "replacement": "00 F0 03 F8 00 F0 7C B9"
+      },
+      {
+        "_comment": "Shared copy entry and return, body rotation and orientation response",
+        "offset": "0x469AA0",
+        "original": "1E 1A D2 ED 1F 1A 8C ED 1C 0A CC ED 1D 0A 8C ED 1E 1A CC ED 1F 1A 92 ED 20 0A D2 ED 21 0A 92 ED 22 1A D2 ED 23 1A 8C ED 20 0A CC ED 21 0A 8C ED 22 1A CC ED 23 1A 92 ED 24 0A D2 ED 25 0A 92 ED 26 1A D2 ED 27 1A 8C ED 24 0A CC ED 25 0A 8C ED 26 1A CC ED 27 1A 92 ED 28 0A D2 ED 29 0A 92 ED 2A 1A D2 ED 2B 1A 8C ED 28 0A CC ED 29 0A 8C ED 2A 1A CC ED 2B 1A D2 F8 B0 00 CC F8 B0 00 D2 F8 B4 00 CC F8 B4 00 D2 F8 B8 00 CC F8 B8 00 D2 F8 BC 00 CC F8 BC 00 92 ED 30 0A D2 ED 31 0A 92 ED 32 1A D2 ED 33 1A 8C ED 30 0A CC ED 31 0A 8C ED 32 1A CC ED 33 1A 92 ED 34 0A D2 ED 35 0A 92 ED 36 1A D2 ED 37 1A 8C ED 34 0A CC ED 35 0A 8C ED 36 1A CC ED 37 1A 92 ED 38 0A D2 ED 39 0A 92 ED 3A 1A D2 ED 3B 1A 8C ED 38 0A CC ED 39 0A 8C ED 3A 1A CC ED 3B 1A 92 ED 3C 0A D2 ED 3D 0A 92 ED 3E 1A D2 ED 3F 1A 8C ED 3C 0A CC ED 3D 0A 8C ED 3E 1A CC ED 3F 1A D2 F8 00 01 CC F8 00 01 D2 F8 04 01 CC F8 04 01 D2 F8 08 01 CC F8 08 01 D2 F8 0C 01 CC F8 0C 01 92 ED 44 0A D2 ED 45 0A 92 ED 46 1A D2 ED 47 1A 8C ED 44 0A CC ED 45 0A 8C ED 46 1A CC ED 47 1A 92 ED 48 0A D2 ED 49 0A 92 ED 4A 1A D2 ED 4B 1A 8C ED 48 0A CC ED 49 0A 8C ED 4A 1A CC ED 4B 1A 92 ED 4C 0A D2 ED 4D 0A 92 ED 4E 1A D2 ED 4F 1A 8C ED 4C 0A CC ED 4D 0A 8C ED 4E 1A CC ED 4F 1A 92 ED 50 0A D2 ED 51 0A 92 ED 52 1A D2 ED 53 1A 8C ED 50 0A CC ED 51 0A 8C ED 52 1A CC ED 53 1A D2 F8 50 01 CC F8 50 01 D2 F8 54 01 CC F8 54 01 D2 F8 58 01 CC F8 58 01 D2 F8 5C 01 CC F8 5C 01 92 ED 58 0A D2 ED 59 0A 92 ED 5A 1A D2 ED 5B 1A 8C ED 58 0A CC ED 59 0A 8C ED 5A 1A CC ED 5B 1A 92 ED 5C 0A D2 ED 5D 0A 92 ED 5E 1A D2 ED 5F 1A 8C ED 5C 0A CC ED 5D 0A 8C ED 5E 1A CC ED 5F 1A 92 ED 60 0A D2 ED 61 0A 92 ED 62 1A D2 ED 63 1A 8C ED 60 0A CC ED 61 0A 8C ED 62 1A CC ED 63 1A 92 ED 64 0A D2 ED 65 0A 92 ED 66 1A D2 ED 67 1A 8C ED 64 0A CC ED 65 0A 8C ED 66 1A CC ED 67 1A D2 F8 A0 01 CC F8 A0 01 D2 F8 A4 01 CC F8 A4 01 D2 F8 A8 01 CC F8 A8 01 D2 F8 AC 01 CC F8 AC 01 92 ED 6C 0A D2 ED 6D 0A 92 ED 6E 1A D2 ED 6F 1A 8C ED 6C 0A CC ED 6D 0A 8C ED 6E 1A CC ED 6F 1A 92 ED 70 0A D2 ED 71 0A 92 ED 72 1A D2 ED 73 1A 8C ED 70 0A CC ED",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 87 FE 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 7F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 A3 FD 03 EE 10 0A BD E8 07 40 30 F5 D1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 69 FE 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 C3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 59 FE 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 04 BE 00 BF 07 B5 2D ED 04 0B B4 F7 85 FD 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 77 FD 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 21 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 67 FD 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 32 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 57 FD 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 58 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 92 BF 00 BF 08 B5 2D ED 02 7B B4 F7 F1 FD 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 8E B8 00 BF 08 B5 2D ED 02 7B B4 F7 DB FD F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 F7 FC 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 B0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 BB FD B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 C0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 AB FD 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 C6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9B FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 C1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8B FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 B5 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 C0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 A5 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 BC B8 00 BF 08 B5 2D ED 02 7B B4 F7 5B FD B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 D0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 77 FC 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 C8 B8 00 BF",
+          "60_dynamic": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 69 FF 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 7F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 85 FE 03 EE 10 0A BD E8 07 40 30 F5 D1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 4B FF 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 C3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 3B FF 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 04 BE 00 BF 07 B5 2D ED 04 0B B4 F7 67 FE 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 59 FE 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 21 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 49 FE 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 32 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 39 FE 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 58 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 92 BF 00 BF 08 B5 2D ED 02 7B B4 F7 D3 FE 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 8E B8 00 BF 08 B5 2D ED 02 7B B4 F7 BD FE F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 D9 FD 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 B0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9D FE B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 C0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8D FE 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 C6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 7D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 C1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 6D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 97 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 C0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 87 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 BC B8 00 BF 08 B5 2D ED 02 7B B4 F7 3D FE B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 D0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 59 FD 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 C8 B8 00 BF",
+          "120_fixed": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 89 FE 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 7F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 A5 FD 03 EE 10 0A BD E8 07 40 30 F5 D1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 6B FE 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 C3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 5B FE 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 04 BE 00 BF 07 B5 2D ED 04 0B B4 F7 87 FD 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 79 FD 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 21 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 69 FD 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 32 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 59 FD 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 58 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 92 BF 00 BF 08 B5 2D ED 02 7B B4 F7 F3 FD 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 8E B8 00 BF 08 B5 2D ED 02 7B B4 F7 DD FD F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 F9 FC 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 B0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 BD FD B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 C0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 AD FD 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 C6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9D FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 C1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8D FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 B7 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 C0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 A7 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 BC B8 00 BF 08 B5 2D ED 02 7B B4 F7 5D FD B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 D0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 79 FC 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 C8 B8 00 BF",
+          "120_dynamic": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 69 FF 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 7F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 85 FE 03 EE 10 0A BD E8 07 40 30 F5 D1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 4B FF 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 C3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 3B FF 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 04 BE 00 BF 07 B5 2D ED 04 0B B4 F7 67 FE 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 59 FE 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 21 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 49 FE 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 32 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 39 FE 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 58 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 92 BF 00 BF 08 B5 2D ED 02 7B B4 F7 D3 FE 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 8E B8 00 BF 08 B5 2D ED 02 7B B4 F7 BD FE F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 D9 FD 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 B0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9D FE B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 C0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8D FE 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 C6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 7D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 C1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 6D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 BC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 97 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 C0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 87 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 BC B8 00 BF 08 B5 2D ED 02 7B B4 F7 3D FE B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 D0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 59 FD 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 C8 B8 00 BF"
         }
       }
     ],
@@ -4981,6 +5239,234 @@
         }
       },
       {
+        "_comment": "Motion relative to the pose anchors, PS4 0x2D3EBC",
+        "offset": "0x199ABE",
+        "original": "20 EF 46 6D",
+        "replacement": "D0 F2 33 B8"
+      },
+      {
+        "_comment": "First angular impulse in 30 Hz units, PS4 0x2D4168 through 0x2D42E3",
+        "offset": "0x199CE2",
+        "original": "D4 ED 01 1A",
+        "replacement": "CF F2 3D BF"
+      },
+      {
+        "_comment": "First restoring term, PS4 0x2D437E",
+        "offset": "0x199D5E",
+        "original": "73 EE 61 0A",
+        "replacement": "CF F2 15 BF"
+      },
+      {
+        "_comment": "First joint retention, PS4 0x2D438E",
+        "offset": "0x199D66",
+        "original": "20 EE 80 0A",
+        "replacement": "CF F2 21 BF"
+      },
+      {
+        "_comment": "Second angular impulse at joint zero, PS4 0x2D4404",
+        "offset": "0x199DA6",
+        "original": "30 EE A1 0A",
+        "replacement": "CF F2 11 BF"
+      },
+      {
+        "_comment": "Time the second impulse at joint four, PS4 0x2D4446",
+        "offset": "0x199DD2",
+        "original": "30 EE 80 0A",
+        "replacement": "CF F2 0B BF"
+      },
+      {
+        "_comment": "Time the second impulse at joints five and six, PS4 0x2D4446",
+        "offset": "0x199DE8",
+        "original": "40 EE 29 0A",
+        "replacement": "CF F2 10 BF"
+      },
+      {
+        "_comment": "Time the second impulse at joints five and six, PS4 0x2D4446",
+        "offset": "0x199DFE",
+        "original": "40 EE 29 0A",
+        "replacement": "CF F2 15 BF"
+      },
+      {
+        "_comment": "Second axis limit response, PS4 0x2D4477 and 0x2D449C",
+        "offset": "0x199E26",
+        "original": "40 EE 0B 1A",
+        "replacement": "CF F2 11 BF"
+      },
+      {
+        "_comment": "Second axis limit response, PS4 0x2D4477 and 0x2D449C",
+        "offset": "0x199E3E",
+        "original": "40 EE 0B 1A",
+        "replacement": "CF F2 15 BF"
+      },
+      {
+        "_comment": "Second restoring term, PS4 0x2D44D0",
+        "offset": "0x199E86",
+        "original": "33 EE 61 0A",
+        "replacement": "CF F2 01 BF"
+      },
+      {
+        "_comment": "Second joint retention, PS4 0x2D3CC4",
+        "offset": "0x199E96",
+        "original": "20 EE 20 0A",
+        "replacement": "CF F2 09 BF"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A20C",
+        "original": "EF F1 C4 FC",
+        "replacement": "CF F2 50 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A23C",
+        "original": "EF F1 AC FC",
+        "replacement": "CF F2 38 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A282",
+        "original": "EF F1 89 FC",
+        "replacement": "CF F2 15 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A2AA",
+        "original": "EF F1 75 FC",
+        "replacement": "CF F2 01 FC"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A2D2",
+        "original": "EF F1 61 FC",
+        "replacement": "CF F2 ED FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A306",
+        "original": "EF F1 47 FC",
+        "replacement": "CF F2 D3 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A336",
+        "original": "EF F1 2F FC",
+        "replacement": "CF F2 BB FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A362",
+        "original": "EF F1 19 FC",
+        "replacement": "CF F2 A5 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A41C",
+        "original": "EF F1 BC FB",
+        "replacement": "CF F2 48 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A440",
+        "original": "EF F1 AA FB",
+        "replacement": "CF F2 36 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A460",
+        "original": "EF F1 9A FB",
+        "replacement": "CF F2 26 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A48C",
+        "original": "EF F1 84 FB",
+        "replacement": "CF F2 10 FB"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A4B0",
+        "original": "EF F1 72 FB",
+        "replacement": "CF F2 FE FA"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A4DC",
+        "original": "EF F1 5C FB",
+        "replacement": "CF F2 E8 FA"
+      },
+      {
+        "_comment": "Pose blend on both sides of the camera direction threshold, PS4 0x2D4D72 through 0x2D4DE5",
+        "offset": "0x19A500",
+        "original": "EF F1 4A FB",
+        "replacement": "CF F2 D6 FA"
+      },
+      {
+        "_comment": "Angular damping on both axes = 0.94 ^ (30 dt), PS4 0x2D6963",
+        "offset": "0x19A64C",
+        "original": "03 EE 10 1A",
+        "replacement": "CF F2 02 BA"
+      },
+      {
+        "_comment": "Time the angular input on both axes before clamping, PS4 0x2D6999 and 0x2D69C5",
+        "offset": "0x19A650",
+        "original": "29 EE 01 1A",
+        "replacement": "CF F2 0E BA"
+      },
+      {
+        "_comment": "Use the same damping on the second axis",
+        "offset": "0x19A694",
+        "original": "02 EE 10 1A",
+        "replacement": "B0 EE 43 2A"
+      },
+      {
+        "_comment": "Scale the three local turn angles, including the 1.0 and 0.6 branches, PS4 0x2D69F8",
+        "offset": "0x19A6F2",
+        "original": "20 EE 49 0A",
+        "replacement": "CF F2 CD B9"
+      },
+      {
+        "_comment": "Apply the incremental body rotation in 30 Hz units before creating the quaternion, PS4 0x2D6C74",
+        "offset": "0x19A78C",
+        "original": "90 ED 00 0A",
+        "replacement": "CF F2 52 B9"
+      },
+      {
+        "_comment": "Gravity transition orientation blend, PS4 0x2D7217 and 0x2D734A",
+        "offset": "0x19A8D0",
+        "original": "EF F1 62 F9",
+        "replacement": "CF F2 EE F8"
+      },
+      {
+        "_comment": "Gravity transition orientation blend, PS4 0x2D7217 and 0x2D734A",
+        "offset": "0x19A934",
+        "original": "EF F1 30 F9",
+        "replacement": "CF F2 BC F8"
+      },
+      {
+        "_comment": "Body lean response, PS4 0x2D7A9C",
+        "offset": "0x19AB64",
+        "original": "00 EE 81 0A",
+        "replacement": "CE F2 B0 BF"
+      },
+      {
+        "_comment": "Time both pose targets while preserving the original 0.3 gain, PS4 0x2D7ADA",
+        "offset": "0x19ABA6",
+        "original": "00 EE 8B 0A",
+        "replacement": "CE F2 9F BF"
+      },
+      {
+        "_comment": "Apply the second pose response",
+        "offset": "0x19ABB6",
+        "original": "41 EE 8B 0A",
+        "replacement": "41 EE 82 0A"
+      },
+      {
+        "_comment": "Pose weight response, PS4 0x2D7BB8",
+        "offset": "0x19AC12",
+        "original": "01 EE 20 0A",
+        "replacement": "CE F2 79 BF"
+      },
+      {
         "_comment": "Movement vector damping, PS4 0x2E54A7",
         "offset": "0x1A3C82",
         "original": "BC FF 01 0C",
@@ -6267,8 +6753,38 @@
           "120_fixed": "EA F7 92 B8",
           "120_dynamic": "EA F7 72 B9"
         }
+      },
+      {
+        "_comment": "Share identical structure copy instructions to make room for the pose timing helpers",
+        "offset": "0x46912E",
+        "original": "92 ED 1C 0A D2 ED 1D 0A",
+        "replacement": "00 F0 77 FC 00 F0 7C B9"
+      },
+      {
+        "_comment": "Return to each copy routine after the shared fields",
+        "offset": "0x46942A",
+        "original": "CC ED 7B 1A",
+        "replacement": "00 F0 FF BA"
+      },
+      {
+        "_comment": "Share identical structure copy instructions to make room for the pose timing helpers",
+        "offset": "0x469A16",
+        "original": "92 ED 1C 0A D2 ED 1D 0A",
+        "replacement": "00 F0 03 F8 00 F0 7C B9"
+      },
+      {
+        "_comment": "Shared copy entry and return, body rotation and orientation response",
+        "offset": "0x469A20",
+        "original": "1E 1A D2 ED 1F 1A 8C ED 1C 0A CC ED 1D 0A 8C ED 1E 1A CC ED 1F 1A 92 ED 20 0A D2 ED 21 0A 92 ED 22 1A D2 ED 23 1A 8C ED 20 0A CC ED 21 0A 8C ED 22 1A CC ED 23 1A 92 ED 24 0A D2 ED 25 0A 92 ED 26 1A D2 ED 27 1A 8C ED 24 0A CC ED 25 0A 8C ED 26 1A CC ED 27 1A 92 ED 28 0A D2 ED 29 0A 92 ED 2A 1A D2 ED 2B 1A 8C ED 28 0A CC ED 29 0A 8C ED 2A 1A CC ED 2B 1A D2 F8 B0 00 CC F8 B0 00 D2 F8 B4 00 CC F8 B4 00 D2 F8 B8 00 CC F8 B8 00 D2 F8 BC 00 CC F8 BC 00 92 ED 30 0A D2 ED 31 0A 92 ED 32 1A D2 ED 33 1A 8C ED 30 0A CC ED 31 0A 8C ED 32 1A CC ED 33 1A 92 ED 34 0A D2 ED 35 0A 92 ED 36 1A D2 ED 37 1A 8C ED 34 0A CC ED 35 0A 8C ED 36 1A CC ED 37 1A 92 ED 38 0A D2 ED 39 0A 92 ED 3A 1A D2 ED 3B 1A 8C ED 38 0A CC ED 39 0A 8C ED 3A 1A CC ED 3B 1A 92 ED 3C 0A D2 ED 3D 0A 92 ED 3E 1A D2 ED 3F 1A 8C ED 3C 0A CC ED 3D 0A 8C ED 3E 1A CC ED 3F 1A D2 F8 00 01 CC F8 00 01 D2 F8 04 01 CC F8 04 01 D2 F8 08 01 CC F8 08 01 D2 F8 0C 01 CC F8 0C 01 92 ED 44 0A D2 ED 45 0A 92 ED 46 1A D2 ED 47 1A 8C ED 44 0A CC ED 45 0A 8C ED 46 1A CC ED 47 1A 92 ED 48 0A D2 ED 49 0A 92 ED 4A 1A D2 ED 4B 1A 8C ED 48 0A CC ED 49 0A 8C ED 4A 1A CC ED 4B 1A 92 ED 4C 0A D2 ED 4D 0A 92 ED 4E 1A D2 ED 4F 1A 8C ED 4C 0A CC ED 4D 0A 8C ED 4E 1A CC ED 4F 1A 92 ED 50 0A D2 ED 51 0A 92 ED 52 1A D2 ED 53 1A 8C ED 50 0A CC ED 51 0A 8C ED 52 1A CC ED 53 1A D2 F8 50 01 CC F8 50 01 D2 F8 54 01 CC F8 54 01 D2 F8 58 01 CC F8 58 01 D2 F8 5C 01 CC F8 5C 01 92 ED 58 0A D2 ED 59 0A 92 ED 5A 1A D2 ED 5B 1A 8C ED 58 0A CC ED 59 0A 8C ED 5A 1A CC ED 5B 1A 92 ED 5C 0A D2 ED 5D 0A 92 ED 5E 1A D2 ED 5F 1A 8C ED 5C 0A CC ED 5D 0A 8C ED 5E 1A CC ED 5F 1A 92 ED 60 0A D2 ED 61 0A 92 ED 62 1A D2 ED 63 1A 8C ED 60 0A CC ED 61 0A 8C ED 62 1A CC ED 63 1A 92 ED 64 0A D2 ED 65 0A 92 ED 66 1A D2 ED 67 1A 8C ED 64 0A CC ED 65 0A 8C ED 66 1A CC ED 67 1A D2 F8 A0 01 CC F8 A0 01 D2 F8 A4 01 CC F8 A4 01 D2 F8 A8 01 CC F8 A8 01 D2 F8 AC 01 CC F8 AC 01 92 ED 6C 0A D2 ED 6D 0A 92 ED 6E 1A D2 ED 6F 1A 8C ED 6C 0A CC ED 6D 0A 8C ED 6E 1A CC ED 6F 1A 92 ED 70 0A D2 ED 71 0A 92 ED 72 1A D2 ED 73 1A 8C ED 70 0A CC ED",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 87 FE 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 9F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 A3 FD 03 EE 10 0A BD E8 07 40 30 F5 F1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 69 FE 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 E3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 59 FE 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 24 BE 00 BF 07 B5 2D ED 04 0B B4 F7 85 FD 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 77 FD 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 41 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 67 FD 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 52 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 57 FD 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 78 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 B2 BF 00 BF 08 B5 2D ED 02 7B B4 F7 F1 FD 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 AE B8 00 BF 08 B5 2D ED 02 7B B4 F7 DB FD F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 F7 FC 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 D0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 BB FD B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 E0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 AB FD 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 E6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9B FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 E1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8B FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 B5 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 E0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 A5 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 DC B8 00 BF 08 B5 2D ED 02 7B B4 F7 5B FD B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 F0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 77 FC 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 E8 B8 00 BF",
+          "60_dynamic": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 69 FF 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 9F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 85 FE 03 EE 10 0A BD E8 07 40 30 F5 F1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 4B FF 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 E3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 3B FF 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 24 BE 00 BF 07 B5 2D ED 04 0B B4 F7 67 FE 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 59 FE 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 41 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 49 FE 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 52 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 39 FE 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 78 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 B2 BF 00 BF 08 B5 2D ED 02 7B B4 F7 D3 FE 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 AE B8 00 BF 08 B5 2D ED 02 7B B4 F7 BD FE F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 D9 FD 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 D0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9D FE B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 E0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8D FE 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 E6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 7D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 E1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 6D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 97 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 E0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 87 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 DC B8 00 BF 08 B5 2D ED 02 7B B4 F7 3D FE B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 F0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 59 FD 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 E8 B8 00 BF",
+          "120_fixed": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 89 FE 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 9F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 A5 FD 03 EE 10 0A BD E8 07 40 30 F5 F1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 6B FE 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 E3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 5B FE 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 24 BE 00 BF 07 B5 2D ED 04 0B B4 F7 87 FD 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 79 FD 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 41 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 69 FD 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 52 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 59 FD 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 78 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 B2 BF 00 BF 08 B5 2D ED 02 7B B4 F7 F3 FD 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 AE B8 00 BF 08 B5 2D ED 02 7B B4 F7 DD FD F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 F9 FC 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 D0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 BD FD B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 E0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 AD FD 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 E6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9D FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 E1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8D FD 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 B7 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 E0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 A7 FC 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 DC B8 00 BF 08 B5 2D ED 02 7B B4 F7 5D FD B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 F0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 79 FC 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 E8 B8 00 BF",
+          "120_dynamic": "92 ED 1C 0A D2 ED 1D 0A FF F7 85 BB CC ED 7B 1A 70 47 00 BF 08 B5 2D ED 02 7B B4 F7 69 FF 90 ED 00 0A 20 EE 07 0A BD EC 02 7B BD E8 08 40 30 F5 9F BE 00 BF 07 B5 2D ED 04 0B 00 EE 10 1A B4 F7 85 FE 03 EE 10 0A BD E8 07 40 30 F5 F1 BD 00 BF 08 B5 2D ED 02 7B B4 F7 4B FF 29 EE 01 1A 21 EE 07 1A BD EC 02 7B BD E8 08 40 30 F5 E3 BD 00 BF 08 B5 2D ED 02 7B B4 F7 3B FF 29 EE 07 9A 20 EE 49 0A BD EC 02 7B BD E8 08 40 30 F5 24 BE 00 BF 07 B5 2D ED 04 0B B4 F7 67 FE 00 EE 10 0A BD E8 07 40 20 F7 69 B8 00 BF 07 B5 2D ED 04 0B B0 EE 41 0A B4 F7 59 FE 01 EE 10 0A 00 EE 81 0A BD E8 07 40 31 F5 41 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 49 FE 02 EE 10 0A 00 EE 82 0A BD E8 07 40 31 F5 52 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 39 FE 00 EE 90 0A 01 EE 20 0A BD E8 07 40 31 F5 78 B8 00 BF 20 EF 46 6D 08 B5 2D ED 02 5B 48 F2 80 23 C8 F2 52 13 93 ED 00 5A F3 EE 0E 5A 25 EE 25 5A F7 EE 00 5A 85 EE 85 5A A6 FF 45 69 BD EC 02 5B BD E8 08 40 2F F5 B2 BF 00 BF 08 B5 2D ED 02 7B B4 F7 D3 FE 94 ED 02 0A 33 EE 40 3A 03 EE 07 0A B0 EE 40 3A D4 ED 01 1A BD EC 02 7B BD E8 08 40 30 F5 AE B8 00 BF 08 B5 2D ED 02 7B B4 F7 BD FE F0 EE 43 0A 41 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 40 0A B4 F7 D9 FD 00 EE 10 0A 20 EE 80 0A BD E8 07 40 30 F5 D0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 9D FE B0 EE 61 0A 00 EE 87 0A BD EC 02 7B BD E8 08 40 30 F5 E0 B8 00 BF 08 B5 2D ED 02 7B B4 F7 8D FE 20 EE 07 0A 30 EE 80 0A BD EC 02 7B BD E8 08 40 30 F5 E6 B8 00 BF 08 B5 2D ED 02 7B B4 F7 7D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 E1 B8 00 BF 08 B5 2D ED 02 7B B4 F7 6D FE 20 EE 07 0A 40 EE 29 0A BD EC 02 7B BD E8 08 40 30 F5 DC B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 97 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 E0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 4B 0A B4 F7 87 FD 00 EE 90 0A 40 EE 20 1A BD E8 07 40 30 F5 DC B8 00 BF 08 B5 2D ED 02 7B B4 F7 3D FE B0 EE 43 0A 01 EE C7 0A BD EC 02 7B BD E8 08 40 30 F5 F0 B8 00 BF 07 B5 2D ED 04 0B B0 EE 60 0A B4 F7 59 FD 00 EE 90 0A 20 EE 20 0A BD E8 07 40 30 F5 E8 B8 00 BF"
+        }
       }
     ]
   },
-  "_reference": "Timing addresses adapted from notquite28/gravity-rush-recomp, revision 27feac98238e1b9d882e544be8e376b8c6a13a88 (meta/timing.md and tools/patches60.py). Combo timing, camera stick input, hair and scarf physics follow the PS4 executable. See docs/WORKLOG.md."
+  "_reference": "Timing addresses adapted from notquite28/gravity-rush-recomp, revision 27feac98238e1b9d882e544be8e376b8c6a13a88 (meta/timing.md and tools/patches60.py). Combo timing, camera stick input, hair, scarf and player pose timing follow the PS4 executable. See docs/WORKLOG.md."
 }
