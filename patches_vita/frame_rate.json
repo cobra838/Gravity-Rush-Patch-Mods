@@ -2,7 +2,7 @@
   "name": "Frame Rate Unlock",
   "description": "Experimental frame timing for US, EU and JP 1.02. Fixed assumes the selected refresh rate. Dynamic adjusts gameplay timing to measured frame duration. 120 FPS requires an emulator that supplies 120 Hz display timing. This mod does not change the display refresh rate.",
   "description_ru": "Экспериментальные режимы для US, EU и JP 1.02. Fixed задаёт постоянный шаг. Dynamic учитывает время последних 32 кадров. Для 120 FPS нужен эмулятор с частотой обновления виртуального дисплея 120 Гц. Мод сам эту частоту не меняет.",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "note": "Experimental. Disable earlier frame rate patches. Select one frame rate patch only.",
   "note_ru": "Экспериментальная версия. Включайте только один режим частоты кадров.",
   "options": {
@@ -93,6 +93,12 @@
         "replacement": "0A F0 70 B2"
       },
       {
+        "_comment": "Camera distance from player speed, PS4 0x944E0",
+        "offset": "0x5F8C4",
+        "original": "2B F3 46 FB",
+        "replacement": "BF F3 A4 F9"
+      },
+      {
         "_comment": "cam:pl_fall distance response during Gravity Typhoon and free fall, PS4 0x9449D",
         "offset": "0x5F946",
         "original": "00 EE 90 0A",
@@ -103,6 +109,12 @@
         "offset": "0x5FEFE",
         "original": "A0 EE 10 0B",
         "replacement": "09 F0 5F B7"
+      },
+      {
+        "_comment": "Camera field of view from player speed, PS4 0x95B5F",
+        "offset": "0x6024A",
+        "original": "2A F3 83 FE",
+        "replacement": "BE F3 E1 FC"
       },
       {
         "_comment": "Camera orientation response, PS4 0x9601E",
@@ -3240,6 +3252,12 @@
         "replacement": "B4 EE 60 1A F1 EE 10 FA 07 DC F4 EE 60 2A F1 EE 10 FA 12 DD FF EE 00 0A 01 E0 F7 EE 00 0A 9C ED 00 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 CC ED 00 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D 70 47 00 BF"
       },
       {
+        "_comment": "Direct XYZ speed for cam:pl_fall. Avoid reciprocal square root on subnormal squared speeds during Gravity Typhoon",
+        "offset": "0x41EC10",
+        "original": "00 21 C0 ED 74 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D",
+        "replacement": "20 EE 00 0A 00 EE A0 0A 01 EE 01 0A B1 EE C0 0A 70 47"
+      },
+      {
         "_comment": "Share the original debug pad smoothing logic across five axis readers",
         "offset": "0x41EC46",
         "original": "91 ED 5C 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
@@ -3512,6 +3530,12 @@
         "replacement": "0A F0 50 B2"
       },
       {
+        "_comment": "Camera distance from player speed, PS4 0x944E0",
+        "offset": "0x5F884",
+        "original": "2B F3 26 FB",
+        "replacement": "BF F3 84 F9"
+      },
+      {
         "_comment": "cam:pl_fall distance response during Gravity Typhoon and free fall, PS4 0x9449D",
         "offset": "0x5F906",
         "original": "00 EE 90 0A",
@@ -3522,6 +3546,12 @@
         "offset": "0x5FEBE",
         "original": "A0 EE 10 0B",
         "replacement": "09 F0 3F B7"
+      },
+      {
+        "_comment": "Camera field of view from player speed, PS4 0x95B5F",
+        "offset": "0x6020A",
+        "original": "2A F3 63 FE",
+        "replacement": "BE F3 C1 FC"
       },
       {
         "_comment": "Camera orientation response, PS4 0x9601E",
@@ -6657,6 +6687,12 @@
         "offset": "0x41EB38",
         "original": "F7 EE 00 0A 16 E0 00 22 91 ED 58 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 74 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C",
         "replacement": "B4 EE 60 1A F1 EE 10 FA 07 DC F4 EE 60 2A F1 EE 10 FA 12 DD FF EE 00 0A 01 E0 F7 EE 00 0A 9C ED 00 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 CC ED 00 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D 70 47 00 BF"
+      },
+      {
+        "_comment": "Direct XYZ speed for cam:pl_fall. Avoid reciprocal square root on subnormal squared speeds during Gravity Typhoon",
+        "offset": "0x41EB90",
+        "original": "00 21 C0 ED 74 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D",
+        "replacement": "20 EE 00 0A 00 EE A0 0A 01 EE 01 0A B1 EE C0 0A 70 47"
       },
       {
         "_comment": "Share the original debug pad smoothing logic across five axis readers",
