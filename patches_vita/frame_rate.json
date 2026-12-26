@@ -2,7 +2,7 @@
   "name": "Frame Rate Unlock",
   "description": "Experimental frame timing for US, EU and JP 1.02. Fixed assumes the selected refresh rate. Dynamic adjusts gameplay timing to measured frame duration. 120 FPS requires an emulator that supplies 120 Hz display timing. This mod does not change the display refresh rate.",
   "description_ru": "Экспериментальные режимы для US, EU и JP 1.02. Fixed задаёт постоянный шаг. Dynamic учитывает время последних 32 кадров. Для 120 FPS нужен эмулятор с частотой обновления виртуального дисплея 120 Гц. Мод сам эту частоту не меняет.",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "note": "Experimental. Disable earlier frame rate patches. Select one frame rate patch only.",
   "note_ru": "Экспериментальная версия. Включайте только один режим частоты кадров.",
   "options": {
@@ -97,6 +97,12 @@
           "120_fixed": "BD F3 42 BF",
           "120_dynamic": "BE F3 22 B8"
         }
+      },
+      {
+        "_comment": "Normalize camera stick rotation by 30 dt without changing input magnitude, PS4 0x92D38",
+        "offset": "0x60F94",
+        "original": "B0 EF 00 84",
+        "replacement": "BD F3 60 BE"
       },
       {
         "_comment": "Camera projection, PS4 0x9DABB",
@@ -1695,6 +1701,108 @@
         }
       },
       {
+        "_comment": "Hair step and inverse step, PS4 0x29D247",
+        "offset": "0x177240",
+        "original": "00 F9 0F 2A",
+        "replacement": "A7 F2 2A BD"
+      },
+      {
+        "_comment": "Hair displacement, PS4 0x29D4EF",
+        "offset": "0x177288",
+        "original": "06 EF 42 6D",
+        "replacement": "A7 F2 36 BD"
+      },
+      {
+        "_comment": "Hair target blend = 1 - (1 - k) ^ (30 dt), PS4 0x29D54A",
+        "offset": "0x1772C4",
+        "original": "A0 FF 45 61",
+        "replacement": "A7 F2 1C BD"
+      },
+      {
+        "_comment": "Hair speed relative to the body, PS4 0x29D6C2",
+        "offset": "0x177324",
+        "original": "26 EF 44 4D",
+        "replacement": "A7 F2 FC BC"
+      },
+      {
+        "_comment": "Apply hair drag over elapsed time, PS4 0x29D6EC",
+        "offset": "0x177388",
+        "original": "A4 FF 48 61",
+        "replacement": "A7 F2 D0 BC"
+      },
+      {
+        "_comment": "Hair motion above the wind threshold, PS4 0x29D760",
+        "offset": "0x1773D0",
+        "original": "7F EE E0 FA",
+        "replacement": "A7 F2 B2 BC"
+      },
+      {
+        "_comment": "Refresh the inverse hair time step after constraints",
+        "offset": "0x177906",
+        "original": "DB F8 38 10",
+        "replacement": "A7 F2 97 BA"
+      },
+      {
+        "_comment": "Hair velocity after constraints, PS4 0x29DEF6",
+        "offset": "0x177924",
+        "original": "20 EF 42 0D",
+        "replacement": "A7 F2 92 BA"
+      },
+      {
+        "_comment": "Scarf step and inverse step, PS4 0x2A017B",
+        "offset": "0x178E24",
+        "original": "B6 EE 00 AA",
+        "replacement": "A5 F2 42 BF"
+      },
+      {
+        "_comment": "Scarf displacement and acceleration, PS4 0x2A051B",
+        "offset": "0x178E94",
+        "original": "02 EF 40 0D",
+        "replacement": "A5 F2 80 BF"
+      },
+      {
+        "_comment": "Scarf speed relative to the body, PS4 0x2A090E",
+        "offset": "0x179082",
+        "original": "60 EF 62 0D",
+        "replacement": "A5 F2 91 BE"
+      },
+      {
+        "_comment": "Scarf isotropic drag, PS4 0x2A0994",
+        "offset": "0x179122",
+        "original": "E0 FF C0 21",
+        "replacement": "A5 F2 47 BE"
+      },
+      {
+        "_comment": "Scarf axial drag, PS4 0x2A0A0C",
+        "offset": "0x17915E",
+        "original": "E0 FF 44 21",
+        "replacement": "A5 F2 2F BE"
+      },
+      {
+        "_comment": "Scarf transverse drag, PS4 0x2A0A4D",
+        "offset": "0x17916E",
+        "original": "E0 FF 42 21",
+        "replacement": "A5 F2 2D BE"
+      },
+      {
+        "_comment": "Scale the scarf oscillator displacement once for each edge, PS4 0x2A0BCB and 0x2A0C76",
+        "offset": "0x179256",
+        "original": "A2 FF 40 41",
+        "replacement": "A5 F2 BF BD"
+      },
+      {
+        "_comment": "Scale the scarf oscillator displacement once for each edge, PS4 0x2A0BCB and 0x2A0C76",
+        "offset": "0x1792CA",
+        "original": "A2 FF 40 41",
+        "replacement": "A5 F2 8B BD"
+      },
+      {
+        "_comment": "Scarf velocity after constraints, PS4 0x2A1312",
+        "offset": "0x179732",
+        "original": "20 EF 42 0D",
+        "replacement": "A5 F2 91 BB"
+      },
+      {
         "_comment": "YureMono oscillator amplitude and phase in 30 Hz units",
         "offset": "0x17B526",
         "original": "70 EE 20 9A",
@@ -2868,6 +2976,78 @@
         }
       },
       {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41EBA6",
+        "original": "91 ED 50 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 50 1A D1 ED 58 2A 00 F5 E8 7C 00 F0 01 B8"
+      },
+      {
+        "_comment": "Shared debug pad axis computation",
+        "offset": "0x41EBB8",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 58 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 74 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C",
+        "replacement": "B4 EE 60 1A F1 EE 10 FA 07 DC F4 EE 60 2A F1 EE 10 FA 12 DD FF EE 00 0A 01 E0 F7 EE 00 0A 9C ED 00 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 CC ED 00 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D 70 47 00 BF"
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41EC46",
+        "original": "91 ED 5C 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 5C 1A D1 ED 54 2A 00 F5 E8 7C FF F7 B1 BF"
+      },
+      {
+        "_comment": "Camera input and simulation step helpers",
+        "offset": "0x41EC58",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 54 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 74 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 C0 ED 74 0A B4 FF 41 0C 23 EE 10 1B 02 FF",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 B3 FD A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 91 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 CD BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 B5 B8 00 BF",
+          "60_dynamic": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 95 FE A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 91 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 CD BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 B5 B8 00 BF",
+          "120_fixed": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 B5 FD A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 91 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 CD BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 B5 B8 00 BF",
+          "120_dynamic": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 95 FE A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 91 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 CD BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 B5 B8 00 BF"
+        }
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41ECE6",
+        "original": "91 ED 60 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 60 1A D1 ED 64 2A 00 F5 EE 7C FF F7 61 BF"
+      },
+      {
+        "_comment": "Hair motion and target blending",
+        "offset": "0x41ECF8",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 64 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 77 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "A2 FF 4B 61 58 F5 C6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 9B FC 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 D5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 FE BA 28 EE 0B 8A A4 FF 48 61 58 F5 2A BB 7F EE E0 FA 6F EE 8B FA 58 F5 48 BB",
+          "60_dynamic": "A2 FF 4B 61 58 F5 C6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 7D FD 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 D5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 FE BA 28 EE 0B 8A A4 FF 48 61 58 F5 2A BB 7F EE E0 FA 6F EE 8B FA 58 F5 48 BB",
+          "120_fixed": "A2 FF 4B 61 58 F5 C6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 9D FC 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 D5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 FE BA 28 EE 0B 8A A4 FF 48 61 58 F5 2A BB 7F EE E0 FA 6F EE 8B FA 58 F5 48 BB",
+          "120_dynamic": "A2 FF 4B 61 58 F5 C6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 7D FD 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 D5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 FE BA 28 EE 0B 8A A4 FF 48 61 58 F5 2A BB 7F EE E0 FA 6F EE 8B FA 58 F5 48 BB"
+        }
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41ED86",
+        "original": "91 ED 70 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 70 1A D1 ED 78 2A 00 F5 F6 7C FF F7 11 BF"
+      },
+      {
+        "_comment": "Scarf motion and drag",
+        "offset": "0x41ED98",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 78 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 7B 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C",
+        "replacement": "A0 FF 4B 09 02 EF 40 0D 24 EE 0B 4A 5A F5 78 B8 60 EF 62 0D E0 FF EB 09 5A F5 69 B9 20 EE 0B 0A E0 FF C0 21 5A F5 B3 B9 24 EE 0B 4A E0 FF 44 21 5A F5 CB B9 22 EE 0B 2A E0 FF 42 21 5A F5 CD B9 20 EE 0B 0A A2 FF 40 41 5A F5 3B BA 20 EE 0B 0A A2 FF 40 41 5A F5 6F BA"
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41EE26",
+        "original": "91 ED 7C 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 7C 1A D1 ED 74 2A 00 F5 F6 7C FF F7 C1 BE"
+      },
+      {
+        "_comment": "Recover velocities after constraints and advance both hover phases",
+        "offset": "0x41EE38",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 74 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 7B 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 C0 ED",
+        "replacement": "DB F8 38 10 08 B5 FF F7 1B FF BD E8 08 40 58 F5 60 BD 00 BF 20 EF 42 0D A0 FF 6B 09 58 F5 68 BD 20 EF 42 0D A0 FF 6B 09 5A F5 69 BC 48 F2 80 20 C8 F2 52 10 D0 ED 00 0A B0 EE 08 1A 00 EE 81 0A 0C F0 F7 BA F7 EE 08 1A 01 EE A0 1A 48 F6 89 06 C3 F6 08 56 00 EE 90 6A 0C F0 0F BB"
+      },
+      {
         "_comment": "Combo starts with the normal playback rate",
         "offset": "0x421C68",
         "original": "69 68 48 60",
@@ -2890,6 +3070,24 @@
           "120_fixed": "FB F7 DB FE",
           "120_dynamic": "FB F7 7D FF"
         }
+      },
+      {
+        "_comment": "Advance the first hover phase by 3 radians per second, PS4 0x375FB1",
+        "offset": "0x42B466",
+        "original": "30 EE 20 0A",
+        "replacement": "F3 F7 FD BC"
+      },
+      {
+        "_comment": "Advance the second hover phase by 1.5 radians per second and keep the original amplitude, PS4 0x37602D and 0x375FF2",
+        "offset": "0x42B4AE",
+        "original": "31 EE 21 1A",
+        "replacement": "F3 F7 E5 BC"
+      },
+      {
+        "_comment": "Use 1/30 for the second hover amplitude, PS4 0x37606C",
+        "offset": "0x42B4FC",
+        "original": "96 ED 00 1A",
+        "replacement": "01 EE 10 6A"
       },
       {
         "_comment": "Float vector, PS4 0x3760A7",
@@ -3018,6 +3216,12 @@
           "120_fixed": "BD F3 22 BF",
           "120_dynamic": "BE F3 02 B8"
         }
+      },
+      {
+        "_comment": "Normalize camera stick rotation by 30 dt without changing input magnitude, PS4 0x92D38",
+        "offset": "0x60F54",
+        "original": "B0 EF 00 84",
+        "replacement": "BD F3 40 BE"
       },
       {
         "_comment": "Camera projection, PS4 0x9DABB",
@@ -4616,6 +4820,108 @@
         }
       },
       {
+        "_comment": "Hair step and inverse step, PS4 0x29D247",
+        "offset": "0x177200",
+        "original": "00 F9 0F 2A",
+        "replacement": "A7 F2 0A BD"
+      },
+      {
+        "_comment": "Hair displacement, PS4 0x29D4EF",
+        "offset": "0x177248",
+        "original": "06 EF 42 6D",
+        "replacement": "A7 F2 16 BD"
+      },
+      {
+        "_comment": "Hair target blend = 1 - (1 - k) ^ (30 dt), PS4 0x29D54A",
+        "offset": "0x177284",
+        "original": "A0 FF 45 61",
+        "replacement": "A7 F2 FC BC"
+      },
+      {
+        "_comment": "Hair speed relative to the body, PS4 0x29D6C2",
+        "offset": "0x1772E4",
+        "original": "26 EF 44 4D",
+        "replacement": "A7 F2 DC BC"
+      },
+      {
+        "_comment": "Apply hair drag over elapsed time, PS4 0x29D6EC",
+        "offset": "0x177348",
+        "original": "A4 FF 48 61",
+        "replacement": "A7 F2 B0 BC"
+      },
+      {
+        "_comment": "Hair motion above the wind threshold, PS4 0x29D760",
+        "offset": "0x177390",
+        "original": "7F EE E0 FA",
+        "replacement": "A7 F2 92 BC"
+      },
+      {
+        "_comment": "Refresh the inverse hair time step after constraints",
+        "offset": "0x1778C6",
+        "original": "DB F8 38 10",
+        "replacement": "A7 F2 77 BA"
+      },
+      {
+        "_comment": "Hair velocity after constraints, PS4 0x29DEF6",
+        "offset": "0x1778E4",
+        "original": "20 EF 42 0D",
+        "replacement": "A7 F2 72 BA"
+      },
+      {
+        "_comment": "Scarf step and inverse step, PS4 0x2A017B",
+        "offset": "0x178DE4",
+        "original": "B6 EE 00 AA",
+        "replacement": "A5 F2 22 BF"
+      },
+      {
+        "_comment": "Scarf displacement and acceleration, PS4 0x2A051B",
+        "offset": "0x178E54",
+        "original": "02 EF 40 0D",
+        "replacement": "A5 F2 60 BF"
+      },
+      {
+        "_comment": "Scarf speed relative to the body, PS4 0x2A090E",
+        "offset": "0x179042",
+        "original": "60 EF 62 0D",
+        "replacement": "A5 F2 71 BE"
+      },
+      {
+        "_comment": "Scarf isotropic drag, PS4 0x2A0994",
+        "offset": "0x1790E2",
+        "original": "E0 FF C0 21",
+        "replacement": "A5 F2 27 BE"
+      },
+      {
+        "_comment": "Scarf axial drag, PS4 0x2A0A0C",
+        "offset": "0x17911E",
+        "original": "E0 FF 44 21",
+        "replacement": "A5 F2 0F BE"
+      },
+      {
+        "_comment": "Scarf transverse drag, PS4 0x2A0A4D",
+        "offset": "0x17912E",
+        "original": "E0 FF 42 21",
+        "replacement": "A5 F2 0D BE"
+      },
+      {
+        "_comment": "Scale the scarf oscillator displacement once for each edge, PS4 0x2A0BCB and 0x2A0C76",
+        "offset": "0x179216",
+        "original": "A2 FF 40 41",
+        "replacement": "A5 F2 9F BD"
+      },
+      {
+        "_comment": "Scale the scarf oscillator displacement once for each edge, PS4 0x2A0BCB and 0x2A0C76",
+        "offset": "0x17928A",
+        "original": "A2 FF 40 41",
+        "replacement": "A5 F2 6B BD"
+      },
+      {
+        "_comment": "Scarf velocity after constraints, PS4 0x2A1312",
+        "offset": "0x1796F2",
+        "original": "20 EF 42 0D",
+        "replacement": "A5 F2 71 BB"
+      },
+      {
         "_comment": "YureMono oscillator amplitude and phase in 30 Hz units",
         "offset": "0x17B4E6",
         "original": "70 EE 20 9A",
@@ -5789,6 +6095,78 @@
         }
       },
       {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41EB26",
+        "original": "91 ED 50 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 50 1A D1 ED 58 2A 00 F5 E8 7C 00 F0 01 B8"
+      },
+      {
+        "_comment": "Shared debug pad axis computation",
+        "offset": "0x41EB38",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 58 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 74 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C",
+        "replacement": "B4 EE 60 1A F1 EE 10 FA 07 DC F4 EE 60 2A F1 EE 10 FA 12 DD FF EE 00 0A 01 E0 F7 EE 00 0A 9C ED 00 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 CC ED 00 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D 70 47 00 BF"
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41EBC6",
+        "original": "91 ED 5C 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 5C 1A D1 ED 54 2A 00 F5 E8 7C FF F7 B1 BF"
+      },
+      {
+        "_comment": "Camera input and simulation step helpers",
+        "offset": "0x41EBD8",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 54 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 74 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 C0 ED 74 0A B4 FF 41 0C 23 EE 10 1B 02 FF",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 B3 FD A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 B1 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 ED BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 D5 B8 00 BF",
+          "60_dynamic": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 95 FE A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 B1 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 ED BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 D5 B8 00 BF",
+          "120_fixed": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 B5 FD A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 B1 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 ED BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 D5 B8 00 BF",
+          "120_dynamic": "B0 EF 00 84 08 B5 2D ED 02 7B FF F7 95 FE A8 EF 47 89 BD EC 02 7B BD E8 08 40 42 F4 B1 B9 00 BF 48 F2 80 23 C8 F2 52 13 93 ED 00 BA F3 EE 0E BA 2B EE 2B BA F7 EE 00 BA CB EE 8B BA 70 47 00 BF 00 F9 0F 2A 08 B5 FF F7 EB FF BD E8 08 40 58 F5 ED BA 00 BF B6 EE 00 AA 08 B5 FF F7 E1 FF BD E8 08 40 5A F5 D5 B8 00 BF"
+        }
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41EC66",
+        "original": "91 ED 60 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 60 1A D1 ED 64 2A 00 F5 EE 7C FF F7 61 BF"
+      },
+      {
+        "_comment": "Hair motion and target blending",
+        "offset": "0x41EC78",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 64 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 77 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "A2 FF 4B 61 58 F5 E6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 9B FC 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 F5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 1E BB 28 EE 0B 8A A4 FF 48 61 58 F5 4A BB 7F EE E0 FA 6F EE 8B FA 58 F5 68 BB",
+          "60_dynamic": "A2 FF 4B 61 58 F5 E6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 7D FD 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 F5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 1E BB 28 EE 0B 8A A4 FF 48 61 58 F5 4A BB 7F EE E0 FA 6F EE 8B FA 58 F5 68 BB",
+          "120_fixed": "A2 FF 4B 61 58 F5 E6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 9D FC 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 F5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 1E BB 28 EE 0B 8A A4 FF 48 61 58 F5 4A BB 7F EE E0 FA 6F EE 8B FA 58 F5 68 BB",
+          "120_dynamic": "A2 FF 4B 61 58 F5 E6 BA 07 B5 2D ED 04 0B B0 EE 45 0A FF F7 7D FD 05 EE 10 0A A0 FF 45 61 BD E8 07 40 58 F5 F5 BA 00 BF 26 EF 44 4D A4 FF 6B 49 58 F5 1E BB 28 EE 0B 8A A4 FF 48 61 58 F5 4A BB 7F EE E0 FA 6F EE 8B FA 58 F5 68 BB"
+        }
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41ED06",
+        "original": "91 ED 70 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 70 1A D1 ED 78 2A 00 F5 F6 7C FF F7 11 BF"
+      },
+      {
+        "_comment": "Scarf motion and drag",
+        "offset": "0x41ED18",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 78 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 7B 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C",
+        "replacement": "A0 FF 4B 09 02 EF 40 0D 24 EE 0B 4A 5A F5 98 B8 60 EF 62 0D E0 FF EB 09 5A F5 89 B9 20 EE 0B 0A E0 FF C0 21 5A F5 D3 B9 24 EE 0B 4A E0 FF 44 21 5A F5 EB B9 22 EE 0B 2A E0 FF 42 21 5A F5 ED B9 20 EE 0B 0A A2 FF 40 41 5A F5 5B BA 20 EE 0B 0A A2 FF 40 41 5A F5 8F BA"
+      },
+      {
+        "_comment": "Share the original debug pad smoothing logic across five axis readers",
+        "offset": "0x41EDA6",
+        "original": "91 ED 7C 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
+        "replacement": "91 ED 7C 1A D1 ED 74 2A 00 F5 F6 7C FF F7 C1 BE"
+      },
+      {
+        "_comment": "Recover velocities after constraints and advance both hover phases",
+        "offset": "0x41EDB8",
+        "original": "F7 EE 00 0A 16 E0 00 22 91 ED 74 1A 00 EE 90 2A B4 EE 60 1A F1 EE 10 FA 00 DC 01 E0 FF EE 00 0A F5 EE 40 0A F1 EE 10 FA 00 D0 03 E0 00 21 00 EE 90 1A 0D E0 90 ED 7B 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 C0 ED",
+        "replacement": "DB F8 38 10 08 B5 FF F7 1B FF BD E8 08 40 58 F5 80 BD 00 BF 20 EF 42 0D A0 FF 6B 09 58 F5 88 BD 20 EF 42 0D A0 FF 6B 09 5A F5 89 BC 48 F2 80 20 C8 F2 52 10 D0 ED 00 0A B0 EE 08 1A 00 EE 81 0A 0C F0 F7 BA F7 EE 08 1A 01 EE A0 1A 48 F6 89 06 C3 F6 08 56 00 EE 90 6A 0C F0 0F BB"
+      },
+      {
         "_comment": "Combo starts with the normal playback rate",
         "offset": "0x421BE8",
         "original": "69 68 48 60",
@@ -5811,6 +6189,24 @@
           "120_fixed": "FB F7 DB FE",
           "120_dynamic": "FB F7 7D FF"
         }
+      },
+      {
+        "_comment": "Advance the first hover phase by 3 radians per second, PS4 0x375FB1",
+        "offset": "0x42B3E6",
+        "original": "30 EE 20 0A",
+        "replacement": "F3 F7 FD BC"
+      },
+      {
+        "_comment": "Advance the second hover phase by 1.5 radians per second and keep the original amplitude, PS4 0x37602D and 0x375FF2",
+        "offset": "0x42B42E",
+        "original": "31 EE 21 1A",
+        "replacement": "F3 F7 E5 BC"
+      },
+      {
+        "_comment": "Use 1/30 for the second hover amplitude, PS4 0x37606C",
+        "offset": "0x42B47C",
+        "original": "96 ED 00 1A",
+        "replacement": "01 EE 10 6A"
       },
       {
         "_comment": "Float vector, PS4 0x3760A7",
@@ -5874,5 +6270,5 @@
       }
     ]
   },
-  "_reference": "Timing addresses adapted from notquite28/gravity-rush-recomp, revision 27feac98238e1b9d882e544be8e376b8c6a13a88 (meta/timing.md and tools/patches60.py). Combo timing and YureMono follow the PS4 executable. See docs/WORKLOG.md."
+  "_reference": "Timing addresses adapted from notquite28/gravity-rush-recomp, revision 27feac98238e1b9d882e544be8e376b8c6a13a88 (meta/timing.md and tools/patches60.py). Combo timing, camera stick input, hair and scarf physics follow the PS4 executable. See docs/WORKLOG.md."
 }
