@@ -39,7 +39,7 @@
         "replacement": "17 F0 2C B4"
       },
       {
-        "_comment": "s2_soundtick_sleep_us_opt",
+        "_comment": "s2_soundtick_sleep_us_opt — Set the SoundTick sleep interval to one frame at the target FPS",
         "offset": "0x42DB2",
         "original": "48 F2 35 20",
         "option": "mode",
@@ -51,7 +51,7 @@
         }
       },
       {
-        "_comment": "s2_screenfade_rgba_scale",
+        "_comment": "s2_screenfade_rgba_scale — Convert the duration of a full-screen color fade from seconds to frames",
         "offset": "0x44CEC",
         "original": "BC EE C0 0A",
         "option": "mode",
@@ -63,7 +63,7 @@
         }
       },
       {
-        "_comment": "s2_screenfade_alpha_scale",
+        "_comment": "s2_screenfade_alpha_scale — Convert the duration of an opacity fade from seconds to frames",
         "offset": "0x44D4E",
         "original": "BC EE C0 0A",
         "option": "mode",
@@ -171,6 +171,7 @@
         }
       },
       {
+        "_comment": "Character animation — convert scaled frame time to 75 kHz ticks",
         "offset": "0x6F928",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -182,7 +183,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_qte_scale_8107937a",
+        "_comment": "s2_hudfatal_qte_scale_8107937a — Fixed mode converts the boss finishing move time limit from seconds to frames at the target FPS",
         "offset": "0x7937A",
         "original": "BD EE C0 0A",
         "option": "mode",
@@ -206,7 +207,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
-        "_comment": "s2_hudfatal_qte_scale_81084bba",
+        "_comment": "s2_hudfatal_qte_scale_81084bba — Fixed mode converts the boss finishing move time limit from seconds to frames at the target FPS",
         "offset": "0x84BBA",
         "original": "BD EE C0 0A",
         "option": "mode",
@@ -230,7 +231,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
-        "_comment": "s2_obj_anim_tick_810a4aea",
+        "_comment": "s2_obj_anim_tick_810a4aea — Advance object animations by the current frame duration in 75 kHz ticks",
         "offset": "0xA4AEA",
         "original": "40 F6 C4 10",
         "option": "mode",
@@ -302,6 +303,7 @@
         }
       },
       {
+        "_comment": "Shared actor and vehicle update — convert scaled frame time to 75 kHz ticks for animation and attached effects",
         "offset": "0xC0AEE",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -337,7 +339,7 @@
         }
       },
       {
-        "_comment": "s2_lua_task_delay_ticks",
+        "_comment": "s2_lua_task_delay_ticks — Subtract the current frame duration from the remaining Lua task delay",
         "offset": "0xCD47C",
         "original": "B3 F5 E2 70 B0 F5 00 60",
         "option": "mode",
@@ -349,7 +351,7 @@
         }
       },
       {
-        "_comment": "s2_async_gc_budget_active",
+        "_comment": "s2_async_gc_budget_active — Scale the time per frame for background tasks and garbage collection during gameplay",
         "offset": "0xCFAEC",
         "original": "40 F6 05 52",
         "option": "mode",
@@ -361,7 +363,7 @@
         }
       },
       {
-        "_comment": "s2_async_gc_budget_blanked",
+        "_comment": "s2_async_gc_budget_blanked — Scale the time per frame for background tasks and garbage collection while the screen is blank",
         "offset": "0xCFAF2",
         "original": "44 F2 19 12",
         "option": "mode",
@@ -373,7 +375,7 @@
         }
       },
       {
-        "_comment": "s2_anim_tick_810e123a",
+        "_comment": "s2_anim_tick_810e123a — Advance the entity animation clock by the current frame duration in 75 kHz ticks",
         "offset": "0xE123A",
         "original": "10 F5 E2 70 10 F5 00 60",
         "option": "mode",
@@ -385,7 +387,7 @@
         }
       },
       {
-        "_comment": "s2_anim_vfx_tick_810e1824",
+        "_comment": "s2_anim_vfx_tick_810e1824 — Use the same frame duration for entity animation and attached visual effects",
         "offset": "0xE1824",
         "original": "40 F6 C4 10",
         "option": "mode",
@@ -397,7 +399,7 @@
         }
       },
       {
-        "_comment": "s2_anim_tick_810e210e",
+        "_comment": "s2_anim_tick_810e210e — Advance the entity animation clock by the current frame duration in 75 kHz ticks",
         "offset": "0xE210E",
         "original": "40 F6 C4 10",
         "option": "mode",
@@ -409,6 +411,7 @@
         }
       },
       {
+        "_comment": "Advance the effect attached at object offset +0x150 by one frame duration",
         "offset": "0xE4F78",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -420,6 +423,7 @@
         }
       },
       {
+        "_comment": "Advance the attached effect by one frame duration when present",
         "offset": "0xED420",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -431,7 +435,7 @@
         }
       },
       {
-        "_comment": "s2_polydemo_tick",
+        "_comment": "s2_polydemo_tick — Advance the PolyDemo cutscene clock without changing the original keyframe numbers",
         "offset": "0xEFB12",
         "original": "40 F6 C4 11",
         "option": "mode",
@@ -467,6 +471,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
+        "_comment": "Screen fade — subtract frame duration from the remaining transition time",
         "offset": "0x104C28",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -478,6 +483,7 @@
         }
       },
       {
+        "_comment": "Game over timer — Subtract the current frame duration",
         "offset": "0x105B0A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -489,6 +495,7 @@
         }
       },
       {
+        "_comment": "Game over timer — Rearm the timer for one frame while the transition is pending",
         "offset": "0x105B4E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -500,6 +507,7 @@
         }
       },
       {
+        "_comment": "Challenge start window (cmstart_window) — advance the UI animation by frame duration",
         "offset": "0x109D86",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -511,6 +519,7 @@
         }
       },
       {
+        "_comment": "Challenge start window (cmstart_window) — advance the UI animation by frame duration",
         "offset": "0x109DEC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -522,6 +531,7 @@
         }
       },
       {
+        "_comment": "Advance the menu button animation by frame duration",
         "offset": "0x10B072",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -533,6 +543,7 @@
         }
       },
       {
+        "_comment": "Menu button — advance the out animation",
         "offset": "0x10B118",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -544,6 +555,7 @@
         }
       },
       {
+        "_comment": "Menu button — advance the in animation",
         "offset": "0x10B1AA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -555,6 +567,7 @@
         }
       },
       {
+        "_comment": "Mission dialog — use frame duration for the mission type UI animation",
         "offset": "0x10BBDA",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -566,6 +579,7 @@
         }
       },
       {
+        "_comment": "HUDFatal — set the initial animation step for the finishing move prompt",
         "offset": "0x10D252",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -577,6 +591,7 @@
         }
       },
       {
+        "_comment": "HUD frame01 — advance the pulse timer by frame duration",
         "offset": "0x10E1D2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -588,6 +603,7 @@
         }
       },
       {
+        "_comment": "Mission navigation — initialize the target point animation",
         "offset": "0x111716",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -599,6 +615,7 @@
         }
       },
       {
+        "_comment": "Mission navigation — initialize the direction arrow animation",
         "offset": "0x111A4C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -610,6 +627,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point effect in (efin)",
         "offset": "0x111CC6",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -621,6 +639,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point fade in",
         "offset": "0x111D7A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -632,6 +651,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point fade out",
         "offset": "0x111DC2",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -643,6 +663,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point effect out (efout)",
         "offset": "0x111DEE",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -654,6 +675,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow effect in (efin)",
         "offset": "0x111E46",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -665,6 +687,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow fade in",
         "offset": "0x111F02",
         "original": "C3 F6 08 5E",
         "option": "mode",
@@ -676,6 +699,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow fade out",
         "offset": "0x111F4E",
         "original": "C3 F6 08 5E",
         "option": "mode",
@@ -687,6 +711,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow effect out (efout)",
         "offset": "0x111F7E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -698,6 +723,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point marker layer",
         "offset": "0x112538",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -721,6 +747,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Direction arrow layer",
         "offset": "0x112840",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -744,6 +771,7 @@
         }
       },
       {
+        "_comment": "HUD animation helper — pass frame duration to the selected clip",
         "offset": "0x11434E",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -755,6 +783,7 @@
         }
       },
       {
+        "_comment": "HUD animation helper — pass frame duration to the selected clip",
         "offset": "0x114394",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -766,6 +795,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the menu controls during setup",
         "offset": "0x116D04",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -777,6 +807,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the result window transition",
         "offset": "0x116E94",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -788,6 +819,7 @@
         }
       },
       {
+        "_comment": "Results button — advance the in animation",
         "offset": "0x117694",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -799,6 +831,7 @@
         }
       },
       {
+        "_comment": "Results button — advance the out animation",
         "offset": "0x117756",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -810,7 +843,7 @@
         }
       },
       {
-        "_comment": "s2_timer_setmin_mul60",
+        "_comment": "s2_timer_setmin_mul60 — Fixed mode converts the minimum HUD timer value from seconds to frames at the target FPS",
         "offset": "0x11874A",
         "original": "5F EA 42 1E BE EB 02 0E BE EB 02 02",
         "option": "mode",
@@ -822,7 +855,7 @@
         }
       },
       {
-        "_comment": "s2_timer_setmax_mul60",
+        "_comment": "s2_timer_setmax_mul60 — Fixed mode converts the maximum HUD timer value from seconds to frames at the target FPS",
         "offset": "0x118876",
         "original": "5F EA 42 1E BE EB 02 0E BE EB 02 02",
         "option": "mode",
@@ -834,6 +867,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — use frame duration for comic playback",
         "offset": "0x12244A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -845,6 +879,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — advance the transition by frame duration",
         "offset": "0x122F4A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -868,6 +903,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — set the animation step for the active layout",
         "offset": "0x123C14",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -897,6 +933,7 @@
         }
       },
       {
+        "_comment": "UI clip playback — pass frame duration to the active animation",
         "offset": "0x135112",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -908,6 +945,7 @@
         }
       },
       {
+        "_comment": "UI clip playback — pass frame duration to the active animation",
         "offset": "0x135130",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -955,6 +993,7 @@
         }
       },
       {
+        "_comment": "Menu entry — update the button layout (loc_baloontrans)",
         "offset": "0x13A81A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -966,6 +1005,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Button highlight (efon)",
         "offset": "0x13A856",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -977,6 +1017,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Star indicator (loc_star)",
         "offset": "0x13A8AA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -988,6 +1029,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Star indicator (loc_star)",
         "offset": "0x13A8E4",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -999,6 +1041,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Hide the new marker (newoff)",
         "offset": "0x13A964",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1010,6 +1053,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Show the new marker (newon)",
         "offset": "0x13A99E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1021,6 +1065,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Menu entry transition",
         "offset": "0x13BDF6",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1032,6 +1077,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Menu entry transition",
         "offset": "0x13BE74",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1043,6 +1089,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — New marker fade out",
         "offset": "0x13C0C0",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1054,6 +1101,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch down (touchon)",
         "offset": "0x13C346",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1065,6 +1113,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch release (touchoff)",
         "offset": "0x13C42E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1076,6 +1125,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch release (touchoff)",
         "offset": "0x13C6BE",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1087,6 +1137,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch action (touchrun)",
         "offset": "0x13C748",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1098,6 +1149,7 @@
         }
       },
       {
+        "_comment": "Map zoom controls — advance the button animation",
         "offset": "0x13EA12",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1109,6 +1161,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnon",
         "offset": "0x13EA70",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1120,6 +1173,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnoff",
         "offset": "0x13EAD6",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1131,6 +1185,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Advance the zoom animation",
         "offset": "0x13F3C0",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -1142,6 +1197,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13F72E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1153,6 +1209,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Highlight the map icon (touchon)",
         "offset": "0x13FAD0",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -1164,6 +1221,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FC10",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -1175,6 +1233,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FC96",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -1186,6 +1245,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FE2A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1197,6 +1257,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FE6A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1208,6 +1269,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Highlight the map icon (touchon)",
         "offset": "0x140434",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -1219,6 +1281,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Advance the active map control",
         "offset": "0x1404C2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1230,6 +1293,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x140646",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1241,6 +1305,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x1406BC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1252,6 +1317,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnon",
         "offset": "0x140956",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1263,6 +1329,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnoff",
         "offset": "0x1409BC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1274,6 +1341,7 @@
         }
       },
       {
+        "_comment": "Map menu — advance the map background transition (loc_map_scene)",
         "offset": "0x141696",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1285,6 +1353,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Icon visibility (icon_onoff)",
         "offset": "0x141C7E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1296,6 +1365,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Map layer (cng_lw)",
         "offset": "0x141CC6",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1307,6 +1377,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Waypoint (l_navi)",
         "offset": "0x141D0E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1318,6 +1389,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Player (l_pc)",
         "offset": "0x141D56",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1329,6 +1401,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Home (l_home)",
         "offset": "0x141D9E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1340,6 +1413,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable the map layer icon",
         "offset": "0x141E60",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1351,6 +1425,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Icon visibility (icon_onoff)",
         "offset": "0x141EC2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1362,6 +1437,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Map layer (cng_lw)",
         "offset": "0x141F0A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1373,6 +1449,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Waypoint (l_navi)",
         "offset": "0x141F52",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1384,6 +1461,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Player (l_pc)",
         "offset": "0x141F9A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1395,6 +1473,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Home (l_home)",
         "offset": "0x141FE2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1406,6 +1485,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x194",
         "offset": "0x142100",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1417,6 +1497,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x1AC",
         "offset": "0x14213E",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -1428,6 +1509,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x188",
         "offset": "0x1422A2",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1439,6 +1521,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the map panel (loc_map)",
         "offset": "0x14245C",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1450,6 +1533,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Icon visibility (icon_onoff)",
         "offset": "0x142632",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1461,6 +1545,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Map layer (cng_lw)",
         "offset": "0x14267A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1472,6 +1557,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Waypoint (l_navi)",
         "offset": "0x1426C2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1483,6 +1569,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Player (l_pc)",
         "offset": "0x14270A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1494,6 +1581,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Home (l_home)",
         "offset": "0x142752",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1505,6 +1593,7 @@
         }
       },
       {
+        "_comment": "Map menu — Enable touch input (loc_touch)",
         "offset": "0x1427A8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1516,6 +1605,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x1B8",
         "offset": "0x1429BE",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1527,6 +1617,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x1C4",
         "offset": "0x1429F2",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1538,6 +1629,7 @@
         }
       },
       {
+        "_comment": "Map menu — Toggle the map layer (cng_lw)",
         "offset": "0x142BAC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1549,6 +1641,7 @@
         }
       },
       {
+        "_comment": "Map menu — use frame duration for the active UI animation",
         "offset": "0x143974",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1560,6 +1653,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Toggle map icons",
         "offset": "0x1448CA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1571,6 +1665,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Focus on the waypoint",
         "offset": "0x144AFA",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1582,6 +1677,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Focus on the player",
         "offset": "0x144C68",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1593,6 +1689,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Focus on home",
         "offset": "0x144DC8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1604,6 +1701,7 @@
         }
       },
       {
+        "_comment": "Map icon — initialize the highlight animation (loc_ef02)",
         "offset": "0x145756",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1615,6 +1713,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Hide icon",
         "offset": "0x145854",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1626,6 +1725,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Disable touch",
         "offset": "0x1458D0",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1637,6 +1737,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Disable touch",
         "offset": "0x145980",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1648,6 +1749,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Enable touch",
         "offset": "0x1459A8",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1659,6 +1761,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Show icon",
         "offset": "0x1459DC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1670,6 +1773,7 @@
         }
       },
       {
+        "_comment": "Map marker setup animation — Icon effect (loc_ef02)",
         "offset": "0x145EF2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1681,6 +1785,7 @@
         }
       },
       {
+        "_comment": "Map marker setup animation — Direction effect (loc01_ef)",
         "offset": "0x1461B0",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1692,6 +1797,7 @@
         }
       },
       {
+        "_comment": "Map marker setup animation — Disable touch (loc_touch)",
         "offset": "0x1461F2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1703,6 +1809,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Show icon",
         "offset": "0x146404",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1714,6 +1821,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Hide icon",
         "offset": "0x146446",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1725,6 +1833,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Arrow fade out",
         "offset": "0x14660E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1736,6 +1845,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Arrow fade in",
         "offset": "0x146638",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1747,6 +1857,7 @@
         }
       },
       {
+        "_comment": "Offscreen navigation marker — Advance the exit animation (offnaviout)",
         "offset": "0x146AF8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1758,6 +1869,7 @@
         }
       },
       {
+        "_comment": "Offscreen navigation marker — Advance the entrance animation (offnaviin)",
         "offset": "0x146BCE",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -1805,6 +1917,7 @@
         }
       },
       {
+        "_comment": "Havok — supply the simulation step to the rigid body motion callback at +0x5C",
         "offset": "0x169662",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1816,6 +1929,7 @@
         }
       },
       {
+        "_comment": "Havok — supply the simulation step to the torque callback at +0x64",
         "offset": "0x1696BA",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -1977,6 +2091,7 @@
         }
       },
       {
+        "_comment": "LwBackground — advance attached visual effects by frame duration",
         "offset": "0x189FB6",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2306,6 +2421,7 @@
         }
       },
       {
+        "_comment": "LwArea — advance attached visual effects by frame duration",
         "offset": "0x1BD0EC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2317,6 +2433,7 @@
         }
       },
       {
+        "_comment": "Costume layout animation — Clip at +0x15C",
         "offset": "0x1EE41A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2328,6 +2445,7 @@
         }
       },
       {
+        "_comment": "Costume layout animation — Clip at +0x158",
         "offset": "0x1EE490",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2339,6 +2457,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EECF0",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -2350,6 +2469,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EED9E",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -2361,6 +2481,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEDC4",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2372,6 +2493,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEE20",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -2383,6 +2505,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEEA4",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -2394,6 +2517,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEECA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2405,7 +2529,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_8120302c",
+        "_comment": "s2_hudfatal_window_8120302c — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x20302C",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -2417,7 +2541,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_81204794",
+        "_comment": "s2_hudfatal_window_81204794 — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x204794",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -2429,7 +2553,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_8121c4c6",
+        "_comment": "s2_hudfatal_window_8121c4c6 — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x21C4C6",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -2441,7 +2565,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_81220a32",
+        "_comment": "s2_hudfatal_window_81220a32 — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x220A32",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -2495,6 +2619,7 @@
         "replacement": "F6 F1 2A FB"
       },
       {
+        "_comment": "Havok world setup — set the expected simulation step (m_expectedDeltaTime)",
         "offset": "0x2F3CE4",
         "original": "C3 F6 08 56",
         "option": "mode",
@@ -2518,6 +2643,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
+        "_comment": "UI layer playback — set the frame duration for layers selected by the mask at +0xA0",
         "offset": "0x3AC946",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2529,6 +2655,7 @@
         }
       },
       {
+        "_comment": "UI layer playback — set the frame duration for layers selected by the mask at +0x9C",
         "offset": "0x3AC9D2",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2540,6 +2667,7 @@
         }
       },
       {
+        "_comment": "Boss HP gauge (HUDBossHpGauge) — advance the start effect timer up to two seconds",
         "offset": "0x3ADACC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2551,6 +2679,7 @@
         }
       },
       {
+        "_comment": "HUDCounter999 — advance the counter icon animation",
         "offset": "0x3AEF50",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2562,6 +2691,7 @@
         }
       },
       {
+        "_comment": "HUDCounter99_99 animation — Icon change",
         "offset": "0x3B0406",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2573,6 +2703,7 @@
         }
       },
       {
+        "_comment": "HUDCounter99_99 animation — Flashing digits (fontflash)",
         "offset": "0x3B0660",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2584,6 +2715,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Dismiss the confirmation mask (maskout)",
         "offset": "0x3B39AE",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2595,6 +2727,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Show buttons (in)",
         "offset": "0x3B39F4",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2606,6 +2739,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Show the confirmation mask (maskin)",
         "offset": "0x3B456C",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2617,6 +2751,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Hide buttons (out)",
         "offset": "0x3B45BC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2640,6 +2775,7 @@
         }
       },
       {
+        "_comment": "HUDFatal — advance the finishing move UI clip",
         "offset": "0x3B7276",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2651,6 +2787,7 @@
         }
       },
       {
+        "_comment": "HUDFatal — initialize the finishing move overlay animation",
         "offset": "0x3B7D54",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2662,6 +2799,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Advance the overlay at +0x21C",
         "offset": "0x3B8024",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2673,6 +2811,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Show the special button (in)",
         "offset": "0x3B82C0",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2696,6 +2835,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Run the touch action (touchrun)",
         "offset": "0x3B84AA",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2719,6 +2859,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Hide the button (out)",
         "offset": "0x3B8524",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2742,6 +2883,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Advance the touch highlight (touchon)",
         "offset": "0x3B85F2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2753,6 +2895,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Advance the touch animation (touch)",
         "offset": "0x3B886E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2764,6 +2907,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Update the overlay at +0x21C",
         "offset": "0x3B889E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2775,6 +2919,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the active gauge effect",
         "offset": "0x3BA834",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2786,6 +2931,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the active gauge effect",
         "offset": "0x3BA858",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2797,6 +2943,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the start animation",
         "offset": "0x3BA8B8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -2808,6 +2955,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the stop animation",
         "offset": "0x3BA90C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2819,6 +2967,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — show the special gem (spjemin)",
         "offset": "0x3BA948",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2830,6 +2979,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — hide the special gem (spjemout)",
         "offset": "0x3BA988",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2841,6 +2991,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the stop animation",
         "offset": "0x3BA9EC",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2852,6 +3003,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the startup effect (startef)",
         "offset": "0x3BAA34",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -2863,6 +3015,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Open the info window",
         "offset": "0x3BEF20",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2874,6 +3027,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Close the info window",
         "offset": "0x3BF044",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2885,6 +3039,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Current page",
         "offset": "0x3BF140",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2896,6 +3051,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Exit picture (picout)",
         "offset": "0x3BF182",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2907,6 +3063,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Exit text (txtout)",
         "offset": "0x3BF1B2",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2918,6 +3075,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — exit controls when advancing a page (out)",
         "offset": "0x3BF200",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2929,6 +3087,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page picture exit (picbackout)",
         "offset": "0x3BF23C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2940,6 +3099,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page text exit (txtbackout)",
         "offset": "0x3BF270",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2951,6 +3111,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — exit controls when going back a page (out)",
         "offset": "0x3BF29C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -2962,6 +3123,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — start the next page animation",
         "offset": "0x3BF3CC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2973,6 +3135,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Enter picture (picin)",
         "offset": "0x3BF442",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2984,6 +3147,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Enter text (txtin)",
         "offset": "0x3BF476",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -2995,6 +3159,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Enter controls (in)",
         "offset": "0x3BF4A6",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3006,6 +3171,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — start the previous page animation",
         "offset": "0x3BF5DC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3017,6 +3183,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page picture entrance (picbackin)",
         "offset": "0x3BF652",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3028,6 +3195,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page text entrance (txtbackin)",
         "offset": "0x3BF68A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3063,6 +3231,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker effect",
         "offset": "0x3C1B08",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3074,6 +3243,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker layers",
         "offset": "0x3C1B3C",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -3085,6 +3255,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker effect",
         "offset": "0x3C1B7C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3096,6 +3267,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker layers",
         "offset": "0x3C1BB2",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -3107,6 +3279,7 @@
         }
       },
       {
+        "_comment": "Navi point — set the animation step for the target marker",
         "offset": "0x3C230E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3130,6 +3303,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow effect",
         "offset": "0x3C30C4",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3141,6 +3315,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow layers",
         "offset": "0x3C3104",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -3152,6 +3327,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow effect",
         "offset": "0x3C3144",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3163,6 +3339,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow layers",
         "offset": "0x3C317A",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -3174,6 +3351,7 @@
         }
       },
       {
+        "_comment": "Navi arrow — set the animation step for the direction marker",
         "offset": "0x3C375A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3197,6 +3375,7 @@
         }
       },
       {
+        "_comment": "Challenge results — initialize the results window animation",
         "offset": "0x3C6508",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3208,6 +3387,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the reward and button layout",
         "offset": "0x3C6838",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3219,6 +3399,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the selection animation by frame duration",
         "offset": "0x3C6C5C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3230,6 +3411,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the selection animation by frame duration",
         "offset": "0x3C6EE6",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3241,6 +3423,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the selection animation by frame duration",
         "offset": "0x3C754E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3252,6 +3435,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the button exit animation by frame duration",
         "offset": "0x3C7880",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3263,6 +3447,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the button exit animation by frame duration",
         "offset": "0x3C7BB0",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3274,6 +3459,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the button exit animation by frame duration",
         "offset": "0x3C7CC2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3285,6 +3471,7 @@
         }
       },
       {
+        "_comment": "Enemy navigation — advance the direction arrow fade (tekinaviangle)",
         "offset": "0x3CA824",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3296,6 +3483,7 @@
         }
       },
       {
+        "_comment": "Enemy navigation — advance the target point fade (tekinavipoint)",
         "offset": "0x3CA898",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3331,6 +3519,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — advance the panel animation by frame duration",
         "offset": "0x3D406A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3342,6 +3531,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — step the panel layers by frame duration",
         "offset": "0x3DC08A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3353,6 +3543,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — step the panel layers by frame duration",
         "offset": "0x3DC0E6",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3364,6 +3555,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — set the frame duration for the panel slide animation",
         "offset": "0x3DC472",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3375,6 +3567,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — set the frame duration for the panel slide animation",
         "offset": "0x3DC760",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3386,6 +3579,7 @@
         }
       },
       {
+        "_comment": "AppleCamera — convert scaled frame time to 75 kHz animation ticks",
         "offset": "0x3F9A8C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3397,6 +3591,7 @@
         }
       },
       {
+        "_comment": "Camera — convert scaled frame time to 75 kHz animation ticks",
         "offset": "0x3FD608",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -3716,7 +3911,7 @@
         "replacement": "17 F0 0C B4"
       },
       {
-        "_comment": "s2_soundtick_sleep_us_opt",
+        "_comment": "s2_soundtick_sleep_us_opt — Set the SoundTick sleep interval to one frame at the target FPS",
         "offset": "0x42D72",
         "original": "48 F2 35 20",
         "option": "mode",
@@ -3728,7 +3923,7 @@
         }
       },
       {
-        "_comment": "s2_screenfade_rgba_scale",
+        "_comment": "s2_screenfade_rgba_scale — Convert the duration of a full-screen color fade from seconds to frames",
         "offset": "0x44CAC",
         "original": "BC EE C0 0A",
         "option": "mode",
@@ -3740,7 +3935,7 @@
         }
       },
       {
-        "_comment": "s2_screenfade_alpha_scale",
+        "_comment": "s2_screenfade_alpha_scale — Convert the duration of an opacity fade from seconds to frames",
         "offset": "0x44D0E",
         "original": "BC EE C0 0A",
         "option": "mode",
@@ -3848,6 +4043,7 @@
         }
       },
       {
+        "_comment": "Character animation — convert scaled frame time to 75 kHz ticks",
         "offset": "0x6F8E8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -3859,7 +4055,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_qte_scale_8107937a",
+        "_comment": "s2_hudfatal_qte_scale_8107937a — Fixed mode converts the boss finishing move time limit from seconds to frames at the target FPS",
         "offset": "0x7933A",
         "original": "BD EE C0 0A",
         "option": "mode",
@@ -3883,7 +4079,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
-        "_comment": "s2_hudfatal_qte_scale_81084bba",
+        "_comment": "s2_hudfatal_qte_scale_81084bba — Fixed mode converts the boss finishing move time limit from seconds to frames at the target FPS",
         "offset": "0x84B7A",
         "original": "BD EE C0 0A",
         "option": "mode",
@@ -3907,7 +4103,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
-        "_comment": "s2_obj_anim_tick_810a4aea",
+        "_comment": "s2_obj_anim_tick_810a4aea — Advance object animations by the current frame duration in 75 kHz ticks",
         "offset": "0xA4AAA",
         "original": "40 F6 C4 10",
         "option": "mode",
@@ -3979,6 +4175,7 @@
         }
       },
       {
+        "_comment": "Shared actor and vehicle update — convert scaled frame time to 75 kHz ticks for animation and attached effects",
         "offset": "0xC0AAE",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4014,7 +4211,7 @@
         }
       },
       {
-        "_comment": "s2_lua_task_delay_ticks",
+        "_comment": "s2_lua_task_delay_ticks — Subtract the current frame duration from the remaining Lua task delay",
         "offset": "0xCD43C",
         "original": "B3 F5 E2 70 B0 F5 00 60",
         "option": "mode",
@@ -4026,7 +4223,7 @@
         }
       },
       {
-        "_comment": "s2_async_gc_budget_active",
+        "_comment": "s2_async_gc_budget_active — Scale the time per frame for background tasks and garbage collection during gameplay",
         "offset": "0xCFAAC",
         "original": "40 F6 05 52",
         "option": "mode",
@@ -4038,7 +4235,7 @@
         }
       },
       {
-        "_comment": "s2_async_gc_budget_blanked",
+        "_comment": "s2_async_gc_budget_blanked — Scale the time per frame for background tasks and garbage collection while the screen is blank",
         "offset": "0xCFAB2",
         "original": "44 F2 19 12",
         "option": "mode",
@@ -4050,7 +4247,7 @@
         }
       },
       {
-        "_comment": "s2_anim_tick_810e123a",
+        "_comment": "s2_anim_tick_810e123a — Advance the entity animation clock by the current frame duration in 75 kHz ticks",
         "offset": "0xE11FA",
         "original": "10 F5 E2 70 10 F5 00 60",
         "option": "mode",
@@ -4062,7 +4259,7 @@
         }
       },
       {
-        "_comment": "s2_anim_vfx_tick_810e1824",
+        "_comment": "s2_anim_vfx_tick_810e1824 — Use the same frame duration for entity animation and attached visual effects",
         "offset": "0xE17E4",
         "original": "40 F6 C4 10",
         "option": "mode",
@@ -4074,7 +4271,7 @@
         }
       },
       {
-        "_comment": "s2_anim_tick_810e210e",
+        "_comment": "s2_anim_tick_810e210e — Advance the entity animation clock by the current frame duration in 75 kHz ticks",
         "offset": "0xE20CE",
         "original": "40 F6 C4 10",
         "option": "mode",
@@ -4086,6 +4283,7 @@
         }
       },
       {
+        "_comment": "Advance the effect attached at object offset +0x150 by one frame duration",
         "offset": "0xE4F38",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4097,6 +4295,7 @@
         }
       },
       {
+        "_comment": "Advance the attached effect by one frame duration when present",
         "offset": "0xED3E0",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4108,7 +4307,7 @@
         }
       },
       {
-        "_comment": "s2_polydemo_tick",
+        "_comment": "s2_polydemo_tick — Advance the PolyDemo cutscene clock without changing the original keyframe numbers",
         "offset": "0xEFAD2",
         "original": "40 F6 C4 11",
         "option": "mode",
@@ -4144,6 +4343,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
+        "_comment": "Screen fade — subtract frame duration from the remaining transition time",
         "offset": "0x104BE8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4155,6 +4355,7 @@
         }
       },
       {
+        "_comment": "Game over timer — Subtract the current frame duration",
         "offset": "0x105ACA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4166,6 +4367,7 @@
         }
       },
       {
+        "_comment": "Game over timer — Rearm the timer for one frame while the transition is pending",
         "offset": "0x105B0E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4177,6 +4379,7 @@
         }
       },
       {
+        "_comment": "Challenge start window (cmstart_window) — advance the UI animation by frame duration",
         "offset": "0x109D46",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4188,6 +4391,7 @@
         }
       },
       {
+        "_comment": "Challenge start window (cmstart_window) — advance the UI animation by frame duration",
         "offset": "0x109DAC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4199,6 +4403,7 @@
         }
       },
       {
+        "_comment": "Advance the menu button animation by frame duration",
         "offset": "0x10B032",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4210,6 +4415,7 @@
         }
       },
       {
+        "_comment": "Menu button — advance the out animation",
         "offset": "0x10B0D8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4221,6 +4427,7 @@
         }
       },
       {
+        "_comment": "Menu button — advance the in animation",
         "offset": "0x10B16A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4232,6 +4439,7 @@
         }
       },
       {
+        "_comment": "Mission dialog — use frame duration for the mission type UI animation",
         "offset": "0x10BB9A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4243,6 +4451,7 @@
         }
       },
       {
+        "_comment": "HUDFatal — set the initial animation step for the finishing move prompt",
         "offset": "0x10D212",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4254,6 +4463,7 @@
         }
       },
       {
+        "_comment": "HUD frame01 — advance the pulse timer by frame duration",
         "offset": "0x10E192",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4265,6 +4475,7 @@
         }
       },
       {
+        "_comment": "Mission navigation — initialize the target point animation",
         "offset": "0x1116D6",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -4276,6 +4487,7 @@
         }
       },
       {
+        "_comment": "Mission navigation — initialize the direction arrow animation",
         "offset": "0x111A0C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4287,6 +4499,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point effect in (efin)",
         "offset": "0x111C86",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4298,6 +4511,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point fade in",
         "offset": "0x111D3A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4309,6 +4523,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point fade out",
         "offset": "0x111D82",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4320,6 +4535,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point effect out (efout)",
         "offset": "0x111DAE",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4331,6 +4547,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow effect in (efin)",
         "offset": "0x111E06",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4342,6 +4559,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow fade in",
         "offset": "0x111EC2",
         "original": "C3 F6 08 5E",
         "option": "mode",
@@ -4353,6 +4571,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow fade out",
         "offset": "0x111F0E",
         "original": "C3 F6 08 5E",
         "option": "mode",
@@ -4364,6 +4583,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Arrow effect out (efout)",
         "offset": "0x111F3E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4375,6 +4595,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Point marker layer",
         "offset": "0x1124F8",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -4398,6 +4619,7 @@
         }
       },
       {
+        "_comment": "Mission navigation animation — Direction arrow layer",
         "offset": "0x112800",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -4421,6 +4643,7 @@
         }
       },
       {
+        "_comment": "HUD animation helper — pass frame duration to the selected clip",
         "offset": "0x11430E",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -4432,6 +4655,7 @@
         }
       },
       {
+        "_comment": "HUD animation helper — pass frame duration to the selected clip",
         "offset": "0x114354",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -4443,6 +4667,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the menu controls during setup",
         "offset": "0x116CC4",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4454,6 +4679,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the result window transition",
         "offset": "0x116E54",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4465,6 +4691,7 @@
         }
       },
       {
+        "_comment": "Results button — advance the in animation",
         "offset": "0x117654",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4476,6 +4703,7 @@
         }
       },
       {
+        "_comment": "Results button — advance the out animation",
         "offset": "0x117716",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4487,7 +4715,7 @@
         }
       },
       {
-        "_comment": "s2_timer_setmin_mul60",
+        "_comment": "s2_timer_setmin_mul60 — Fixed mode converts the minimum HUD timer value from seconds to frames at the target FPS",
         "offset": "0x11870A",
         "original": "5F EA 42 1E BE EB 02 0E BE EB 02 02",
         "option": "mode",
@@ -4499,7 +4727,7 @@
         }
       },
       {
-        "_comment": "s2_timer_setmax_mul60",
+        "_comment": "s2_timer_setmax_mul60 — Fixed mode converts the maximum HUD timer value from seconds to frames at the target FPS",
         "offset": "0x118836",
         "original": "5F EA 42 1E BE EB 02 0E BE EB 02 02",
         "option": "mode",
@@ -4511,6 +4739,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — use frame duration for comic playback",
         "offset": "0x12240A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4522,6 +4751,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — advance the transition by frame duration",
         "offset": "0x122F0A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4545,6 +4775,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — set the animation step for the active layout",
         "offset": "0x123BD4",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4574,6 +4805,7 @@
         }
       },
       {
+        "_comment": "UI clip playback — pass frame duration to the active animation",
         "offset": "0x1350D2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4585,6 +4817,7 @@
         }
       },
       {
+        "_comment": "UI clip playback — pass frame duration to the active animation",
         "offset": "0x1350F0",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4632,6 +4865,7 @@
         }
       },
       {
+        "_comment": "Menu entry — update the button layout (loc_baloontrans)",
         "offset": "0x13A7DA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4643,6 +4877,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Button highlight (efon)",
         "offset": "0x13A816",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4654,6 +4889,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Star indicator (loc_star)",
         "offset": "0x13A86A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4665,6 +4901,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Star indicator (loc_star)",
         "offset": "0x13A8A4",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4676,6 +4913,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Hide the new marker (newoff)",
         "offset": "0x13A924",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4687,6 +4925,7 @@
         }
       },
       {
+        "_comment": "Menu entry animation — Show the new marker (newon)",
         "offset": "0x13A95E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4698,6 +4937,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Menu entry transition",
         "offset": "0x13BDB6",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4709,6 +4949,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Menu entry transition",
         "offset": "0x13BE34",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4720,6 +4961,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — New marker fade out",
         "offset": "0x13C080",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4731,6 +4973,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch down (touchon)",
         "offset": "0x13C306",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4742,6 +4985,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch release (touchoff)",
         "offset": "0x13C3EE",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4753,6 +4997,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch release (touchoff)",
         "offset": "0x13C67E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4764,6 +5009,7 @@
         }
       },
       {
+        "_comment": "Menu interaction animation — Touch action (touchrun)",
         "offset": "0x13C708",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4775,6 +5021,7 @@
         }
       },
       {
+        "_comment": "Map zoom controls — advance the button animation",
         "offset": "0x13E9D2",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4786,6 +5033,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnon",
         "offset": "0x13EA30",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4797,6 +5045,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnoff",
         "offset": "0x13EA96",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4808,6 +5057,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Advance the zoom animation",
         "offset": "0x13F380",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4819,6 +5069,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13F6EE",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4830,6 +5081,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Highlight the map icon (touchon)",
         "offset": "0x13FA90",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4841,6 +5093,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FBD0",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4852,6 +5105,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FC56",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4863,6 +5117,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FDEA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4874,6 +5129,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x13FE2A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4885,6 +5141,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Highlight the map icon (touchon)",
         "offset": "0x1403F4",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -4896,6 +5153,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Advance the active map control",
         "offset": "0x140482",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4907,6 +5165,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x140606",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4918,6 +5177,7 @@
         }
       },
       {
+        "_comment": "Map interaction — Release the map icon (touchoff)",
         "offset": "0x14067C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4929,6 +5189,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnon",
         "offset": "0x140916",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4940,6 +5201,7 @@
         }
       },
       {
+        "_comment": "Map button state — Advance btnoff",
         "offset": "0x14097C",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4951,6 +5213,7 @@
         }
       },
       {
+        "_comment": "Map menu — advance the map background transition (loc_map_scene)",
         "offset": "0x141656",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -4962,6 +5225,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Icon visibility (icon_onoff)",
         "offset": "0x141C3E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4973,6 +5237,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Map layer (cng_lw)",
         "offset": "0x141C86",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4984,6 +5249,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Waypoint (l_navi)",
         "offset": "0x141CCE",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -4995,6 +5261,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Player (l_pc)",
         "offset": "0x141D16",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5006,6 +5273,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Button face for Home (l_home)",
         "offset": "0x141D5E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5017,6 +5285,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable the map layer icon",
         "offset": "0x141E20",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5028,6 +5297,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Icon visibility (icon_onoff)",
         "offset": "0x141E82",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5039,6 +5309,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Map layer (cng_lw)",
         "offset": "0x141ECA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5050,6 +5321,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Waypoint (l_navi)",
         "offset": "0x141F12",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5061,6 +5333,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Player (l_pc)",
         "offset": "0x141F5A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5072,6 +5345,7 @@
         }
       },
       {
+        "_comment": "Map menu setup animation — Disable icon for Home (l_home)",
         "offset": "0x141FA2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5083,6 +5357,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x194",
         "offset": "0x1420C0",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5094,6 +5369,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x1AC",
         "offset": "0x1420FE",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -5105,6 +5381,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x188",
         "offset": "0x142262",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5116,6 +5393,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the map panel (loc_map)",
         "offset": "0x14241C",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5127,6 +5405,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Icon visibility (icon_onoff)",
         "offset": "0x1425F2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5138,6 +5417,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Map layer (cng_lw)",
         "offset": "0x14263A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5149,6 +5429,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Waypoint (l_navi)",
         "offset": "0x142682",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5160,6 +5441,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Player (l_pc)",
         "offset": "0x1426CA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5171,6 +5453,7 @@
         }
       },
       {
+        "_comment": "Map menu — Show Home (l_home)",
         "offset": "0x142712",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5182,6 +5465,7 @@
         }
       },
       {
+        "_comment": "Map menu — Enable touch input (loc_touch)",
         "offset": "0x142768",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5193,6 +5477,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x1B8",
         "offset": "0x14297E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5204,6 +5489,7 @@
         }
       },
       {
+        "_comment": "Map menu — Advance the transition at +0x1C4",
         "offset": "0x1429B2",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5215,6 +5501,7 @@
         }
       },
       {
+        "_comment": "Map menu — Toggle the map layer (cng_lw)",
         "offset": "0x142B6C",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5226,6 +5513,7 @@
         }
       },
       {
+        "_comment": "Map menu — use frame duration for the active UI animation",
         "offset": "0x143934",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5237,6 +5525,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Toggle map icons",
         "offset": "0x14488A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5248,6 +5537,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Focus on the waypoint",
         "offset": "0x144ABA",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5259,6 +5549,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Focus on the player",
         "offset": "0x144C28",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5270,6 +5561,7 @@
         }
       },
       {
+        "_comment": "Map controls animation — Focus on home",
         "offset": "0x144D88",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5281,6 +5573,7 @@
         }
       },
       {
+        "_comment": "Map icon — initialize the highlight animation (loc_ef02)",
         "offset": "0x145716",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5292,6 +5585,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Hide icon",
         "offset": "0x145814",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5303,6 +5597,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Disable touch",
         "offset": "0x145890",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5314,6 +5609,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Disable touch",
         "offset": "0x145940",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5325,6 +5621,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Enable touch",
         "offset": "0x145968",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5336,6 +5633,7 @@
         }
       },
       {
+        "_comment": "Map icon animation — Show icon",
         "offset": "0x14599C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5347,6 +5645,7 @@
         }
       },
       {
+        "_comment": "Map marker setup animation — Icon effect (loc_ef02)",
         "offset": "0x145EB2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5358,6 +5657,7 @@
         }
       },
       {
+        "_comment": "Map marker setup animation — Direction effect (loc01_ef)",
         "offset": "0x146170",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5369,6 +5669,7 @@
         }
       },
       {
+        "_comment": "Map marker setup animation — Disable touch (loc_touch)",
         "offset": "0x1461B2",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5380,6 +5681,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Show icon",
         "offset": "0x1463C4",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5391,6 +5693,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Hide icon",
         "offset": "0x146406",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5402,6 +5705,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Arrow fade out",
         "offset": "0x1465CE",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5413,6 +5717,7 @@
         }
       },
       {
+        "_comment": "Map navigation animation — Arrow fade in",
         "offset": "0x1465F8",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5424,6 +5729,7 @@
         }
       },
       {
+        "_comment": "Offscreen navigation marker — Advance the exit animation (offnaviout)",
         "offset": "0x146AB8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5435,6 +5741,7 @@
         }
       },
       {
+        "_comment": "Offscreen navigation marker — Advance the entrance animation (offnaviin)",
         "offset": "0x146B8E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5482,6 +5789,7 @@
         }
       },
       {
+        "_comment": "Havok — supply the simulation step to the rigid body motion callback at +0x5C",
         "offset": "0x169622",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5493,6 +5801,7 @@
         }
       },
       {
+        "_comment": "Havok — supply the simulation step to the torque callback at +0x64",
         "offset": "0x16967A",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -5654,6 +5963,7 @@
         }
       },
       {
+        "_comment": "LwBackground — advance attached visual effects by frame duration",
         "offset": "0x189F76",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5983,6 +6293,7 @@
         }
       },
       {
+        "_comment": "LwArea — advance attached visual effects by frame duration",
         "offset": "0x1BD0AC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -5994,6 +6305,7 @@
         }
       },
       {
+        "_comment": "Costume layout animation — Clip at +0x15C",
         "offset": "0x1EE39A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6005,6 +6317,7 @@
         }
       },
       {
+        "_comment": "Costume layout animation — Clip at +0x158",
         "offset": "0x1EE410",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6016,6 +6329,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEC70",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6027,6 +6341,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EED1E",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6038,6 +6353,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EED44",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6049,6 +6365,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEDA0",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6060,6 +6377,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEE24",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6071,6 +6389,7 @@
         }
       },
       {
+        "_comment": "Costume layout — use frame duration for touch and selection animations",
         "offset": "0x1EEE4A",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6082,7 +6401,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_8120302c",
+        "_comment": "s2_hudfatal_window_8120302c — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x202FAC",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -6094,7 +6413,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_81204794",
+        "_comment": "s2_hudfatal_window_81204794 — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x204714",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -6106,7 +6425,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_8121c4c6",
+        "_comment": "s2_hudfatal_window_8121c4c6 — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x21C446",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -6118,7 +6437,7 @@
         }
       },
       {
-        "_comment": "s2_hudfatal_window_81220a32",
+        "_comment": "s2_hudfatal_window_81220a32 — Fixed mode keeps the boss finishing move input window at 10 seconds",
         "offset": "0x2209B2",
         "original": "5F F4 96 70",
         "option": "mode",
@@ -6172,6 +6491,7 @@
         "replacement": "F6 F1 2A FB"
       },
       {
+        "_comment": "Havok world setup — set the expected simulation step (m_expectedDeltaTime)",
         "offset": "0x2F3C64",
         "original": "C3 F6 08 56",
         "option": "mode",
@@ -6195,6 +6515,7 @@
         "replacement": "03 FF 00 0E"
       },
       {
+        "_comment": "UI layer playback — set the frame duration for layers selected by the mask at +0xA0",
         "offset": "0x3AC8C6",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6206,6 +6527,7 @@
         }
       },
       {
+        "_comment": "UI layer playback — set the frame duration for layers selected by the mask at +0x9C",
         "offset": "0x3AC952",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6217,6 +6539,7 @@
         }
       },
       {
+        "_comment": "Boss HP gauge (HUDBossHpGauge) — advance the start effect timer up to two seconds",
         "offset": "0x3ADA4C",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6228,6 +6551,7 @@
         }
       },
       {
+        "_comment": "HUDCounter999 — advance the counter icon animation",
         "offset": "0x3AEED0",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6239,6 +6563,7 @@
         }
       },
       {
+        "_comment": "HUDCounter99_99 animation — Icon change",
         "offset": "0x3B0386",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6250,6 +6575,7 @@
         }
       },
       {
+        "_comment": "HUDCounter99_99 animation — Flashing digits (fontflash)",
         "offset": "0x3B05E0",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6261,6 +6587,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Dismiss the confirmation mask (maskout)",
         "offset": "0x3B392E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6272,6 +6599,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Show buttons (in)",
         "offset": "0x3B3974",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6283,6 +6611,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Show the confirmation mask (maskin)",
         "offset": "0x3B44EC",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6294,6 +6623,7 @@
         }
       },
       {
+        "_comment": "Challenge dialog animation — Hide buttons (out)",
         "offset": "0x3B453C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6317,6 +6647,7 @@
         }
       },
       {
+        "_comment": "HUDFatal — advance the finishing move UI clip",
         "offset": "0x3B71F6",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6328,6 +6659,7 @@
         }
       },
       {
+        "_comment": "HUDFatal — initialize the finishing move overlay animation",
         "offset": "0x3B7CD4",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6339,6 +6671,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Advance the overlay at +0x21C",
         "offset": "0x3B7FA4",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6350,6 +6683,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Show the special button (in)",
         "offset": "0x3B8240",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6373,6 +6707,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Run the touch action (touchrun)",
         "offset": "0x3B842A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6396,6 +6731,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Hide the button (out)",
         "offset": "0x3B84A4",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6419,6 +6755,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Advance the touch highlight (touchon)",
         "offset": "0x3B8572",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6430,6 +6767,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Advance the touch animation (touch)",
         "offset": "0x3B87EE",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6441,6 +6779,7 @@
         }
       },
       {
+        "_comment": "HUDFatal animation — Update the overlay at +0x21C",
         "offset": "0x3B881E",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6452,6 +6791,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the active gauge effect",
         "offset": "0x3BA7B4",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6463,6 +6803,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the active gauge effect",
         "offset": "0x3BA7D8",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6474,6 +6815,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the start animation",
         "offset": "0x3BA838",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6485,6 +6827,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the stop animation",
         "offset": "0x3BA88C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6496,6 +6839,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — show the special gem (spjemin)",
         "offset": "0x3BA8C8",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6507,6 +6851,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — hide the special gem (spjemout)",
         "offset": "0x3BA908",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6518,6 +6863,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the stop animation",
         "offset": "0x3BA96C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6529,6 +6875,7 @@
         }
       },
       {
+        "_comment": "Gravity gauge — advance the startup effect (startef)",
         "offset": "0x3BA9B4",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6540,6 +6887,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Open the info window",
         "offset": "0x3BEEA0",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6551,6 +6899,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Close the info window",
         "offset": "0x3BEFC4",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6562,6 +6911,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Current page",
         "offset": "0x3BF0C0",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6573,6 +6923,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Exit picture (picout)",
         "offset": "0x3BF102",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6584,6 +6935,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Exit text (txtout)",
         "offset": "0x3BF132",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6595,6 +6947,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — exit controls when advancing a page (out)",
         "offset": "0x3BF180",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6606,6 +6959,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page picture exit (picbackout)",
         "offset": "0x3BF1BC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6617,6 +6971,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page text exit (txtbackout)",
         "offset": "0x3BF1F0",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6628,6 +6983,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — exit controls when going back a page (out)",
         "offset": "0x3BF21C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6639,6 +6995,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — start the next page animation",
         "offset": "0x3BF34C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6650,6 +7007,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Enter picture (picin)",
         "offset": "0x3BF3C2",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6661,6 +7019,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Enter text (txtin)",
         "offset": "0x3BF3F6",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6672,6 +7031,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Enter controls (in)",
         "offset": "0x3BF426",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6683,6 +7043,7 @@
         }
       },
       {
+        "_comment": "Tutorial window — start the previous page animation",
         "offset": "0x3BF55C",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6694,6 +7055,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page picture entrance (picbackin)",
         "offset": "0x3BF5D2",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6705,6 +7067,7 @@
         }
       },
       {
+        "_comment": "Tutorial window animation — Previous page text entrance (txtbackin)",
         "offset": "0x3BF60A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6740,6 +7103,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker effect",
         "offset": "0x3C1A88",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6751,6 +7115,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker layers",
         "offset": "0x3C1ABC",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6762,6 +7127,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker effect",
         "offset": "0x3C1AFC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6773,6 +7139,7 @@
         }
       },
       {
+        "_comment": "Navi point animation — Marker layers",
         "offset": "0x3C1B32",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6784,6 +7151,7 @@
         }
       },
       {
+        "_comment": "Navi point — set the animation step for the target marker",
         "offset": "0x3C228E",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6807,6 +7175,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow effect",
         "offset": "0x3C3044",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6818,6 +7187,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow layers",
         "offset": "0x3C3084",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6829,6 +7199,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow effect",
         "offset": "0x3C30C4",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6840,6 +7211,7 @@
         }
       },
       {
+        "_comment": "Navi arrow animation — Arrow layers",
         "offset": "0x3C30FA",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -6851,6 +7223,7 @@
         }
       },
       {
+        "_comment": "Navi arrow — set the animation step for the direction marker",
         "offset": "0x3C36DA",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6874,6 +7247,7 @@
         }
       },
       {
+        "_comment": "Challenge results — initialize the results window animation",
         "offset": "0x3C6488",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6885,6 +7259,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the reward and button layout",
         "offset": "0x3C67B8",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6896,6 +7271,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the selection animation by frame duration",
         "offset": "0x3C6BDC",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6907,6 +7283,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the selection animation by frame duration",
         "offset": "0x3C6E66",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6918,6 +7295,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the selection animation by frame duration",
         "offset": "0x3C74CE",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6929,6 +7307,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the button exit animation by frame duration",
         "offset": "0x3C7800",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6940,6 +7319,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the button exit animation by frame duration",
         "offset": "0x3C7B30",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6951,6 +7331,7 @@
         }
       },
       {
+        "_comment": "Challenge results — advance the button exit animation by frame duration",
         "offset": "0x3C7C42",
         "original": "C3 F6 08 50",
         "option": "mode",
@@ -6962,6 +7343,7 @@
         }
       },
       {
+        "_comment": "Enemy navigation — advance the direction arrow fade (tekinaviangle)",
         "offset": "0x3CA7A4",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -6973,6 +7355,7 @@
         }
       },
       {
+        "_comment": "Enemy navigation — advance the target point fade (tekinavipoint)",
         "offset": "0x3CA818",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -7008,6 +7391,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — advance the panel animation by frame duration",
         "offset": "0x3D3FEA",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -7019,6 +7403,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — step the panel layers by frame duration",
         "offset": "0x3DC00A",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -7030,6 +7415,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — step the panel layers by frame duration",
         "offset": "0x3DC066",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -7041,6 +7427,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — set the frame duration for the panel slide animation",
         "offset": "0x3DC3F2",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -7052,6 +7439,7 @@
         }
       },
       {
+        "_comment": "ComicDemo — set the frame duration for the panel slide animation",
         "offset": "0x3DC6E0",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -7063,6 +7451,7 @@
         }
       },
       {
+        "_comment": "AppleCamera — convert scaled frame time to 75 kHz animation ticks",
         "offset": "0x3F9A0C",
         "original": "C3 F6 08 51",
         "option": "mode",
@@ -7074,6 +7463,7 @@
         }
       },
       {
+        "_comment": "Camera — convert scaled frame time to 75 kHz animation ticks",
         "offset": "0x3FD588",
         "original": "C3 F6 08 51",
         "option": "mode",
