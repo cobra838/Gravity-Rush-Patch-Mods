@@ -1,0 +1,124 @@
+{
+  "name": "Disable Out-of-Bounds Reset",
+  "description": "Disables automatic return when Kat crosses the city boundary during free roam, including below the city. Mission boundaries, gravity storms and separate hazards keep their own rules.",
+  "description_ru": "Отключает автоматический возврат Кэт при выходе за границы города в свободном режиме, в том числе при падении вниз. У заданий, гравитационных штормов и опасных зон сохраняются собственные правила.",
+  "version": "0.1.0",
+  "note": "Free roam only. Kat can keep falling beyond the city even with an empty gravity gauge. No automatic rescue.",
+  "note_ru": "Только для свободного режима. За границей города Кэт может продолжать падать даже с пустой шкалой гравитации. Автоматического спасения нет.",
+  "patches": {
+    "0x25A64516": [
+      {
+        "_comment": "USA and Europe 1.00 — run LoadDebug, then adjust the city exit callback before Lua validation. Independent of Frame Rate Unlock.",
+        "offset": "0x27377E",
+        "original": "FF F7 A7 FC",
+        "replacement": "F6 F1 EB FB"
+      },
+      {
+        "_comment": "Share the identical field copies from +0x2C4 through +0x32C. Resume at the original +0x330 access.",
+        "offset": "0x469656",
+        "original": "D2 F8 C4 02 CC F8 C4 02",
+        "replacement": "00 F0 76 FC 00 F0 90 B8"
+      },
+      {
+        "_comment": "Complete the final shared store and return to the calling copy routine.",
+        "offset": "0x46977A",
+        "original": "CC F8 2C 03",
+        "replacement": "00 F0 EA BB"
+      },
+      {
+        "_comment": "Share the identical field copies from +0x2C4 through +0x32C. Resume at the original +0x330 access.",
+        "offset": "0x469F3E",
+        "original": "D2 F8 C4 02 CC F8 C4 02",
+        "replacement": "00 F0 02 F8 00 F0 90 B8"
+      },
+      {
+        "_comment": "Replay the original first two instructions and the last store for both copy routines.",
+        "offset": "0x469F46",
+        "original": "92 ED B2 0A 8C ED B2 0A 92 ED B3 0A 4F F4 36 70 8C ED",
+        "replacement": "D2 F8 C4 02 CC F8 C4 02 FF F7 86 BB CC F8 2C 03 70 47"
+      },
+      {
+        "_comment": "Match the 18 instructions of cityoutrange_OnLeave and its constant layout. Replace the debug print with a GameWorld.CurrentType check. Skip outrange_pcreset only for free, preserving both original guards and all other callbacks.",
+        "offset": "0x469F58",
+        "original": "B3 0A 92 ED B4 0A 40 F2 D9 21 8C ED B4 0A 92 ED B5 0A 40 F2 DA 23 8C ED B5 0A 92 F8 D8 42 0C F8 00 40 92 F8 D9 02 0C F8 01 00 92 F8 DA 02 0C F8 03 00 92 F8 DB 02 40 F2 DB 21 0C F8 01 00 92 F8 DC 02 4F F4 37 71 0C F8 01 00 92 F8 DD 02 40 F2 DD 21 0C F8 01 00 92 F8 DE 02 40 F2 DE 21 0C F8 01 00 92 F8 DF 02 40 F2 DF 21 0C F8 01 00 92 ED B8 0A D2 ED B9 0A 92 ED BA 1A D2 ED BB 1A 8C ED B8 0A CC ED B9 0A 8C ED BA 1A CC ED BB 1A 92 ED BC 0A D2 ED BD 0A 92 ED BE 1A D2 ED BF 1A 8C ED BC 0A CC ED BD 0A 8C ED BE 1A CC ED BF 1A 92 ED C0 0A D2 ED C1 0A 92 ED C2 1A D2 ED C3 1A 8C ED C0 0A CC ED C1 0A 8C ED C2 1A CC ED C3 1A 92 ED C4 0A D2 ED C5 0A 92 ED C6 1A D2 ED C7 1A 8C ED C4 0A CC ED C5 0A 8C ED C6 1A CC ED C7 1A D2 F8 20 03 CC F8 20 03 D2 F8 24 03 CC F8 24 03 D2 F8 28 03 CC F8 28 03 D2 F8",
+        "replacement": "70 B5 0C 46 05 46 09 F6 B7 F8 E1 6A 12 29 48 D1 A2 6A 0B 2A 45 D1 22 6B 00 2A 42 D1 A6 68 F2 6B 04 2A 3E D1 72 6C 04 2A 3B D1 72 6D 04 2A 38 D1 30 6D C2 68 10 2A 34 D1 00 69 1E 4A 90 42 30 D1 1D A2 E0 68 12 21 08 C8 40 CA B3 42 29 D1 01 39 F9 D1 A6 68 28 68 13 A1 0B 22 05 F6 F6 FF B0 63 28 68 13 A1 04 22 05 F6 F0 FF 30 64 28 68 E1 68 48 22 58 23 02 F6 25 FC E0 60 16 21 E1 62 81 68 01 F5 80 31 81 60 00 F1 38 01 6C C9 6C C1 00 F1 0C 01 7C C9 05 F5 00 45 0C 31 7C C1 18 A2 18 CA 18 C1 70 BD 43 75 72 72 65 6E 74 54 79 70 65 00 66 72 65 65 6F 75 74 72 45 00 00 00 57 40 C0 00 16 40 03 80 45 80 00 00 4B C0 C0 00 C1 00 01 00 01 41 01 00 5C 80 00 02 17 80 C1 00 16 00 00 80 1E 00 80 00 85 C0 01 00 C1 00 02 00 9C 40 00 01 85 40 02 00 C5 80 02 00 9C 40 00 01 1E 00 80 00 57 00 C2 00 16 80 00 80"
+      }
+    ],
+    "0xF712654C": [
+      {
+        "_comment": "Japan 1.00 — run LoadDebug, then adjust the city exit callback before Lua validation. Independent of Frame Rate Unlock.",
+        "offset": "0x267AA6",
+        "original": "FF F7 A7 FC",
+        "replacement": "F3 F1 E5 FF"
+      },
+      {
+        "_comment": "Share the identical field copies from +0x2C4 through +0x32C. Resume at the original +0x330 access.",
+        "offset": "0x45B172",
+        "original": "D2 F8 C4 02 CC F8 C4 02",
+        "replacement": "00 F0 76 FC 00 F0 90 B8"
+      },
+      {
+        "_comment": "Complete the final shared store and return to the calling copy routine.",
+        "offset": "0x45B296",
+        "original": "CC F8 2C 03",
+        "replacement": "00 F0 EA BB"
+      },
+      {
+        "_comment": "Share the identical field copies from +0x2C4 through +0x32C. Resume at the original +0x330 access.",
+        "offset": "0x45BA5A",
+        "original": "D2 F8 C4 02 CC F8 C4 02",
+        "replacement": "00 F0 02 F8 00 F0 90 B8"
+      },
+      {
+        "_comment": "Replay the original first two instructions and the last store for both copy routines.",
+        "offset": "0x45BA62",
+        "original": "92 ED B2 0A 8C ED B2 0A 92 ED B3 0A 4F F4 36 70 8C ED",
+        "replacement": "D2 F8 C4 02 CC F8 C4 02 FF F7 86 BB CC F8 2C 03 70 47"
+      },
+      {
+        "_comment": "Match the 18 instructions of cityoutrange_OnLeave and its constant layout. Replace the debug print with a GameWorld.CurrentType check. Skip outrange_pcreset only for free, preserving both original guards and all other callbacks.",
+        "offset": "0x45BA74",
+        "original": "B3 0A 92 ED B4 0A 40 F2 D9 21 8C ED B4 0A 92 ED B5 0A 40 F2 DA 23 8C ED B5 0A 92 F8 D8 42 0C F8 00 40 92 F8 D9 02 0C F8 01 00 92 F8 DA 02 0C F8 03 00 92 F8 DB 02 40 F2 DB 21 0C F8 01 00 92 F8 DC 02 4F F4 37 71 0C F8 01 00 92 F8 DD 02 40 F2 DD 21 0C F8 01 00 92 F8 DE 02 40 F2 DE 21 0C F8 01 00 92 F8 DF 02 40 F2 DF 21 0C F8 01 00 92 ED B8 0A D2 ED B9 0A 92 ED BA 1A D2 ED BB 1A 8C ED B8 0A CC ED B9 0A 8C ED BA 1A CC ED BB 1A 92 ED BC 0A D2 ED BD 0A 92 ED BE 1A D2 ED BF 1A 8C ED BC 0A CC ED BD 0A 8C ED BE 1A CC ED BF 1A 92 ED C0 0A D2 ED C1 0A 92 ED C2 1A D2 ED C3 1A 8C ED C0 0A CC ED C1 0A 8C ED C2 1A CC ED C3 1A 92 ED C4 0A D2 ED C5 0A 92 ED C6 1A D2 ED C7 1A 8C ED C4 0A CC ED C5 0A 8C ED C6 1A CC ED C7 1A D2 F8 20 03 CC F8 20 03 D2 F8 24 03 CC F8 24 03 D2 F8 28 03 CC F8 28 03 D2 F8",
+        "replacement": "70 B5 0C 46 05 46 0B F6 BD FC E1 6A 12 29 48 D1 A2 6A 0B 2A 45 D1 22 6B 00 2A 42 D1 A6 68 F2 6B 04 2A 3E D1 72 6C 04 2A 3B D1 72 6D 04 2A 38 D1 30 6D C2 68 10 2A 34 D1 00 69 1E 4A 90 42 30 D1 1D A2 E0 68 12 21 08 C8 40 CA B3 42 29 D1 01 39 F9 D1 A6 68 28 68 13 A1 0B 22 08 F6 FC FB B0 63 28 68 13 A1 04 22 08 F6 F6 FB 30 64 28 68 E1 68 48 22 58 23 05 F6 2B F8 E0 60 16 21 E1 62 81 68 01 F5 80 31 81 60 00 F1 38 01 6C C9 6C C1 00 F1 0C 01 7C C9 05 F5 00 45 0C 31 7C C1 18 A2 18 CA 18 C1 70 BD 43 75 72 72 65 6E 74 54 79 70 65 00 66 72 65 65 6F 75 74 72 45 00 00 00 57 40 C0 00 16 40 03 80 45 80 00 00 4B C0 C0 00 C1 00 01 00 01 41 01 00 5C 80 00 02 17 80 C1 00 16 00 00 80 1E 00 80 00 85 C0 01 00 C1 00 02 00 9C 40 00 01 85 40 02 00 C5 80 02 00 9C 40 00 01 1E 00 80 00 57 00 C2 00 16 80 00 80"
+      }
+    ],
+    "0xA8DD1E84": [
+      {
+        "_comment": "Japan 1.02 — run LoadDebug, then adjust the city exit callback before Lua validation. Independent of Frame Rate Unlock.",
+        "offset": "0x2736FE",
+        "original": "FF F7 A7 FC",
+        "replacement": "F6 F1 EB FB"
+      },
+      {
+        "_comment": "Share the identical field copies from +0x2C4 through +0x32C. Resume at the original +0x330 access.",
+        "offset": "0x4695D6",
+        "original": "D2 F8 C4 02 CC F8 C4 02",
+        "replacement": "00 F0 76 FC 00 F0 90 B8"
+      },
+      {
+        "_comment": "Complete the final shared store and return to the calling copy routine.",
+        "offset": "0x4696FA",
+        "original": "CC F8 2C 03",
+        "replacement": "00 F0 EA BB"
+      },
+      {
+        "_comment": "Share the identical field copies from +0x2C4 through +0x32C. Resume at the original +0x330 access.",
+        "offset": "0x469EBE",
+        "original": "D2 F8 C4 02 CC F8 C4 02",
+        "replacement": "00 F0 02 F8 00 F0 90 B8"
+      },
+      {
+        "_comment": "Replay the original first two instructions and the last store for both copy routines.",
+        "offset": "0x469EC6",
+        "original": "92 ED B2 0A 8C ED B2 0A 92 ED B3 0A 4F F4 36 70 8C ED",
+        "replacement": "D2 F8 C4 02 CC F8 C4 02 FF F7 86 BB CC F8 2C 03 70 47"
+      },
+      {
+        "_comment": "Match the 18 instructions of cityoutrange_OnLeave and its constant layout. Replace the debug print with a GameWorld.CurrentType check. Skip outrange_pcreset only for free, preserving both original guards and all other callbacks.",
+        "offset": "0x469ED8",
+        "original": "B3 0A 92 ED B4 0A 40 F2 D9 21 8C ED B4 0A 92 ED B5 0A 40 F2 DA 23 8C ED B5 0A 92 F8 D8 42 0C F8 00 40 92 F8 D9 02 0C F8 01 00 92 F8 DA 02 0C F8 03 00 92 F8 DB 02 40 F2 DB 21 0C F8 01 00 92 F8 DC 02 4F F4 37 71 0C F8 01 00 92 F8 DD 02 40 F2 DD 21 0C F8 01 00 92 F8 DE 02 40 F2 DE 21 0C F8 01 00 92 F8 DF 02 40 F2 DF 21 0C F8 01 00 92 ED B8 0A D2 ED B9 0A 92 ED BA 1A D2 ED BB 1A 8C ED B8 0A CC ED B9 0A 8C ED BA 1A CC ED BB 1A 92 ED BC 0A D2 ED BD 0A 92 ED BE 1A D2 ED BF 1A 8C ED BC 0A CC ED BD 0A 8C ED BE 1A CC ED BF 1A 92 ED C0 0A D2 ED C1 0A 92 ED C2 1A D2 ED C3 1A 8C ED C0 0A CC ED C1 0A 8C ED C2 1A CC ED C3 1A 92 ED C4 0A D2 ED C5 0A 92 ED C6 1A D2 ED C7 1A 8C ED C4 0A CC ED C5 0A 8C ED C6 1A CC ED C7 1A D2 F8 20 03 CC F8 20 03 D2 F8 24 03 CC F8 24 03 D2 F8 28 03 CC F8 28 03 D2 F8",
+        "replacement": "70 B5 0C 46 05 46 09 F6 B7 F8 E1 6A 12 29 48 D1 A2 6A 0B 2A 45 D1 22 6B 00 2A 42 D1 A6 68 F2 6B 04 2A 3E D1 72 6C 04 2A 3B D1 72 6D 04 2A 38 D1 30 6D C2 68 10 2A 34 D1 00 69 1E 4A 90 42 30 D1 1D A2 E0 68 12 21 08 C8 40 CA B3 42 29 D1 01 39 F9 D1 A6 68 28 68 13 A1 0B 22 05 F6 F6 FF B0 63 28 68 13 A1 04 22 05 F6 F0 FF 30 64 28 68 E1 68 48 22 58 23 02 F6 25 FC E0 60 16 21 E1 62 81 68 01 F5 80 31 81 60 00 F1 38 01 6C C9 6C C1 00 F1 0C 01 7C C9 05 F5 00 45 0C 31 7C C1 18 A2 18 CA 18 C1 70 BD 43 75 72 72 65 6E 74 54 79 70 65 00 66 72 65 65 6F 75 74 72 45 00 00 00 57 40 C0 00 16 40 03 80 45 80 00 00 4B C0 C0 00 C1 00 01 00 01 41 01 00 5C 80 00 02 17 80 C1 00 16 00 00 80 1E 00 80 00 85 C0 01 00 C1 00 02 00 9C 40 00 01 85 40 02 00 C5 80 02 00 9C 40 00 01 1E 00 80 00 57 00 C2 00 16 80 00 80"
+      }
+    ]
+  }
+}
