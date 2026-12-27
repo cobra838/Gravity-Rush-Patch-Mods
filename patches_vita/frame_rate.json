@@ -2,7 +2,7 @@
   "name": "Frame Rate Unlock",
   "description": "Experimental frame timing for US, EU and JP 1.02. Fixed assumes the selected refresh rate. Dynamic adjusts gameplay timing to measured frame duration. 120 FPS requires an emulator that supplies 120 Hz display timing. This mod does not change the display refresh rate.",
   "description_ru": "Экспериментальные режимы для US, EU и JP 1.02. Fixed задаёт постоянный шаг. Dynamic учитывает время последних 32 кадров. Для 120 FPS нужен эмулятор с частотой обновления виртуального дисплея 120 Гц. Мод сам эту частоту не меняет.",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "note": "Experimental. Disable earlier frame rate patches. Select one frame rate patch only.",
   "note_ru": "Экспериментальная версия. Включайте только один режим частоты кадров.",
   "options": {
@@ -2353,6 +2353,12 @@
         "offset": "0x19D648",
         "original": "27 FF 03 2E",
         "replacement": "07 FF 03 2E"
+      },
+      {
+        "_comment": "Predict ground contact with a 1/30 s step for Jump, AtkJumpKick, DmgBlown, DmgDown and Slide, PS4 0x2DCDF0",
+        "offset": "0x19D95A",
+        "original": "48 F2 80 22 B7 EE E0 1A C8 F2 52 12 92 ED 00 2A 14 F1 38 00 B0 EE C1 0B 10 F5 00 61 20 1C B7 EE C0 0B 20 EE 02 2A A2 F9 8F 0C",
+        "replacement": "48 F6 89 02 B7 EE E0 1A C3 F6 08 52 02 EE 10 2A 14 F1 38 00 B0 EE C1 0B 10 F5 00 61 20 1C B7 EE C0 0B 20 EE 02 2A 80 EE 10 2B"
       },
       {
         "_comment": "Player speed and projected speed share the same threshold in D3 — use the smallest normal float as the squared length threshold",
@@ -6225,6 +6231,12 @@
         "offset": "0x19D608",
         "original": "27 FF 03 2E",
         "replacement": "07 FF 03 2E"
+      },
+      {
+        "_comment": "Predict ground contact with a 1/30 s step for Jump, AtkJumpKick, DmgBlown, DmgDown and Slide, PS4 0x2DCDF0",
+        "offset": "0x19D91A",
+        "original": "48 F2 80 22 B7 EE E0 1A C8 F2 52 12 92 ED 00 2A 14 F1 38 00 B0 EE C1 0B 10 F5 00 61 20 1C B7 EE C0 0B 20 EE 02 2A A2 F9 8F 0C",
+        "replacement": "48 F6 89 02 B7 EE E0 1A C3 F6 08 52 02 EE 10 2A 14 F1 38 00 B0 EE C1 0B 10 F5 00 61 20 1C B7 EE C0 0B 20 EE 02 2A 80 EE 10 2B"
       },
       {
         "_comment": "Player speed and projected speed share the same threshold in D3 — use the smallest normal float as the squared length threshold",
