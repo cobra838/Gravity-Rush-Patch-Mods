@@ -77,7 +77,9 @@ R2 при отклонённом левом стике или новый нак�
 
 ## 5. PS4 Controls 0.2 · 21.12.2026
 
-В `mods_vita.py` выбор опций после выбора модов. JSON задаёт `options`, у отдельных правок есть условие `when`. Один набор настроек на сборку XML, SUPRX или eboot. Пример для CLI — `python mods_vita.py xml -m ps4_controls --option ps4_controls.steering=hybrid`. Без `-o` варианты разнесены по папкам `steering-hybrid`, `steering-stick` и `steering-gyro` внутри папки выбранных модов.
+В `mods_vita.py` режим управления выбирается после выбора модов. Для XML, SUPRX и eboot используется один набор настроек. Пример для CLI — `python mods_vita.py xml -m ps4_controls --option ps4_controls.steering=hybrid`. Без `-o` варианты разнесены по папкам `steering-hybrid`, `steering-stick` и `steering-gyro` внутри папки выбранных модов.
+
+27.12.2026. В `ps4_controls.json` условия `when` заменены на `"option": "steering"`. Для каждого адреса варианты собраны в одном `replacement`. Значение `null` сохраняет исходные байты. До и после перехода побайтово совпали 96 результатов сборки для трёх режимов управления отдельно и с остальными модами, включая четыре режима Frame Rate Unlock.
 
 | steering | Поворот на L2 + R2 и при дрифте |
 |---|---|

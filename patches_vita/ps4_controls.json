@@ -94,18 +94,22 @@
         "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
         "offset": "0x41E44C",
         "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
-        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
-        "when": {
-          "steering": "stick"
+        "option": "steering",
+        "replacement": {
+          "hybrid": null,
+          "stick": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
+          "gyro": null
         }
       },
       {
-        "_comment": "Keep tilt steering for touch-only slides",
+        "_comment": "Select stick or hybrid steering for trigger slides and keep tilt for touch-only slides. Gyro uses the original code.",
         "offset": "0x4352B4",
         "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 CA F8 00 BF",
-        "when": {
-          "steering": "stick"
+        "option": "steering",
+        "replacement": {
+          "hybrid": "E9 F7 42 F9 00 BF",
+          "stick": "E9 F7 CA F8 00 BF",
+          "gyro": null
         }
       },
       {
@@ -124,18 +128,11 @@
         "_comment": "Use native tilt inside the horizontal stick dead zone, including one-trigger drift",
         "offset": "0x41E53C",
         "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF",
-        "replacement": "00 28 14 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
-        "when": {
-          "steering": "hybrid"
-        }
-      },
-      {
-        "_comment": "Select hybrid steering for trigger slides and preserve touch steering",
-        "offset": "0x4352B4",
-        "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 42 F9 00 BF",
-        "when": {
-          "steering": "hybrid"
+        "option": "steering",
+        "replacement": {
+          "hybrid": "00 28 14 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
+          "stick": null,
+          "gyro": null
         }
       }
     ],
@@ -204,18 +201,22 @@
         "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
         "offset": "0x4103D8",
         "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
-        "replacement": "00 28 08 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
-        "when": {
-          "steering": "stick"
+        "option": "steering",
+        "replacement": {
+          "hybrid": null,
+          "stick": "00 28 08 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
+          "gyro": null
         }
       },
       {
-        "_comment": "Keep tilt steering for touch-only slides",
+        "_comment": "Select stick or hybrid steering for trigger slides and keep tilt for touch-only slides. Gyro uses the original code.",
         "offset": "0x427234",
         "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 D0 F8 00 BF",
-        "when": {
-          "steering": "stick"
+        "option": "steering",
+        "replacement": {
+          "hybrid": "E9 F7 48 F9 00 BF",
+          "stick": "E9 F7 D0 F8 00 BF",
+          "gyro": null
         }
       },
       {
@@ -234,18 +235,11 @@
         "_comment": "Use native tilt inside the horizontal stick dead zone, including one-trigger drift",
         "offset": "0x4104C8",
         "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF",
-        "replacement": "00 28 14 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
-        "when": {
-          "steering": "hybrid"
-        }
-      },
-      {
-        "_comment": "Select hybrid steering for trigger slides and preserve touch steering",
-        "offset": "0x427234",
-        "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 48 F9 00 BF",
-        "when": {
-          "steering": "hybrid"
+        "option": "steering",
+        "replacement": {
+          "hybrid": "00 28 14 D1 4B F2 20 22 C8 F2 67 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
+          "stick": null,
+          "gyro": null
         }
       }
     ],
@@ -314,18 +308,22 @@
         "_comment": "Select native stick steering during trigger slides, including one-trigger drift",
         "offset": "0x41E3CC",
         "original": "34 31 00 EE 90 1A 25 EE 00 0A 9D ED 18 2B 9D ED 1A 3B 80 EE 20 0A 9D ED 50 4B 9D ED",
-        "replacement": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
-        "when": {
-          "steering": "stick"
+        "option": "steering",
+        "replacement": {
+          "hybrid": null,
+          "stick": "00 28 08 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 98 F8 07 01 70 47",
+          "gyro": null
         }
       },
       {
-        "_comment": "Keep tilt steering for touch-only slides",
+        "_comment": "Select stick or hybrid steering for trigger slides and keep tilt for touch-only slides. Gyro uses the original code.",
         "offset": "0x435234",
         "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 CA F8 00 BF",
-        "when": {
-          "steering": "stick"
+        "option": "steering",
+        "replacement": {
+          "hybrid": "E9 F7 42 F9 00 BF",
+          "stick": "E9 F7 CA F8 00 BF",
+          "gyro": null
         }
       },
       {
@@ -344,18 +342,11 @@
         "_comment": "Use native tilt inside the horizontal stick dead zone, including one-trigger drift",
         "offset": "0x41E4BC",
         "original": "DC 08 B9 FF C4 07 67 EF 17 91 14 FF 50 21 B9 FF E2 07 E0 FF 96 95 06 FF D2 2D 52 FF D0 01 80 EF 3F 0E 67 EF 17 61 23 EF 13 51 FC FF 61 2C 22 EF 12 41 63 EF",
-        "replacement": "00 28 14 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
-        "when": {
-          "steering": "hybrid"
-        }
-      },
-      {
-        "_comment": "Select hybrid steering for trigger slides and preserve touch steering",
-        "offset": "0x435234",
-        "original": "00 28 98 F8 07 01",
-        "replacement": "E9 F7 42 F9 00 BF",
-        "when": {
-          "steering": "hybrid"
+        "option": "steering",
+        "replacement": {
+          "hybrid": "00 28 14 D1 4C F2 08 32 C8 F2 68 12 D2 F8 A0 01 D2 F8 B0 21 10 43 0A D0 E2 68 10 68 20 F0 00 40 4C F6 D0 42 C3 F6 CC 52 90 42 00 D8 00 20 98 F8 07 01 70 47",
+          "stick": null,
+          "gyro": null
         }
       }
     ]
