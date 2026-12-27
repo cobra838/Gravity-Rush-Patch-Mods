@@ -2,7 +2,7 @@
   "name": "Frame Rate Unlock",
   "description": "Experimental frame timing for US, EU and JP 1.02. Fixed assumes the selected refresh rate. Dynamic adjusts gameplay timing to measured frame duration. 120 FPS requires an emulator that supplies 120 Hz display timing. This mod does not change the display refresh rate.",
   "description_ru": "Экспериментальные режимы для US, EU и JP 1.02. Fixed задаёт постоянный шаг. Dynamic учитывает время последних 32 кадров. Для 120 FPS нужен эмулятор с частотой обновления виртуального дисплея 120 Гц. Мод сам эту частоту не меняет.",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "note": "Experimental. Disable earlier frame rate patches. Select one frame rate patch only.",
   "note_ru": "Экспериментальная версия. Включайте только один режим частоты кадров.",
   "options": {
@@ -93,12 +93,6 @@
         "replacement": "0A F0 70 B2"
       },
       {
-        "_comment": "Camera distance from player speed, PS4 0x944E0",
-        "offset": "0x5F8C4",
-        "original": "2B F3 46 FB",
-        "replacement": "BF F3 A4 F9"
-      },
-      {
         "_comment": "cam:pl_fall distance response during Gravity Typhoon and free fall, PS4 0x9449D",
         "offset": "0x5F946",
         "original": "00 EE 90 0A",
@@ -109,12 +103,6 @@
         "offset": "0x5FEFE",
         "original": "A0 EE 10 0B",
         "replacement": "09 F0 5F B7"
-      },
-      {
-        "_comment": "Camera field of view from player speed, PS4 0x95B5F",
-        "offset": "0x6024A",
-        "original": "2A F3 83 FE",
-        "replacement": "BE F3 E1 FC"
       },
       {
         "_comment": "Camera orientation response, PS4 0x9601E",
@@ -206,6 +194,18 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x7B93A",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x7B95A",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "_comment": "s2_hudfatal_qte_scale_81084bba",
         "offset": "0x84BBA",
         "original": "BD EE C0 0A",
@@ -218,6 +218,18 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x9D1D8",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x9D1F8",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "_comment": "s2_obj_anim_tick_810a4aea",
         "offset": "0xA4AEA",
         "original": "40 F6 C4 10",
@@ -228,6 +240,30 @@
           "120_fixed": "40 F2 71 20",
           "120_dynamic": "79 F3 E9 FB"
         }
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xA72AC",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xA72CC",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xB5610",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xB5630",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "_comment": "Scale straight projectile displacement by 30 dt",
@@ -275,6 +311,18 @@
           "120_fixed": "C3 F6 08 41",
           "120_dynamic": "5D F3 AF FB"
         }
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xC3F16",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xC3F36",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "_comment": "Advance explicit Lua waits in 30 Hz units and keep wait() at one yield",
@@ -393,6 +441,30 @@
           "120_fixed": "40 F2 71 21",
           "120_dynamic": "2E F3 DB FB"
         }
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xFF456",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xFF476",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xFF4D6",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xFF4F6",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "offset": "0x104C28",
@@ -1892,6 +1964,18 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x1965B8",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x1965D8",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "_comment": "Motion relative to the pose anchors, PS4 0x2D3EBC",
         "offset": "0x199AFE",
         "original": "20 EF 46 6D",
@@ -2120,10 +2204,40 @@
         "replacement": "CE F2 99 BF"
       },
       {
+        "_comment": "Additional player speed before smoothing — use the smallest normal float as the squared length threshold",
+        "offset": "0x19D634",
+        "original": "80 EF 10 30",
+        "replacement": "80 FF 10 34"
+      },
+      {
+        "_comment": "Additional player speed before smoothing — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x19D648",
+        "original": "27 FF 03 2E",
+        "replacement": "07 FF 03 2E"
+      },
+      {
+        "_comment": "Player speed and projected speed share the same threshold in D3 — use the smallest normal float as the squared length threshold",
+        "offset": "0x1A27AC",
+        "original": "80 EF 10 30",
+        "replacement": "80 FF 10 34"
+      },
+      {
+        "_comment": "Player speed and projected speed share the same threshold in D3 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x1A27B8",
+        "original": "22 FF 03 7E",
+        "replacement": "02 FF 03 7E"
+      },
+      {
         "_comment": "Gravity Typhoon — prevent non-finite speed from persisting in body rotation, jump effects and landing strength",
         "offset": "0x1A283C",
         "original": "62 EE 07 2A",
         "replacement": "C7 F2 86 BA"
+      },
+      {
+        "_comment": "Projected speed before direction normalization — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x1A289C",
+        "original": "21 FF 03 0E",
+        "replacement": "01 FF 03 0E"
       },
       {
         "_comment": "Movement vector damping, PS4 0x2E54A7",
@@ -2136,6 +2250,18 @@
           "120_fixed": "7A F2 F3 BC",
           "120_dynamic": "7A F2 D3 BD"
         }
+      },
+      {
+        "_comment": "Speed difference used for landing strength — use the smallest normal float as the squared length threshold",
+        "offset": "0x1A4586",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Speed difference used for landing strength — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x1A45A6",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "_comment": "Transient air resistance, PS4 0x2E5663",
@@ -2321,6 +2447,30 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x224010",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x224030",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x224414",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x224434",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "offset": "0x2F3CE4",
         "original": "C3 F6 08 56",
         "option": "mode",
@@ -2330,6 +2480,18 @@
           "120_fixed": "C3 F6 08 46",
           "120_dynamic": "2A F1 C6 FA"
         }
+      },
+      {
+        "_comment": "Shared XYZ length for camera distance, FOV and other callers — use the smallest normal float as the squared length threshold",
+        "offset": "0x38AF5E",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Shared XYZ length for camera distance, FOV and other callers — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x38AF7E",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "offset": "0x3AC946",
@@ -3252,12 +3414,6 @@
         "replacement": "B4 EE 60 1A F1 EE 10 FA 07 DC F4 EE 60 2A F1 EE 10 FA 12 DD FF EE 00 0A 01 E0 F7 EE 00 0A 9C ED 00 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 CC ED 00 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D 70 47 00 BF"
       },
       {
-        "_comment": "Direct XYZ speed for cam:pl_fall. Avoid reciprocal square root on subnormal squared speeds during Gravity Typhoon",
-        "offset": "0x41EC10",
-        "original": "00 21 C0 ED 74 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D",
-        "replacement": "20 EE 00 0A 00 EE A0 0A 01 EE 01 0A B1 EE C0 0A 70 47"
-      },
-      {
         "_comment": "Share the original debug pad smoothing logic across five axis readers",
         "offset": "0x41EC46",
         "original": "91 ED 5C 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
@@ -3396,6 +3552,18 @@
         }
       },
       {
+        "_comment": "Landing vector length before the limit of 10 — use the smallest normal float as the squared length threshold",
+        "offset": "0x432450",
+        "original": "80 EF 10 10",
+        "replacement": "80 FF 10 14"
+      },
+      {
+        "_comment": "Landing vector length before the limit of 10 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x432464",
+        "original": "25 FF 01 0E",
+        "replacement": "05 FF 01 0E"
+      },
+      {
         "_comment": "Run momentum, PS4 0x3804E2",
         "offset": "0x433D44",
         "original": "A2 EE 10 2B",
@@ -3418,6 +3586,30 @@
           "120_fixed": "EA F7 92 B8",
           "120_dynamic": "EA F7 72 B9"
         }
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1 — use the smallest normal float as the squared length threshold",
+        "offset": "0x43A1FA",
+        "original": "80 EF 10 20",
+        "replacement": "80 FF 10 24"
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x43A212",
+        "original": "21 FF 02 0E",
+        "replacement": "01 FF 02 0E"
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1.9 — use the smallest normal float as the squared length threshold",
+        "offset": "0x43A3E0",
+        "original": "80 EF 10 20",
+        "replacement": "80 FF 10 24"
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1.9 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x43A3FC",
+        "original": "21 FF 02 0E",
+        "replacement": "01 FF 02 0E"
       },
       {
         "_comment": "Share identical structure copy instructions to make room for the pose timing helpers",
@@ -3530,12 +3722,6 @@
         "replacement": "0A F0 50 B2"
       },
       {
-        "_comment": "Camera distance from player speed, PS4 0x944E0",
-        "offset": "0x5F884",
-        "original": "2B F3 26 FB",
-        "replacement": "BF F3 84 F9"
-      },
-      {
         "_comment": "cam:pl_fall distance response during Gravity Typhoon and free fall, PS4 0x9449D",
         "offset": "0x5F906",
         "original": "00 EE 90 0A",
@@ -3546,12 +3732,6 @@
         "offset": "0x5FEBE",
         "original": "A0 EE 10 0B",
         "replacement": "09 F0 3F B7"
-      },
-      {
-        "_comment": "Camera field of view from player speed, PS4 0x95B5F",
-        "offset": "0x6020A",
-        "original": "2A F3 63 FE",
-        "replacement": "BE F3 C1 FC"
       },
       {
         "_comment": "Camera orientation response, PS4 0x9601E",
@@ -3643,6 +3823,18 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x7B8FA",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x7B91A",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "_comment": "s2_hudfatal_qte_scale_81084bba",
         "offset": "0x84B7A",
         "original": "BD EE C0 0A",
@@ -3655,6 +3847,18 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x9D198",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x9D1B8",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "_comment": "s2_obj_anim_tick_810a4aea",
         "offset": "0xA4AAA",
         "original": "40 F6 C4 10",
@@ -3665,6 +3869,30 @@
           "120_fixed": "40 F2 71 20",
           "120_dynamic": "79 F3 C9 FB"
         }
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xA726C",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xA728C",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xB55D0",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xB55F0",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "_comment": "Scale straight projectile displacement by 30 dt",
@@ -3712,6 +3940,18 @@
           "120_fixed": "C3 F6 08 41",
           "120_dynamic": "5D F3 8F FB"
         }
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xC3ED6",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xC3EF6",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "_comment": "Advance explicit Lua waits in 30 Hz units and keep wait() at one yield",
@@ -3830,6 +4070,30 @@
           "120_fixed": "40 F2 71 21",
           "120_dynamic": "2E F3 BB FB"
         }
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xFF416",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xFF436",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0xFF496",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0xFF4B6",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "offset": "0x104BE8",
@@ -5329,6 +5593,18 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x196578",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x196598",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "_comment": "Motion relative to the pose anchors, PS4 0x2D3EBC",
         "offset": "0x199ABE",
         "original": "20 EF 46 6D",
@@ -5557,10 +5833,40 @@
         "replacement": "CE F2 79 BF"
       },
       {
+        "_comment": "Additional player speed before smoothing — use the smallest normal float as the squared length threshold",
+        "offset": "0x19D5F4",
+        "original": "80 EF 10 30",
+        "replacement": "80 FF 10 34"
+      },
+      {
+        "_comment": "Additional player speed before smoothing — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x19D608",
+        "original": "27 FF 03 2E",
+        "replacement": "07 FF 03 2E"
+      },
+      {
+        "_comment": "Player speed and projected speed share the same threshold in D3 — use the smallest normal float as the squared length threshold",
+        "offset": "0x1A276C",
+        "original": "80 EF 10 30",
+        "replacement": "80 FF 10 34"
+      },
+      {
+        "_comment": "Player speed and projected speed share the same threshold in D3 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x1A2778",
+        "original": "22 FF 03 7E",
+        "replacement": "02 FF 03 7E"
+      },
+      {
         "_comment": "Gravity Typhoon — prevent non-finite speed from persisting in body rotation, jump effects and landing strength",
         "offset": "0x1A27FC",
         "original": "62 EE 07 2A",
         "replacement": "C7 F2 66 BA"
+      },
+      {
+        "_comment": "Projected speed before direction normalization — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x1A285C",
+        "original": "21 FF 03 0E",
+        "replacement": "01 FF 03 0E"
       },
       {
         "_comment": "Movement vector damping, PS4 0x2E54A7",
@@ -5573,6 +5879,18 @@
           "120_fixed": "7A F2 D3 BC",
           "120_dynamic": "7A F2 B3 BD"
         }
+      },
+      {
+        "_comment": "Speed difference used for landing strength — use the smallest normal float as the squared length threshold",
+        "offset": "0x1A4546",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Speed difference used for landing strength — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x1A4566",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "_comment": "Transient air resistance, PS4 0x2E5663",
@@ -5758,6 +6076,30 @@
         }
       },
       {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x223F90",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x223FB0",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
+        "_comment": "Inline XYZ length — use the smallest normal float as the squared length threshold",
+        "offset": "0x224394",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Inline XYZ length — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x2243B4",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
+      },
+      {
         "offset": "0x2F3C64",
         "original": "C3 F6 08 56",
         "option": "mode",
@@ -5767,6 +6109,18 @@
           "120_fixed": "C3 F6 08 46",
           "120_dynamic": "2A F1 C6 FA"
         }
+      },
+      {
+        "_comment": "Shared XYZ length for camera distance, FOV and other callers — use the smallest normal float as the squared length threshold",
+        "offset": "0x38AEDE",
+        "original": "80 EF 10 00",
+        "replacement": "80 FF 10 04"
+      },
+      {
+        "_comment": "Shared XYZ length for camera distance, FOV and other callers — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x38AEFE",
+        "original": "23 FF 00 0E",
+        "replacement": "03 FF 00 0E"
       },
       {
         "offset": "0x3AC8C6",
@@ -6689,12 +7043,6 @@
         "replacement": "B4 EE 60 1A F1 EE 10 FA 07 DC F4 EE 60 2A F1 EE 10 FA 12 DD FF EE 00 0A 01 E0 F7 EE 00 0A 9C ED 00 1A 4C F6 CD 41 C3 F6 CC 51 01 EE 90 1A 30 EE C1 2A F0 EE 41 0A 42 EE 21 0A BC FF 40 2C B4 FF 00 1C 00 21 CC ED 00 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D 70 47 00 BF"
       },
       {
-        "_comment": "Direct XYZ speed for cam:pl_fall. Avoid reciprocal square root on subnormal squared speeds during Gravity Typhoon",
-        "offset": "0x41EB90",
-        "original": "00 21 C0 ED 74 0A B4 FF 41 0C 23 EE 10 1B 02 FF 50 0D",
-        "replacement": "20 EE 00 0A 00 EE A0 0A 01 EE 01 0A B1 EE C0 0A 70 47"
-      },
-      {
         "_comment": "Share the original debug pad smoothing logic across five axis readers",
         "offset": "0x41EBC6",
         "original": "91 ED 5C 1A D2 00 B4 EE 60 1A F1 EE 10 FA 00 DC",
@@ -6833,6 +7181,18 @@
         }
       },
       {
+        "_comment": "Landing vector length before the limit of 10 — use the smallest normal float as the squared length threshold",
+        "offset": "0x4323D0",
+        "original": "80 EF 10 10",
+        "replacement": "80 FF 10 14"
+      },
+      {
+        "_comment": "Landing vector length before the limit of 10 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x4323E4",
+        "original": "25 FF 01 0E",
+        "replacement": "05 FF 01 0E"
+      },
+      {
         "_comment": "Run momentum, PS4 0x3804E2",
         "offset": "0x433CC4",
         "original": "A2 EE 10 2B",
@@ -6855,6 +7215,30 @@
           "120_fixed": "EA F7 92 B8",
           "120_dynamic": "EA F7 72 B9"
         }
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1 — use the smallest normal float as the squared length threshold",
+        "offset": "0x43A17A",
+        "original": "80 EF 10 20",
+        "replacement": "80 FF 10 24"
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x43A192",
+        "original": "21 FF 02 0E",
+        "replacement": "01 FF 02 0E"
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1.9 — use the smallest normal float as the squared length threshold",
+        "offset": "0x43A360",
+        "original": "80 EF 10 20",
+        "replacement": "80 FF 10 24"
+      },
+      {
+        "_comment": "Gravity Typhoon distance capped at 1.9 — accept equality and mask subnormal squares before VRSQRTE",
+        "offset": "0x43A37C",
+        "original": "21 FF 02 0E",
+        "replacement": "01 FF 02 0E"
       },
       {
         "_comment": "Share identical structure copy instructions to make room for the pose timing helpers",
