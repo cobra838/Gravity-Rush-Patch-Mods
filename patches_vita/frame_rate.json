@@ -2,7 +2,7 @@
   "name": "Frame Rate Unlock",
   "description": "Experimental frame timing for US, EU and JP 1.02. Fixed assumes the selected refresh rate. Dynamic adjusts gameplay timing to measured frame duration. 120 FPS requires an emulator that supplies 120 Hz display timing. This mod does not change the display refresh rate.",
   "description_ru": "Экспериментальные режимы для US, EU и JP 1.02. Fixed задаёт постоянный шаг. Dynamic учитывает время последних 32 кадров. Для 120 FPS нужен эмулятор с частотой обновления виртуального дисплея 120 Гц. Мод сам эту частоту не меняет.",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "note": "Experimental. Disable earlier frame rate patches. Select one frame rate patch only.",
   "note_ru": "Экспериментальная версия. Включайте только один режим частоты кадров.",
   "options": {
@@ -709,6 +709,18 @@
         }
       },
       {
+        "_comment": "Navi point — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x1126F0",
+        "original": "01 68 D1 F8 64 C0 D4 F8 10 21 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 28 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A 0B F3 A0 FD 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A 0B F3 A0 FD 00 EE 90 0A 20 EE 20 0A"
+        }
+      },
+      {
         "offset": "0x112840",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -717,6 +729,18 @@
           "60_dynamic": "0B F3 12 FD",
           "120_fixed": "C3 F6 08 43",
           "120_dynamic": "0B F3 12 FD"
+        }
+      },
+      {
+        "_comment": "Navi direction — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x1128CA",
+        "original": "01 68 D1 F8 64 C0 D4 F8 E8 21 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 28 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A 0B F3 B3 FC 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A 0B F3 B3 FC 00 EE 90 0A 20 EE 20 0A"
         }
       },
       {
@@ -3094,6 +3118,18 @@
         }
       },
       {
+        "_comment": "NaviPointMarker — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x3C2CA0",
+        "original": "01 68 D1 F8 64 C0 D4 F8 F4 20 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 09 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 09 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5B F0 C8 FA 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 09 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5B F0 C8 FA 00 EE 90 0A 20 EE 20 0A"
+        }
+      },
+      {
         "offset": "0x3C30C4",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -3146,6 +3182,18 @@
           "60_dynamic": "5A F0 73 FD",
           "120_fixed": "C3 F6 08 40",
           "120_dynamic": "5A F0 73 FD"
+        }
+      },
+      {
+        "_comment": "NaviAngleMarker — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x3C3D2E",
+        "original": "01 68 D1 F8 64 C0 D4 F8 F4 20 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 28 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5A F0 81 FA 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5A F0 81 FA 00 EE 90 0A 20 EE 20 0A"
         }
       },
       {
@@ -4338,6 +4386,18 @@
         }
       },
       {
+        "_comment": "Navi point — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x1126B0",
+        "original": "01 68 D1 F8 64 C0 D4 F8 10 21 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 28 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A 0B F3 80 FD 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 10 21 11 1C 98 47 90 ED 12 0A 0B F3 80 FD 00 EE 90 0A 20 EE 20 0A"
+        }
+      },
+      {
         "offset": "0x112800",
         "original": "C3 F6 08 53",
         "option": "mode",
@@ -4346,6 +4406,18 @@
           "60_dynamic": "0B F3 F2 FC",
           "120_fixed": "C3 F6 08 43",
           "120_dynamic": "0B F3 F2 FC"
+        }
+      },
+      {
+        "_comment": "Navi direction — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x11288A",
+        "original": "01 68 D1 F8 64 C0 D4 F8 E8 21 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 28 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A 0B F3 93 FC 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 E8 21 11 1C 98 47 90 ED 12 0A 0B F3 93 FC 00 EE 90 0A 20 EE 20 0A"
         }
       },
       {
@@ -6723,6 +6795,18 @@
         }
       },
       {
+        "_comment": "NaviPointMarker — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x3C2C20",
+        "original": "01 68 D1 F8 64 C0 D4 F8 F4 20 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 09 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 09 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5B F0 C8 FA 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 09 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5B F0 C8 FA 00 EE 90 0A 20 EE 20 0A"
+        }
+      },
+      {
         "offset": "0x3C3044",
         "original": "C3 F6 08 52",
         "option": "mode",
@@ -6775,6 +6859,18 @@
           "60_dynamic": "5A F0 73 FD",
           "120_fixed": "C3 F6 08 40",
           "120_dynamic": "5A F0 73 FD"
+        }
+      },
+      {
+        "_comment": "NaviAngleMarker — advance the ef pulse by scaler01.x times frame duration. Keep distance sampling on the original 30 Hz curve.",
+        "offset": "0x3C3CAE",
+        "original": "01 68 D1 F8 64 C0 D4 F8 F4 20 11 1C E0 47 48 30 20 F9 0F 0A B4 FF 00 0C 80 EE 28 0A",
+        "option": "mode",
+        "replacement": {
+          "60_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F6 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "60_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5A F0 81 FA 00 EE 90 0A 20 EE 20 0A",
+          "120_fixed": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A F5 EE 00 0A 20 EE 20 0A 80 EE 28 0A",
+          "120_dynamic": "03 68 5B 6E D4 F8 F4 20 11 1C 98 47 90 ED 12 0A 5A F0 81 FA 00 EE 90 0A 20 EE 20 0A"
         }
       },
       {
