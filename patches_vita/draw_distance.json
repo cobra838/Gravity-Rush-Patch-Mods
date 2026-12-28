@@ -1,0 +1,124 @@
+{
+  "name": "Draw Distance",
+  "description": "Extends model and character LOD distances and the camera range for street screens. The 2× setting matches the default LOD multiplier in Gravity Rush Remastered. Preserves explicit visibility ranges, spawn distances, particles and fog. Higher settings can reduce frame rate.",
+  "description_ru": "Увеличивает дистанции детализации моделей и персонажей, а также дальность видимости уличных экранов. Множитель ×2 соответствует стандартной настройке ремастера. Индивидуальные границы видимости, дистанции появления NPC, частицы и туман сохраняются. Чем выше множитель, тем сильнее может снизиться FPS.",
+  "version": "0.1.0",
+  "note": "Select one multiplier only. Extends model and character detail and street screen visibility. May reduce frame rate.",
+  "note_ru": "Выберите один множитель. Повышает дальность детализации объектов и персонажей, а также видимость уличных экранов. Возможно снижение FPS.",
+  "options": {
+    "multiplier": {
+      "label": "Множитель дальности детализации",
+      "default": "2x",
+      "include_in_xml_name": true,
+      "choices": {
+        "1_5x": {
+          "label": "1.5×",
+          "note": "Moderate increase.",
+          "note_ru": "Умеренное увеличение."
+        },
+        "2x": {
+          "label": "2× (PS4)",
+          "note": "Default multiplier in Gravity Rush Remastered.",
+          "note_ru": "Стандартный множитель Gravity Rush Remastered."
+        },
+        "3x": {
+          "label": "3×",
+          "note": "Higher GPU load than 2×.",
+          "note_ru": "Нагрузка на графический процессор выше, чем при ×2."
+        }
+      }
+    }
+  },
+  "patches": {
+    "0x25A64516": [
+      {
+        "_comment": "US/EU 1.00 — PS4 0x26D2A9. Keep distance squared in s0 for the original s17 copy. Divide by the squared multiplier in s2 for model and character LOD only.",
+        "offset": "0x159EE0",
+        "original": "20 EF 10 21 B4 FF 01 0C 00 2A 02 FF 02 1D 01 EF 00 0D B4 FF 00 0C",
+        "option": "multiplier",
+        "replacement": {
+          "1_5x": "00 FF 00 2D B4 FF 01 0C 00 2A 02 EF 00 0D F0 EE 02 0A 80 EE 20 1A",
+          "2x": "00 FF 00 2D B4 FF 01 0C 00 2A 02 EF 00 0D F1 EE 00 0A 80 EE 20 1A",
+          "3x": "00 FF 00 2D B4 FF 01 0C 00 2A 02 EF 00 0D F2 EE 02 0A 80 EE 20 1A"
+        }
+      },
+      {
+        "_comment": "Compare s2 with the seven squared thresholds. The original s17 still controls explicit per-object visibility ranges.",
+        "offset": "0x159F0C",
+        "original": "F4 EE 40 8A",
+        "replacement": "B4 EE 40 1A"
+      },
+      {
+        "_comment": "PS4 0x325A85 — scale the squared street screen range. Compare before the matrix load overwrites s4. Keep the close-range and facing tests.",
+        "offset": "0x1CD020",
+        "original": "B4 FF 02 2C 22 EF 12 81 20 F9 0F 2A D1 ED 00 8A B4 EE 68 8A",
+        "option": "multiplier",
+        "replacement": {
+          "1_5x": "B0 EE 02 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A",
+          "2x": "B1 EE 00 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A",
+          "3x": "B2 EE 02 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A"
+        }
+      }
+    ],
+    "0xF712654C": [
+      {
+        "_comment": "JP 1.00 — PS4 0x26D2A9. Keep distance squared in s0 for the original s17 copy. Divide by the squared multiplier in s2 for model and character LOD only.",
+        "offset": "0x153C60",
+        "original": "20 EF 10 21 B4 FF 01 0C 11 F5 80 61 00 2A 02 FF 02 1D 01 EF 00 0D B4 FF 00 0C",
+        "option": "multiplier",
+        "replacement": {
+          "1_5x": "00 FF 00 2D B4 FF 01 0C 11 F5 80 61 00 2A 02 EF 00 0D F0 EE 02 0A 80 EE 20 1A",
+          "2x": "00 FF 00 2D B4 FF 01 0C 11 F5 80 61 00 2A 02 EF 00 0D F1 EE 00 0A 80 EE 20 1A",
+          "3x": "00 FF 00 2D B4 FF 01 0C 11 F5 80 61 00 2A 02 EF 00 0D F2 EE 02 0A 80 EE 20 1A"
+        }
+      },
+      {
+        "_comment": "Compare s2 with the seven squared thresholds. The original s17 still controls explicit per-object visibility ranges.",
+        "offset": "0x153C94",
+        "original": "F4 EE 40 8A",
+        "replacement": "B4 EE 40 1A"
+      },
+      {
+        "_comment": "PS4 0x325A85 — scale the squared street screen range. Compare before the matrix load overwrites s4. Keep the close-range and facing tests.",
+        "offset": "0x1C5AF8",
+        "original": "B4 FF 02 2C 22 EF 12 81 20 F9 0F 2A D1 ED 00 8A B4 EE 68 8A",
+        "option": "multiplier",
+        "replacement": {
+          "1_5x": "B0 EE 02 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A",
+          "2x": "B1 EE 00 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A",
+          "3x": "B2 EE 02 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A"
+        }
+      }
+    ],
+    "0xA8DD1E84": [
+      {
+        "_comment": "JP 1.02 — PS4 0x26D2A9. Keep distance squared in s0 for the original s17 copy. Divide by the squared multiplier in s2 for model and character LOD only.",
+        "offset": "0x159EA0",
+        "original": "20 EF 10 21 B4 FF 01 0C 00 2A 02 FF 02 1D 01 EF 00 0D B4 FF 00 0C",
+        "option": "multiplier",
+        "replacement": {
+          "1_5x": "00 FF 00 2D B4 FF 01 0C 00 2A 02 EF 00 0D F0 EE 02 0A 80 EE 20 1A",
+          "2x": "00 FF 00 2D B4 FF 01 0C 00 2A 02 EF 00 0D F1 EE 00 0A 80 EE 20 1A",
+          "3x": "00 FF 00 2D B4 FF 01 0C 00 2A 02 EF 00 0D F2 EE 02 0A 80 EE 20 1A"
+        }
+      },
+      {
+        "_comment": "Compare s2 with the seven squared thresholds. The original s17 still controls explicit per-object visibility ranges.",
+        "offset": "0x159ECC",
+        "original": "F4 EE 40 8A",
+        "replacement": "B4 EE 40 1A"
+      },
+      {
+        "_comment": "PS4 0x325A85 — scale the squared street screen range. Compare before the matrix load overwrites s4. Keep the close-range and facing tests.",
+        "offset": "0x1CCFE0",
+        "original": "B4 FF 02 2C 22 EF 12 81 20 F9 0F 2A D1 ED 00 8A B4 EE 68 8A",
+        "option": "multiplier",
+        "replacement": {
+          "1_5x": "B0 EE 02 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A",
+          "2x": "B1 EE 00 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A",
+          "3x": "B2 EE 02 8A D1 ED 00 8A 68 EE 88 8A B4 EE 68 2A 20 F9 0F 2A"
+        }
+      }
+    ]
+  }
+}
